@@ -54,10 +54,13 @@ a { text-underline-offset: .18em; text-decoration-thickness: 1px; }
 	background-position: center top;
 }
 
-/* outlined fig leaves drifting at the edges of a section */
+/* fig leaves drifting at the edges of a section.
+   Without JavaScript two still leaves show (::before/::after); figleaf.js
+   swaps them for four leaves that move against the scroll. */
 .fl-leaves { overflow: hidden; }
 .fl-leaves::before,
-.fl-leaves::after {
+.fl-leaves::after,
+.fl-leaf {
 	content: "";
 	position: absolute; z-index: -1; pointer-events: none;
 	aspect-ratio: 520 / 567;
@@ -72,6 +75,21 @@ a { text-underline-offset: .18em; text-decoration-thickness: 1px; }
 .has-forest-background-color.fl-leaves::after { background: #2f7a4e; opacity: .55; }
 .fl-leaves--right::before { left: auto; right: -3%; top: -6%; width: clamp(200px, 24vw, 360px); }
 .fl-leaves--right::after { display: none; }
+
+.fl-leaves.has-leaf-layer::before,
+.fl-leaves.has-leaf-layer::after { display: none; }
+.fl-leaves__layer { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; margin: 0 !important; max-width: none !important; }
+.has-leaf-layer > :not(.fl-leaves__layer) { position: relative; z-index: 1; }
+.fl-leaf { display: block; z-index: auto; will-change: transform; background: #17402b; opacity: .75; }
+.fl-leaf--a { width: clamp(160px, 16vw, 240px); left: 2%; top: 6%; rotate: -16deg; }
+.fl-leaf--b { width: clamp(110px, 10vw, 160px); right: 4%; top: 12%; rotate: 18deg; }
+.fl-leaf--c { width: clamp(130px, 12vw, 190px); right: 9%; bottom: 2%; rotate: -6deg; }
+.fl-leaf--d { width: clamp(70px, 6vw, 96px); left: 12%; bottom: 8%; background: #3f8a5a; opacity: .35; rotate: 28deg; }
+.has-forest-background-color .fl-leaf { background: #2f7a4e; opacity: .55; }
+.has-forest-background-color .fl-leaf--d { background: #5fa077; opacity: .3; }
+@media (max-width: 760px) {
+	.fl-leaf--a { left: -14%; } .fl-leaf--b { right: -10%; } .fl-leaf--d { display: none; }
+}
 
 /* ---------- Labels, links and buttons ---------- */
 

@@ -63,6 +63,12 @@ The A–C / D–H / I–O / P–Z buttons filter the carrier cards automatically
 
 The four hero cards (Auto, Home, Business, Boat) expand when clicked and change the word in "We cover your ___." Each card's title, text, photo and link can be edited directly.
 
+### Stats counter and drifting leaves
+
+- **The stats under the hero** ("20+", "1,000s", "5") count up from zero when they scroll into view. To change a number, type over it like any other text. The counter reads whatever number you type and keeps the "+" or "s" after it.
+- **The fig leaf outlines** drift as visitors scroll. They appear on any section that has the class `fl-leaves`. To add them to another dark section, select the section, open **Advanced** in the sidebar and add `fl-leaves` under **Additional CSS class(es)**. Remove the class to turn them off.
+- Visitors who have turned on "reduce motion" on their device see the final numbers and still leaves.
+
 ## 3. Things to know
 
 - **Some photos still load from outside the site.** These are the stock photos on the insurance pages (the peril photos and "Rather talk it through?") and two images from figleafagency.com. They work, but if any of those links stop working, replace those images from the Media Library.

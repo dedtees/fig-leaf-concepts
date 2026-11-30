@@ -2,7 +2,10 @@
    - Homepage hero cards: hover, tap or focus a card to open it; they also rotate on their own.
    - Carriers page: A–C, D–H, I–O, P–Z filter buttons, built from the carrier cards.
    - Video testimonial: plays in place (privacy-enhanced YouTube) instead of leaving the page.
-   - Quote form: shows the boat fields only when Boat Insurance is picked. */
+   - Quote form: shows the boat fields only when Boat Insurance is picked.
+   - Sections with the fl-leaves class: fig leaves drift against the scroll, and the grid with them.
+   - Stats (fl-stat__value): the bold number counts up when it scrolls into view.
+     The number is read from the text, so "20+", "1,000s" or "5" can be edited as normal text. */
 (function () {
 	'use strict';
 	var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -126,4 +129,90 @@
 		type.addEventListener('change', sync);
 		sync();
 	});
+
+	/* ---------- Drifting fig leaves ---------- */
+	// Every section with the "fl-leaves" class gets four leaf shapes. Each one
+	// moves at its own speed as the page scrolls, measured from the middle of
+	// the section: positive speeds lag behind, negative ones rush ahead.
+	var LEAVES = [['a', 0.35], ['b', -0.2], ['c', 0.25], ['d', -0.35]];
+	var drift = [];
+	document.querySelectorAll('.fl-leaves').forEach(function (section) {
+		var layer = document.createElement('div');
+		layer.className = 'fl-leaves__layer';
+		layer.setAttribute('aria-hidden', 'true');
+		LEAVES.forEach(function (l) {
+			var leaf = document.createElement('span');
+			leaf.className = 'fl-leaf fl-leaf--' + l[0];
+			layer.appendChild(leaf);
+			drift.push({ el: leaf, host: section, speed: l[1] });
+		});
+		section.appendChild(layer);
+		section.classList.add('has-leaf-layer');
+		if (section.classList.contains('fl-grid-bg')) drift.push({ host: section, speed: 0.15, grid: true });
+	});
+	if (drift.length && !reduce) {
+		var small = window.matchMedia('(max-width: 760px)');
+		var queued = false;
+		var update = function () {
+			queued = false;
+			var vh = window.innerHeight;
+			var damp = small.matches ? 0.5 : 1;
+			drift.forEach(function (it) {
+				var box = it.host.getBoundingClientRect();
+				if (box.bottom < -vh * 0.5 || box.top > vh * 1.5) return;
+				var y = (-(box.top + box.height / 2 - vh / 2) * it.speed * damp).toFixed(1);
+				if (it.grid) it.host.style.backgroundPosition = 'center ' + y + 'px';
+				else it.el.style.transform = 'translate3d(0,' + y + 'px,0)';
+			});
+		};
+		var queue = function () { if (!queued) { queued = true; requestAnimationFrame(update); } };
+		window.addEventListener('scroll', queue, { passive: true });
+		window.addEventListener('resize', queue);
+		update();
+	}
+
+	/* ---------- Counting stats ---------- */
+	// Reads the number from the bold text ("20+", "1,000s", "5"), counts up
+	// from zero when it comes into view, and keeps whatever is around it.
+	var counters = [];
+	document.querySelectorAll('.fl-stat__value strong, .fl-stat__value b, .fl-count').forEach(function (el) {
+		if (el.children.length) return;
+		var m = el.textContent.match(/^(\D*?)(\d[\d,]*(?:\.\d+)?)(.*)$/);
+		if (!m) return;
+		var num = m[2].replace(/,/g, '');
+		counters.push({
+			el: el, before: m[1], after: m[3], target: parseFloat(num),
+			decimals: num.indexOf('.') > -1 ? num.split('.')[1].length : 0,
+			commas: m[2].indexOf(',') > -1, text: el.textContent
+		});
+	});
+	function countUp(c) {
+		var start = null;
+		var format = function (n) {
+			return c.before + n.toLocaleString('en-US', { minimumFractionDigits: c.decimals, maximumFractionDigits: c.decimals, useGrouping: c.commas }) + c.after;
+		};
+		var frame = function (t) {
+			if (start === null) start = t;
+			var p = Math.min(1, (t - start) / 1400);
+			c.el.textContent = p < 1 ? format(c.target * (1 - Math.pow(1 - p, 3))) : c.text;
+			if (p < 1) requestAnimationFrame(frame);
+		};
+		c.el.textContent = format(0);
+		requestAnimationFrame(frame);
+	}
+	if (counters.length && !reduce && 'IntersectionObserver' in window) {
+		var countObserver = new IntersectionObserver(function (entries) {
+			entries.forEach(function (entry) {
+				if (!entry.isIntersecting) return;
+				countObserver.unobserve(entry.target);
+				counters.forEach(function (c) { if (c.el === entry.target) countUp(c); });
+			});
+		}, { threshold: 0.6 });
+		counters.forEach(function (c) {
+			// keep the box from changing width while the digits run
+			c.el.style.display = 'inline-block';
+			c.el.style.minWidth = c.el.getBoundingClientRect().width + 'px';
+			countObserver.observe(c.el);
+		});
+	}
 })();
