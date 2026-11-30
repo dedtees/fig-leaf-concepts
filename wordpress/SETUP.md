@@ -1,94 +1,68 @@
-# Fig Leaf WordPress theme: setup and editing guide
+# Fig Leaf WordPress theme: setup and editing guide (version 2)
 
-The theme is `figleaf.zip`. It is a block theme, so every page, the header, the footer and the menu can be edited in WordPress's own editor. You don't need a page builder plugin or any code.
+The theme is `figleaf.zip`. Version 2 rebuilds the WordPress site from the approved preview site's own HTML, CSS and JavaScript, so every page looks and behaves exactly like the preview: same layouts, same animations (drifting leaves, stats counter, animated insurance icons, hero cards), same mobile menu and carrier filter. Text, links and photos stay editable in WordPress's normal editor.
 
-It needs WordPress 6.6 or newer. It was built for 6.7 to 6.9.
+It needs WordPress 6.6 or newer.
 
 ## 1. Install (about 5 minutes)
 
-1. In WordPress, go to **Appearance > Themes > Add New Theme > Upload Theme**. Choose `figleaf.zip`, then click **Install Now** and **Activate**.
-2. A blue notice appears at the top of the dashboard. Click **Open Fig Leaf Setup**, or go to **Appearance > Fig Leaf Setup**.
-3. On the setup screen:
-   - **Where form messages go:** enter the email address that should receive quote requests and contact messages. It starts as quotes@figleafagency.com.
-   - Leave both boxes ticked and click **Save and run**.
+1. In WordPress, go to **Appearance > Themes > Add New Theme > Upload Theme**. Choose `figleaf.zip` and click **Install Now**.
+   - If an older Fig Leaf theme is already installed, WordPress asks what to do. Choose **Replace active with uploaded**.
+2. Click **Activate** if it isn't active yet.
+3. Go to **Appearance > Fig Leaf Setup**:
+   - **Where form messages go:** the email address that receives contact and quote messages.
+   - Leave all three boxes ticked: **Create the pages**, **Replace pages that already exist**, and **Use Home as the homepage**.
+   - Click **Save and run**.
 
-Setup does the following:
+Setup creates or updates all 34 pages of the approved site (Home, the insurance pages, Carriers, About and the team bios, Contact, Testimonials, the quote pages and the Privacy Policy), builds the links between them, makes Home the front page and turns on pretty links such as `/auto-insurance/`.
 
-- Creates 20 pages: Home, all 15 insurance pages, Carriers, About, Contact and Get a Quote.
-- Copies the theme photos into the **Media Library**, so they can be swapped like any other image.
-- Builds the main menu, sets the logo, makes Home the front page and turns on pretty links such as `/auto-insurance/`.
-- Never overwrites anything. If a page with the same address already exists, setup skips that page. It is safe to run on a site that already has content.
+If a page already exists at the same address, setup replaces its content. The old content is kept in that page's **Revisions**, so nothing is lost. Untick "Replace pages that already exist" to leave existing pages alone.
 
-4. **Make the form emails reliable.** Install a free SMTP plugin such as **WP Mail SMTP** and connect it to the agency's email account. Without one, many hosts send form emails to spam or don't send them at all.
+4. **Clear the site cache.** On SiteGround: **Speed Optimizer > Caching > Purge cache** in WordPress (or **Site Tools > Speed > Caching > Flush cache**). Then reload a page with Ctrl+Shift+R (Cmd+Shift+R on a Mac).
+5. **Make the form emails reliable.** Install a free SMTP plugin such as **WP Mail SMTP** and connect it to the agency's email account. Without one, many hosts send form emails to spam or don't send them at all.
 
 ## 2. Editing day to day
 
-| To change… | Go to |
+Open **Pages**, click a page, and the editor shows it exactly as visitors see it.
+
+| To change… | Do this |
 |---|---|
-| Text, photos or buttons on a page | **Pages**, open the page, click the item and type or replace it |
-| The top menu | **Appearance > Editor > Navigation** |
-| The header (phone number, logo, Get a Quote button) | **Appearance > Editor > Patterns > Header** |
+| Any text | Click it and type. Bold, italic and links work from the small toolbar. |
+| A link or button address | Click the link or button. In the right sidebar, the **Element** panel has **Link (href)**. |
+| A photo | Click the photo and choose **Replace** in the toolbar, then pick from the Media Library or upload. Change the alt text in the **Element** panel. |
+| The header (phone, menu, Get a Quote) | **Appearance > Editor > Patterns > Header** |
 | The footer (address, links, badges) | **Appearance > Editor > Patterns > Footer** |
-| Colors and fonts across the whole site | **Appearance > Editor > Styles** |
 | Where form messages go | **Appearance > Fig Leaf Setup** |
 
 Tips:
 
-- **Swapping a photo:** click the image, choose **Replace**, then pick from the Media Library or upload a new one.
-- **Adding a section:** click the **+** button, open the **Patterns** tab and pick **Fig Leaf: sections**. You'll find the reviews strip, the coverage grid, the "Bundle it with" pills, a quote band, a quote form, a carrier card and a team member card.
-- **A new insurance page:** create a page, choose the **Full-width page (no title)** template in the sidebar, then insert one of the **Fig Leaf: full pages** patterns and change the text.
-- **Undoing a mistake:** every page keeps its revision history. In the page sidebar, open **Revisions** to restore an earlier version.
+- **List View** (the icon with three lines at the top left) shows every section and element by name, which helps you find small items.
+- **Fig Leaf page style** in the page sidebar picks which page design a page uses (Home, insurance page, carriers, contact and so on). Setup sets this for every page; you only need it for new pages.
+- **A new insurance page:** create a page, click **+**, open **Patterns > Fig Leaf: page starters**, insert the starter ("Insurance page with quote form" or "Insurance page with contact form"), set **Fig Leaf page style** to the matching style, and change the text.
+- **Removing a section:** select it (List View helps) and press Delete, or use the three-dot menu > **Delete**.
+- **Undoing a mistake:** open **Revisions** in the page sidebar to restore an earlier version.
+- The animations (leaves, counters, reveals) run on the live page. In the editor everything is shown in its final position so it's easy to edit.
 
-### The quote and contact form
+### Things that keep working automatically
 
-The form is a **Shortcode** block, for example:
-
-```
-[figleaf_form topic="Auto Insurance" topics="personal" button="Send My Request"]
-```
-
-- `topic` is the insurance type picked when the page opens.
-- `topics` is the list shown in the dropdown: `personal`, `business` or `contact`.
-- When someone picks Boat Insurance, extra fields appear for the boat's year, make and model.
-- The form has hidden spam protection, so it doesn't need a CAPTCHA.
-
-### Carriers page
-
-The A–C / D–H / I–O / P–Z buttons filter the carrier cards automatically.
-
-- **To add a carrier:** duplicate an existing card in the right letter group and edit it.
-- **To remove a carrier:** delete its card.
-
-### Homepage hero cards
-
-The four hero cards (Auto, Home, Business, Boat) expand when clicked and change the word in "We cover your ___." Each card's title, text, photo and link can be edited directly.
-
-### Stats counter and drifting leaves
-
-- **The stats under the hero** ("20+", "1,000s", "5") count up from zero when they scroll into view. To change a number, type over it like any other text. The counter reads whatever number you type and keeps the "+" or "s" after it.
-- **The fig leaf outlines** drift as visitors scroll. They appear on any section that has the class `fl-leaves`. To add them to another dark section, select the section, open **Advanced** in the sidebar and add `fl-leaves` under **Additional CSS class(es)**. Remove the class to turn them off.
-- Visitors who have turned on "reduce motion" on their device see the final numbers and still leaves.
-
-**If the animations don't show:**
-1. Check **Appearance > Themes**. The Fig Leaf theme should say version 1.1.0 or newer. If it doesn't, upload the zip again and choose **Replace active with uploaded**.
-2. If the site uses a caching plugin (WP Rocket, LiteSpeed Cache, W3 Total Cache and similar) or host caching, clear the cache. Then reload the page with Ctrl+Shift+R (Cmd+Shift+R on a Mac).
-3. Check that "reduce motion" is off on the computer you're testing on. On Windows it's Settings > Accessibility > Visual effects > Animation effects. On a Mac it's System Settings > Accessibility > Display > Reduce motion.
-4. The animations run only on the live page, not inside the editor.
+- **Stats counter:** type a new number over "20+" or "1,000s" and the counter counts up to whatever you type.
+- **Carriers filter:** the A–C / D–H / I–O / P–Z buttons filter the carrier cards. Duplicate a card in the right group to add a carrier, or delete a card to remove one.
+- **Homepage hero cards:** they expand when clicked and change the word in "We cover your ___."
+- **Contact form:** sends through WordPress to the address set in Fig Leaf Setup, with hidden spam protection.
+- **Quote forms** on the insurance pages are the same embedded secure quote forms as the preview site.
 
 ## 3. Things to know
 
-- **Some photos still load from outside the site.** These are the stock photos on the insurance pages (the peril photos and "Rather talk it through?") and two images from figleafagency.com. They work, but if any of those links stop working, replace those images from the Media Library.
-- **The quote form on insurance pages** is the same embedded secure quote form that the current site uses. Pages that use the contact form on the current site use `[figleaf_form]` here.
-- **Team bios.** The separate bio pages are folded into the About page as "Read bio" drop-downs. Several bios and job titles still contain the placeholder text from the current site, for example "[Position goes here]". Fill them in on the About page.
-- **Review links.** "See all reviews" and "Review us on Google" go to a Google Maps search for the agency. Swap in the agency's direct Google review link when you have it.
-- **Not carried over:** the Language switcher and the live open/closed status in the header. A translation plugin such as TranslatePress or Polylang can add language support later.
+- **SiteGround Speed Optimizer:** if an animation stops working after you turn on "Combine JavaScript" or "Defer render-blocking JS", exclude the files under `themes/figleaf/site/assets/` from those options, then purge the cache.
+- **Some photos load from outside the site** (the stock photos and a few images from figleafagency.com), exactly as on the preview. If one stops loading, replace it from the Media Library.
+- **Team bios** with placeholder text such as "[Position goes here]" came over as they are on the preview. Edit them on each bio page under About.
+- **Not carried over:** the client review bar and the checklist pages from the preview. They were review tools, not part of the site.
 
 ## What's in the box
 
-- `figleaf/theme.json`: colors, fonts (stored in the theme, not loaded from Google), spacing and button style.
-- `figleaf/patterns/`: every page and section as an editable pattern.
+- `figleaf/site/assets/`: the approved site's CSS, JavaScript, fonts and images, unchanged.
+- `figleaf/content/`: every page, converted into editable blocks.
 - `figleaf/parts/`: the header and footer.
-- `figleaf/templates/`: the page layouts.
-- `figleaf/inc/`: the form and the one-click setup.
+- `figleaf/inc/`: the page element block, the contact form endpoint and the one-click setup.
 
-The source for the theme and the generator script that builds the patterns from the current site are in the repository under `wordpress/`.
+The generator that converts the approved site into the theme is in the repository at `wordpress/build/convert.py`.

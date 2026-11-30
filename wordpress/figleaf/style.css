@@ -2,15 +2,15 @@
 Theme Name: Fig Leaf Agency
 Theme URI: https://figleafagency.com/
 Author: The Fig Leaf Agency
-Description: Block theme for The Fig Leaf Agency in Hazlet, NJ. Every page is built from regular WordPress blocks, so text, photos, buttons and sections can be edited in the block editor. After activating it, go to Appearance > Fig Leaf Setup to create the pages and the menu.
+Description: The approved Fig Leaf Agency site as a WordPress theme. Every page prints exactly the approved design's HTML, CSS and scripts, while its text, links and photos stay editable in the block editor. After activating it, go to Appearance > Fig Leaf Setup to create the pages.
 Requires at least: 6.6
 Tested up to: 6.9
 Requires PHP: 7.4
-Version: 1.1.0
+Version: 2.0.0
 License: GNU General Public License v2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: figleaf
-Tags: block-patterns, full-site-editing, custom-colors, editor-style, wide-blocks
+Tags: full-site-editing
 */
 
-/* The design lives in assets/css/figleaf.css, loaded on the site and in the editor. */
+/* The design lives in site/assets (the approved site's own stylesheets), loaded per page. */
