@@ -6,7 +6,10 @@
    - Sections with the fl-leaves class: fig leaves drift against the scroll, and the grid with them.
    - Stats (fl-stat__value): the bold number counts up when it scrolls into view.
      The number is read from the text, so "20+", "1,000s" or "5" can be edited as normal text. */
-(function () {
+(function (run) {
+	if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
+	else run();
+})(function () {
 	'use strict';
 	var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -175,15 +178,21 @@
 	// Reads the number from the bold text ("20+", "1,000s", "5"), counts up
 	// from zero when it comes into view, and keeps whatever is around it.
 	var counters = [];
-	document.querySelectorAll('.fl-stat__value strong, .fl-stat__value b, .fl-count').forEach(function (el) {
-		if (el.children.length) return;
-		var m = el.textContent.match(/^(\D*?)(\d[\d,]*(?:\.\d+)?)(.*)$/);
+	var digitNode = function (root) {
+		var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+		for (var n = walker.nextNode(); n; n = walker.nextNode()) if (/\d/.test(n.nodeValue)) return n;
+		return null;
+	};
+	document.querySelectorAll('.fl-stat__value, .fl-count').forEach(function (box) {
+		var node = digitNode(box);
+		if (!node) return;
+		var m = node.nodeValue.match(/^(\D*?)(\d[\d,]*(?:\.\d+)?)([\s\S]*)$/);
 		if (!m) return;
 		var num = m[2].replace(/,/g, '');
 		counters.push({
-			el: el, before: m[1], after: m[3], target: parseFloat(num),
+			el: node.parentNode, node: node, before: m[1], after: m[3], target: parseFloat(num),
 			decimals: num.indexOf('.') > -1 ? num.split('.')[1].length : 0,
-			commas: m[2].indexOf(',') > -1, text: el.textContent
+			commas: m[2].indexOf(',') > -1, text: node.nodeValue
 		});
 	});
 	function countUp(c) {
@@ -194,10 +203,10 @@
 		var frame = function (t) {
 			if (start === null) start = t;
 			var p = Math.min(1, (t - start) / 1400);
-			c.el.textContent = p < 1 ? format(c.target * (1 - Math.pow(1 - p, 3))) : c.text;
+			c.node.nodeValue = p < 1 ? format(c.target * (1 - Math.pow(1 - p, 3))) : c.text;
 			if (p < 1) requestAnimationFrame(frame);
 		};
-		c.el.textContent = format(0);
+		c.node.nodeValue = format(0);
 		requestAnimationFrame(frame);
 	}
 	if (counters.length && !reduce && 'IntersectionObserver' in window) {
@@ -205,14 +214,16 @@
 			entries.forEach(function (entry) {
 				if (!entry.isIntersecting) return;
 				countObserver.unobserve(entry.target);
-				counters.forEach(function (c) { if (c.el === entry.target) countUp(c); });
+				counters.forEach(function (c) { if (c.el === entry.target && !c.done) { c.done = true; countUp(c); } });
 			});
 		}, { threshold: 0.6 });
 		counters.forEach(function (c) {
 			// keep the box from changing width while the digits run
-			c.el.style.display = 'inline-block';
-			c.el.style.minWidth = c.el.getBoundingClientRect().width + 'px';
+			if (!c.el.classList.contains('fl-stat__value')) {
+				c.el.style.display = 'inline-block';
+				c.el.style.minWidth = c.el.getBoundingClientRect().width + 'px';
+			}
 			countObserver.observe(c.el);
 		});
 	}
-})();
+});

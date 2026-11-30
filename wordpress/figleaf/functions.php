@@ -11,6 +11,17 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 define( 'FIGLEAF_VERSION', wp_get_theme( get_template() )->get( 'Version' ) );
 
+/**
+ * Version string for a theme file: theme version plus the file's modified time.
+ *
+ * @param string $file Path inside the theme.
+ * @return string
+ */
+function figleaf_asset_version( $file ) {
+	$path = get_theme_file_path( $file );
+	return FIGLEAF_VERSION . ( file_exists( $path ) ? '.' . filemtime( $path ) : '' );
+}
+
 require get_template_directory() . '/inc/form.php';
 require get_template_directory() . '/inc/setup.php';
 
@@ -29,8 +40,10 @@ add_action( 'after_setup_theme', 'figleaf_setup' );
  * Front-end styles and the small script for the homepage cards, carrier filter and video.
  */
 function figleaf_assets() {
-	wp_enqueue_style( 'figleaf', get_theme_file_uri( 'assets/css/figleaf.css' ), array(), FIGLEAF_VERSION );
-	wp_enqueue_script( 'figleaf', get_theme_file_uri( 'assets/js/figleaf.js' ), array(), FIGLEAF_VERSION, array( 'strategy' => 'defer', 'in_footer' => true ) );
+	// The file's own modified time goes in the version, so a theme update
+	// always reaches visitors instead of an old cached copy.
+	wp_enqueue_style( 'figleaf', get_theme_file_uri( 'assets/css/figleaf.css' ), array(), figleaf_asset_version( 'assets/css/figleaf.css' ) );
+	wp_enqueue_script( 'figleaf', get_theme_file_uri( 'assets/js/figleaf.js' ), array(), figleaf_asset_version( 'assets/js/figleaf.js' ), array( 'strategy' => 'defer', 'in_footer' => true ) );
 }
 add_action( 'wp_enqueue_scripts', 'figleaf_assets' );
 

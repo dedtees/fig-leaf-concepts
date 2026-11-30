@@ -69,6 +69,12 @@ The four hero cards (Auto, Home, Business, Boat) expand when clicked and change 
 - **The fig leaf outlines** drift as visitors scroll. They appear on any section that has the class `fl-leaves`. To add them to another dark section, select the section, open **Advanced** in the sidebar and add `fl-leaves` under **Additional CSS class(es)**. Remove the class to turn them off.
 - Visitors who have turned on "reduce motion" on their device see the final numbers and still leaves.
 
+**If the animations don't show:**
+1. Check **Appearance > Themes**. The Fig Leaf theme should say version 1.1.0 or newer. If it doesn't, upload the zip again and choose **Replace active with uploaded**.
+2. If the site uses a caching plugin (WP Rocket, LiteSpeed Cache, W3 Total Cache and similar) or host caching, clear the cache. Then reload the page with Ctrl+Shift+R (Cmd+Shift+R on a Mac).
+3. Check that "reduce motion" is off on the computer you're testing on. On Windows it's Settings > Accessibility > Visual effects > Animation effects. On a Mac it's System Settings > Accessibility > Display > Reduce motion.
+4. The animations run only on the live page, not inside the editor.
+
 ## 3. Things to know
 
 - **Some photos still load from outside the site.** These are the stock photos on the insurance pages (the peril photos and "Rather talk it through?") and two images from figleafagency.com. They work, but if any of those links stop working, replace those images from the Media Library.
