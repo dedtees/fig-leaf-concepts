@@ -21,6 +21,25 @@
   for (var b = 0; b < buttons.length; b++)
     buttons[b].addEventListener('click', function () { show(this.getAttribute('data-cr-filter')); });
 
+  // A link such as carriers/#travelers (the homepage carrier logos): show the
+  // group that holds that card, bring it into view and outline it.
+  function reveal() {
+    var id = decodeURIComponent(location.hash.slice(1));
+    if (!id) return;
+    var card = document.getElementById(id);
+    if (!card || !card.classList.contains('cr-card')) return;
+    var group = card.closest('[data-cr-group]');
+    if (group && group.hidden) show('all');
+    var old = document.querySelectorAll('.cr-card.is-linked');
+    for (var i = 0; i < old.length; i++) old[i].classList.remove('is-linked');
+    card.classList.add('is-linked');
+    var smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    requestAnimationFrame(function () { card.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'center' }); });
+  }
+  reveal();
+  window.addEventListener('hashchange', reveal);
+  window.addEventListener('load', function () { if (location.hash) reveal(); });
+
   var logos = document.querySelectorAll('img[data-cr-logo]');
   function missing(img) { img.parentNode.classList.add('is-missing'); }
   for (var k = 0; k < logos.length; k++) {

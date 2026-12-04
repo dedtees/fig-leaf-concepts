@@ -1636,3 +1636,21 @@
   .hs--v2 .hs-reviews--split .hs-split__text { padding: 18px 0 0; }
 }
 .hs--v2 .hs-reviews--split .hs-px__quote { left: auto; right: 4%; margin-left: 0; }
+
+/* Each homepage carrier links to its card on the Carriers page (Eric, 4 Dec). */
+.hs-carrier { padding: 0; }
+.hs-carrier__link {
+  display: grid; place-items: center;
+  width: 100%; height: 100%; min-height: 96px;
+  padding: 16px 12px;
+  color: inherit; text-decoration: none;
+  transition: background-color .2s ease, box-shadow .2s ease;
+}
+.hs-carrier__link:hover { background: #f3f7f4; box-shadow: inset 0 -3px 0 #e8c27e; }
+.hs-carrier__link:focus-visible { outline: 3px solid #e8c27e; outline-offset: -3px; }
+.hs-carrier__link .hs-carrier__logo { transition: transform .2s ease; }
+.hs-carrier__link:hover .hs-carrier__logo { transform: scale(1.05); }
+@media (prefers-reduced-motion: reduce) {
+  .hs-carrier__link, .hs-carrier__link .hs-carrier__logo { transition: none; }
+  .hs-carrier__link:hover .hs-carrier__logo { transform: none; }
+}
