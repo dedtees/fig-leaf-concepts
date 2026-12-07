@@ -10,11 +10,11 @@ then. They are still in the git history if anything needs to be looked up (`git 
 
 - `index.html`: the homepage
 - `about/` with the team bios and `about/testimonials/`
-- `carriers/`: claims and payments by carrier, one A to Z grid under All carriers, with buttons that show one alphabetical group (A–C, D–H, I–O, P–Z) under its heading
+- `carriers/`: claims and payments by carrier, one A to Z grid under All carriers, with buttons that show one alphabetical group (A–C, D–H, I–O, P–Z) under its heading. Each card has an id (`carriers/#travelers`) and the homepage carrier logos link to them
 - Personal insurance: `auto-insurance/`, `homeowners-insurance/`, `renters-insurance/`, `condo-insurance/`,
   `boat-insurance/`, `personal-umbrella-insurance/`, `health-insurance/`, `life-insurance/`, `pet-insurance/`
 - Business insurance: `commercial-auto-insurance/`, `workers-comp-insurance/`, `general-liability-insurance/`,
-  `commercial-umbrella-insurance/`, `employee-benefits/`, `contractors-policies/`
+  `business-owners-policy/`, `commercial-umbrella-insurance/`, `employee-benefits/`, `contractors-policies/`
 - `crq/`: the quote request page, and `crq-form/`: the quote form on its own (every Get a Quote button goes here)
 - `checklist/`: "Still needed from the agency", not linked from the site. Ticks are kept in each browser.
 

@@ -124,3 +124,10 @@
   .cr-card__actions { grid-template-columns: 1fr 1fr; }
   .cr-help__actions, .cr-help__actions .cr-btn { width: 100%; }
 }
+
+/* A link from the homepage (carriers/#travelers) lands on that carrier's card
+   below the header and outlines it in gold for a moment. */
+.cr-card { scroll-margin-top: 140px; }
+.cr-card.is-linked { box-shadow: 0 0 0 3px #e8c27e, 0 12px 28px rgba(7, 13, 15, .14); animation: cr-linked 2.4s ease 1; }
+@keyframes cr-linked { 0%, 30% { box-shadow: 0 0 0 6px #e8c27e, 0 12px 28px rgba(7, 13, 15, .2); } 100% { box-shadow: 0 0 0 3px #e8c27e, 0 12px 28px rgba(7, 13, 15, .14); } }
+@media (prefers-reduced-motion: reduce) { .cr-card.is-linked { animation: none; } }
