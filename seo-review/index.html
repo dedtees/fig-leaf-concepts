@@ -1,0 +1,622 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>SEO Review | The Fig Leaf Agency</title>
+<link rel="icon" href="../assets/pages/assets/fig-leaf-fill.svg" type="image/svg+xml">
+<style>
+:root{--ink:#1c2420;--muted:#5d6762;--line:#d9e0dc;--bg:#f4f6f5;--card:#fff;--green:#17402b;--green-2:#2f7a4f;--ok:#14532d;--ok-bg:#d9f2e3;--warn:#7a5200;--warn-bg:#fdf0c8;--bad:#8a1c12;--bad-bg:#fbdcd8;--edit-bg:#fffbe6;--g-title:#1a0dab;--g-url:#4d5156;--g-text:#4d5156}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+a{color:var(--green-2)}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px}
+header.top{background:var(--green);color:#fff;padding:28px 0 22px}
+header.top h1{margin:0 0 6px;font-size:28px;line-height:1.2}
+header.top p{margin:0 0 6px;color:#dbe8e0;max-width:680px}
+header.top a{color:#fff}
+.bar{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 2px 6px rgba(0,0,0,.04)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding-top:10px;padding-bottom:10px}
+.bar label{font-size:14px;color:var(--muted)}
+.bar input[type=text]{font:inherit;padding:6px 10px;border:1px solid var(--line);border-radius:8px;width:170px}
+.progress{font-size:14px;font-weight:600}
+.progress .meter{display:inline-block;vertical-align:middle;width:110px;height:8px;background:#e6ebe8;border-radius:4px;overflow:hidden;margin-left:6px}
+.progress .meter i{display:block;height:100%;background:var(--green-2);width:0}
+.filters{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font:inherit;font-size:13px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 11px;cursor:pointer;color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
+.sync{font-size:13px;color:var(--muted);margin-left:auto}
+.btn{font:inherit;font-size:14px;font-weight:600;border-radius:8px;padding:7px 14px;cursor:pointer;border:1px solid var(--green);background:#fff;color:var(--green)}
+.btn:hover{background:#eef3f0}
+.btn--solid{background:var(--green);color:#fff}
+.btn--solid:hover{background:#0f2e1e}
+.howto{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:22px 0 6px;font-size:15px}
+.howto ol{margin:6px 0 0;padding-left:20px}
+.howto li{margin:3px 0}
+h2.group{font-size:20px;margin:30px 0 10px;color:var(--green)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:0 0 16px}
+.card.is-approved{border-color:#9fd3b3;box-shadow:inset 4px 0 0 var(--green-2)}
+.card.is-changes{border-color:#f1c27b;box-shadow:inset 4px 0 0 #d39b2a}
+.card__head{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;margin-bottom:12px}
+.card__head h3{margin:0;font-size:18px}
+.card__head a{font-size:14px}
+.status{margin-left:auto;font-size:13px;font-weight:600;border-radius:999px;padding:2px 10px;background:#eef1ef;color:var(--muted)}
+.is-approved .status{background:var(--ok-bg);color:var(--ok)}
+.is-changes .status{background:var(--warn-bg);color:var(--warn)}
+.serp{border:1px solid #e8eaed;border-radius:10px;padding:14px 16px;background:#fff;font-family:Arial,Helvetica,sans-serif;max-width:640px}
+.serp__site{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+.serp__fav{width:26px;height:26px;border-radius:50%;background:#eef3f0;display:grid;place-items:center;flex:none}
+.serp__fav img{width:16px;height:16px}
+.serp__name{font-size:14px;color:#202124;line-height:1.2}
+.serp__url{font-size:12px;color:var(--g-url);line-height:1.3}
+.serp__title{font-size:20px;line-height:1.3;color:var(--g-title);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:600px;margin:2px 0 3px}
+.serp__desc{font-size:14px;line-height:1.58;color:var(--g-text);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-width:600px}
+.serp__desc b{color:#5f6368}
+.cap{font-size:12px;color:var(--muted);margin:4px 0 14px}
+.field{margin:12px 0}
+.field__top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.field label{font-weight:600;font-size:14px}
+.count{font-size:12px;font-variant-numeric:tabular-nums;border-radius:6px;padding:1px 7px}
+.count.ok{background:var(--ok-bg);color:var(--ok)}
+.count.warn{background:var(--warn-bg);color:var(--warn)}
+.count.bad{background:var(--bad-bg);color:var(--bad)}
+.field input,.field textarea{display:block;width:100%;font:inherit;font-size:15px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;margin-top:4px;background:#fff;color:var(--ink)}
+.field textarea{resize:vertical;min-height:64px}
+.field.is-edited input,.field.is-edited textarea{background:var(--edit-bg);border-color:#e7cf7a}
+.was{display:none;font-size:13px;color:var(--muted);margin-top:4px}
+.field.is-edited .was{display:block}
+.was button{font:inherit;font-size:13px;background:none;border:0;padding:0;color:var(--green-2);text-decoration:underline;cursor:pointer}
+.hint{font-size:12px;color:var(--muted);margin-top:4px}
+.kwchecks{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.kwchecks span{font-size:12px;border-radius:6px;padding:1px 7px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+.choice{font:inherit;font-size:14px;font-weight:600;border-radius:8px;padding:8px 14px;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink)}
+.choice--ok[aria-pressed=true]{background:var(--green-2);border-color:var(--green-2);color:#fff}
+.choice--chg[aria-pressed=true]{background:#d39b2a;border-color:#d39b2a;color:#fff}
+.saved{font-size:12px;color:var(--muted)}
+.empty{display:none;text-align:center;color:var(--muted);padding:30px 0}
+footer{color:var(--muted);font-size:13px;padding:24px 0 40px}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:640px){header.top h1{font-size:23px}.sync{margin-left:0;width:100%}.card{padding:16px 14px}.serp{padding:12px}.serp__title{font-size:18px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <h1>SEO review: how each page appears in Google</h1>
+  <p>These are the search titles and descriptions for every page of the new Fig Leaf website. Each card shows a preview of the Google result. Change any wording right here, then approve the page or ask for changes.</p>
+  <p>Your edits save as you type and go straight to the Fig Leaf team. Nothing changes on the live site until we apply them.</p>
+</div></header>
+
+<div class="bar"><div class="wrap">
+  <label>Your name <input type="text" id="reviewer" autocomplete="name" placeholder="e.g. Burke"></label>
+  <span class="progress"><span id="prog">0 of 0 approved</span><span class="meter" aria-hidden="true"><i id="meter"></i></span></span>
+  <div class="filters" role="group" aria-label="Show">
+    <button class="chip" data-filter="all" aria-pressed="true">All</button>
+    <button class="chip" data-filter="todo" aria-pressed="false">To review</button>
+    <button class="chip" data-filter="approved" aria-pressed="false">Approved</button>
+    <button class="chip" data-filter="changes" aria-pressed="false">Changes</button>
+  </div>
+  <span class="sync" id="sync" aria-live="polite"></span>
+</div></div>
+
+<main class="wrap">
+  <section class="howto">
+    <strong>How to review</strong>
+    <ol>
+      <li><strong>Title</strong> is the blue headline in Google. Keep it under 60 characters so it isn't cut off.</li>
+      <li><strong>Description</strong> is the grey text under it. Aim for 120 to 160 characters.</li>
+      <li><strong>Focus keyword</strong> is the search phrase the page is aimed at. It should appear in the title and description.</li>
+      <li>When a page looks right, press <strong>Approve</strong>. If you've edited it or want something different, press <strong>Needs changes</strong> and add a note if it helps.</li>
+    </ol>
+  </section>
+  <div id="list"></div>
+  <p class="empty" id="empty">No pages in this view.</p>
+</main>
+
+<footer class="wrap">
+  <p>Prefer a file? <button class="btn" id="download" type="button">Download my edits (CSV)</button></p>
+  <p>Edits are kept in this browser too, so you can stop and come back later on the same computer and browser.</p>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  var PAGES = [
+{
+"group": "Main pages",
+"path": "/",
+"name": "Homepage",
+"title": "NJ Insurance Agency in Hazlet | The Fig Leaf Agency",
+"desc": "Independent insurance agency in Hazlet, NJ. We compare top carriers for auto, home, boat and business insurance, then explain every line. Call (908) 862-3447.",
+"kw": "insurance agency Hazlet NJ"
+},
+{
+"group": "Main pages",
+"path": "/about/",
+"name": "About",
+"title": "About Us | Independent Insurance Agency in Hazlet, NJ",
+"desc": "Meet The Fig Leaf Agency, an independent insurance agency in Hazlet, NJ built on lower insurance costs, personal service and keeping our word. Meet the team.",
+"kw": "independent insurance agency Hazlet"
+},
+{
+"group": "Main pages",
+"path": "/about/testimonials/",
+"name": "Testimonials",
+"title": "Client Reviews and Testimonials | The Fig Leaf Agency",
+"desc": "Hear it from the people we protect. The Fig Leaf Agency in Hazlet, NJ is rated 5.0 across 140+ Google reviews for auto, home and business insurance.",
+"kw": "Fig Leaf Agency reviews"
+},
+{
+"group": "Main pages",
+"path": "/carriers/",
+"name": "Carriers",
+"title": "Insurance Carrier Claims and Payments | The Fig Leaf Agency",
+"desc": "Report a claim, make a payment or reach customer service for your insurance carrier, from Progressive to Travelers. The Fig Leaf Agency, Hazlet, NJ.",
+"kw": "insurance carrier claims"
+},
+{
+"group": "Main pages",
+"path": "/contact/",
+"name": "Contact",
+"title": "Contact an Insurance Agent in Hazlet, NJ | Fig Leaf Agency",
+"desc": "Call (908) 862-3447, email quotes@figleafagency.com or visit us at 1338 State Route 36 in Hazlet, NJ. Talk to a real insurance agent, usually the same day.",
+"kw": "insurance agent Hazlet NJ"
+},
+{
+"group": "Main pages",
+"path": "/crq/",
+"name": "Quote page",
+"title": "Get a Free Insurance Quote in NJ | The Fig Leaf Agency",
+"desc": "Get a free auto, home, renters or condo insurance quote from The Fig Leaf Agency. We compare top carriers for you, with no obligation. Or call (908) 862-3447.",
+"kw": "free insurance quote NJ"
+},
+{
+"group": "Main pages",
+"path": "/crq-form/",
+"name": "Quote form",
+"title": "Insurance Quote Form | The Fig Leaf Agency",
+"desc": "Start your free auto, home, renters or condo insurance quote online. Enter your address and The Fig Leaf Agency in Hazlet, NJ will compare rates for you.",
+"kw": "insurance quote form"
+},
+{
+"group": "Personal insurance",
+"path": "/auto-insurance/",
+"name": "Auto Insurance",
+"title": "Auto Insurance in New Jersey | The Fig Leaf Agency",
+"desc": "Compare New Jersey auto insurance from top carriers with The Fig Leaf Agency in Hazlet. Liability, PIP, collision and comprehensive, explained line by line.",
+"kw": "auto insurance New Jersey"
+},
+{
+"group": "Personal insurance",
+"path": "/homeowners-insurance/",
+"name": "Homeowners Insurance",
+"title": "Homeowners Insurance in New Jersey | The Fig Leaf Agency",
+"desc": "Homeowners insurance in New Jersey from The Fig Leaf Agency. We compare top carriers to cover your dwelling, belongings and liability. Call (908) 862-3447.",
+"kw": "homeowners insurance New Jersey"
+},
+{
+"group": "Personal insurance",
+"path": "/renters-insurance/",
+"name": "Renters Insurance",
+"title": "Renters Insurance in New Jersey | The Fig Leaf Agency",
+"desc": "Renters insurance in New Jersey covers your belongings, liability and extra living costs. Compare carriers and bundle with auto at The Fig Leaf Agency.",
+"kw": "renters insurance New Jersey"
+},
+{
+"group": "Personal insurance",
+"path": "/condo-insurance/",
+"name": "Condo Insurance",
+"title": "Condo Insurance in New Jersey | The Fig Leaf Agency",
+"desc": "Condo insurance in New Jersey for your unit’s interior, belongings, liability and loss assessments, where your association’s master policy stops.",
+"kw": "condo insurance New Jersey"
+},
+{
+"group": "Personal insurance",
+"path": "/boat-insurance/",
+"name": "Boat Insurance",
+"title": "Boat Insurance in New Jersey | The Fig Leaf Agency",
+"desc": "Boat insurance in New Jersey from The Fig Leaf Agency in Hazlet. Liability, physical damage, uninsured boaters and emergency service, explained clearly.",
+"kw": "boat insurance New Jersey"
+},
+{
+"group": "Personal insurance",
+"path": "/personal-umbrella-insurance/",
+"name": "Personal Umbrella Insurance",
+"title": "Personal Umbrella Insurance in NJ | The Fig Leaf Agency",
+"desc": "Personal umbrella insurance in New Jersey adds liability coverage above your home and auto policies, to protect your savings and future earnings.",
+"kw": "personal umbrella insurance NJ"
+},
+{
+"group": "Personal insurance",
+"path": "/life-insurance/",
+"name": "Life Insurance",
+"title": "Life Insurance in New Jersey | The Fig Leaf Agency",
+"desc": "Compare term and permanent life insurance in New Jersey with The Fig Leaf Agency in Hazlet. Plain-English answers and quotes from top rated carriers.",
+"kw": "life insurance New Jersey"
+},
+{
+"group": "Personal insurance",
+"path": "/health-insurance/",
+"name": "Health Insurance",
+"title": "Health Insurance in New Jersey | The Fig Leaf Agency",
+"desc": "Compare individual and family health insurance plans in New Jersey with The Fig Leaf Agency. We explain what each plan really covers before you choose.",
+"kw": "health insurance New Jersey"
+},
+{
+"group": "Personal insurance",
+"path": "/pet-insurance/",
+"name": "Pet Insurance",
+"title": "Pet Insurance in New Jersey | The Fig Leaf Agency",
+"desc": "Pet insurance in New Jersey helps pay vet bills when your dog or cat is sick or injured, from accidents and illnesses to routine wellness care.",
+"kw": "pet insurance New Jersey"
+},
+{
+"group": "Business insurance",
+"path": "/general-liability-insurance/",
+"name": "General Liability Insurance",
+"title": "General Liability Insurance in NJ | The Fig Leaf Agency",
+"desc": "General liability insurance in New Jersey for customer injuries, property damage and advertising claims. The policy landlords and clients ask to see.",
+"kw": "general liability insurance NJ"
+},
+{
+"group": "Business insurance",
+"path": "/business-owners-policy/",
+"name": "Business Owners Policy",
+"title": "Business Owners Policy (BOP) in NJ | The Fig Leaf Agency",
+"desc": "A business owners policy (BOP) bundles property, general liability and business income coverage for New Jersey small businesses into one package.",
+"kw": "business owners policy NJ"
+},
+{
+"group": "Business insurance",
+"path": "/commercial-auto-insurance/",
+"name": "Commercial Auto Insurance",
+"title": "Commercial Auto Insurance in NJ | The Fig Leaf Agency",
+"desc": "Commercial auto insurance in New Jersey for one van or a whole fleet. Liability, collision, hired and non-owned auto, compared across top carriers.",
+"kw": "commercial auto insurance NJ"
+},
+{
+"group": "Business insurance",
+"path": "/workers-comp-insurance/",
+"name": "Workers' Comp Insurance",
+"title": "Workers Comp Insurance in NJ | The Fig Leaf Agency",
+"desc": "New Jersey requires most employers to carry workers comp. Cover medical bills, lost wages and employer’s liability with a policy from The Fig Leaf Agency.",
+"kw": "workers comp insurance NJ"
+},
+{
+"group": "Business insurance",
+"path": "/commercial-umbrella-insurance/",
+"name": "Commercial Umbrella Insurance",
+"title": "Commercial Umbrella Insurance in NJ | The Fig Leaf Agency",
+"desc": "Commercial umbrella insurance in New Jersey adds $1 million or more in liability limits above your business auto, general liability and employer’s liability.",
+"kw": "commercial umbrella insurance NJ"
+},
+{
+"group": "Business insurance",
+"path": "/contractors-policies/",
+"name": "Contractors Policies",
+"title": "Contractor Insurance in New Jersey | The Fig Leaf Agency",
+"desc": "Contractor insurance in New Jersey: general liability, tools and equipment, commercial auto, workers comp and builder’s risk for builders and the trades.",
+"kw": "contractor insurance New Jersey"
+},
+{
+"group": "Business insurance",
+"path": "/employee-benefits/",
+"name": "Employee Benefits",
+"title": "Employee Benefits in New Jersey | The Fig Leaf Agency",
+"desc": "Group health, dental, vision, life and disability plans for New Jersey small businesses. We compare plans and explain them to your team in plain English.",
+"kw": "employee benefits New Jersey"
+},
+{
+"group": "Team bios",
+"path": "/about/bryan-tomko/",
+"name": "Bio: Bryan Tomko",
+"title": "Bryan Tomko | The Fig Leaf Agency, Hazlet NJ",
+"desc": "Meet Bryan Tomko of The Fig Leaf Agency, an independent insurance agency in Hazlet, NJ. Talk to Bryan about your auto, home or business coverage.",
+"kw": "Bryan Tomko"
+},
+{
+"group": "Team bios",
+"path": "/about/magdalena-tomko/",
+"name": "Bio: Magdalena Tomko",
+"title": "Magdalena Tomko | The Fig Leaf Agency, Hazlet NJ",
+"desc": "Meet Magdalena Tomko of The Fig Leaf Agency, an independent insurance agency in Hazlet, NJ. Talk to Magdalena about your auto, home or business coverage.",
+"kw": "Magdalena Tomko"
+},
+{
+"group": "Team bios",
+"path": "/about/burke/",
+"name": "Bio: Burke",
+"title": "Burke, The Insurance Guy | The Fig Leaf Agency",
+"desc": "Meet Burke of The Fig Leaf Agency in Hazlet, NJ. A Linden native and Rowan graduate who brings Wall Street experience and hometown service to every client.",
+"kw": "Burke Fig Leaf Agency"
+},
+{
+"group": "Team bios",
+"path": "/about/les-silverman/",
+"name": "Bio: Les Silverman",
+"title": "Les Silverman, Sr. Account Executive | The Fig Leaf Agency",
+"desc": "Meet Les Silverman, Sr. Account Executive at The Fig Leaf Agency, an independent insurance agency in Hazlet, NJ. Talk to Les about your coverage.",
+"kw": "Les Silverman"
+},
+{
+"group": "Team bios",
+"path": "/about/danielle-mohr/",
+"name": "Bio: Danielle Mohr",
+"title": "Danielle Mohr, Business Development | The Fig Leaf Agency",
+"desc": "Meet Danielle Mohr, Business Development Manager and licensed P&C agent at The Fig Leaf Agency in Hazlet, NJ. Coverage you understand, explained with care.",
+"kw": "Danielle Mohr"
+},
+{
+"group": "Team bios",
+"path": "/about/russell-mardonov/",
+"name": "Bio: Russell Mardonov",
+"title": "Russell Mardonov | The Fig Leaf Agency, Hazlet NJ",
+"desc": "Meet Russell Mardonov of The Fig Leaf Agency, an independent insurance agency in Hazlet, NJ. Talk to Russell about your auto, home or business coverage.",
+"kw": "Russell Mardonov"
+},
+{
+"group": "Team bios",
+"path": "/about/chris-oliveira/",
+"name": "Bio: Chris Oliveira",
+"title": "Chris Oliveira, Account Executive | The Fig Leaf Agency",
+"desc": "Meet Chris Oliveira, Account Executive at The Fig Leaf Agency in Hazlet, NJ. Clear answers about your coverage, and a policy that fits your budget.",
+"kw": "Chris Oliveira"
+},
+{
+"group": "Team bios",
+"path": "/about/jarihana-abreu/",
+"name": "Bio: Jarihana Abreu",
+"title": "Jarihana Abreu, Licensed Agent | The Fig Leaf Agency",
+"desc": "Meet Jarihana Abreu, Licensed Insurance Agent at The Fig Leaf Agency in Hazlet, NJ, helping families with home, auto and personal insurance.",
+"kw": "Jarihana Abreu"
+},
+{
+"group": "Team bios",
+"path": "/about/juan-rosario/",
+"name": "Bio: Juan Rosario",
+"title": "Juan Rosario | The Fig Leaf Agency, Hazlet NJ",
+"desc": "Meet Juan Rosario of The Fig Leaf Agency, an independent insurance agency in Hazlet, NJ. Talk to Juan about your auto, home or business coverage.",
+"kw": "Juan Rosario"
+},
+{
+"group": "Team bios",
+"path": "/about/leidy-sepulveda/",
+"name": "Bio: Leidy Sepulveda",
+"title": "Leidy Sepulveda, Customer Service | The Fig Leaf Agency",
+"desc": "Meet Leidy Sepulveda, Customer Service Representative at The Fig Leaf Agency, an independent insurance agency in Hazlet, NJ.",
+"kw": "Leidy Sepulveda"
+},
+{
+"group": "Legal pages",
+"path": "/privacy-policy/",
+"name": "Privacy Policy",
+"title": "Privacy Policy | The Fig Leaf Agency",
+"desc": "How The Fig Leaf Agency collects, uses and protects your personal information, including our SMS privacy policy and the website terms of use.",
+"kw": "Fig Leaf Agency privacy policy"
+},
+{
+"group": "Legal pages",
+"path": "/terms-conditions/",
+"name": "Terms & Conditions",
+"title": "Terms and Conditions | The Fig Leaf Agency",
+"desc": "The terms and conditions for using The Fig Leaf Agency website and receiving SMS and MMS messages from our insurance agency in Hazlet, NJ.",
+"kw": "Fig Leaf Agency terms and conditions"
+}
+];
+  var ENDPOINT = 'https://script.google.com/macros/s/AKfycbxhR85z71EIh1GCcazCWNsgTBIpHDseSJRehvXUt2VI1PVWvlwKM5IR-z283Xid4DCBaQ/exec';
+  var SITE = 'https://figleafagency.com';
+  var PREVIEW = 'https://fig-leaf-concepts.vercel.app';
+  var STORE = 'flSeoReview.v1';
+  var LIMIT = { title: [30, 60], desc: [120, 160] };
+
+  var state = (function () {
+    try { var s = JSON.parse(localStorage.getItem(STORE)); if (s && s.pages) return s; } catch (e) {}
+    return { reviewer: '', rid: '', pages: {} };
+  })();
+  if (!state.rid) state.rid = Math.random().toString(36).slice(2, 10);
+  // share the reviewer name and id with the site's review ticks, if set there
+  try {
+    var t = JSON.parse(localStorage.getItem('flReview.v1'));
+    if (t && t.rid && !Object.keys(state.pages).length) state.rid = t.rid;
+    if (t && t.reviewer && !state.reviewer) state.reviewer = t.reviewer;
+  } catch (e) {}
+  function persist() { try { localStorage.setItem(STORE, JSON.stringify(state)); } catch (e) {} }
+  persist();
+
+  function el(tag, attrs, kids) {
+    var n = document.createElement(tag);
+    for (var k in attrs || {}) {
+      if (k === 'text') n.textContent = attrs[k];
+      else if (k === 'class') n.className = attrs[k];
+      else n.setAttribute(k, attrs[k]);
+    }
+    (kids || []).forEach(function (c) { if (c) n.appendChild(c); });
+    return n;
+  }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function words(s) { return s.toLowerCase().split(/[^a-z0-9&']+/).filter(Boolean); }
+  function hasAll(text, kw) { var w = words(text); return words(kw).every(function (k) { return w.indexOf(k) > -1; }); }
+
+  function cur(p) {
+    var s = state.pages[p.path] || {};
+    return { title: s.title != null ? s.title : p.title, desc: s.desc != null ? s.desc : p.desc, kw: s.kw != null ? s.kw : p.kw, note: s.note || '', verdict: s.verdict || '' };
+  }
+  function edits(p) {
+    var c = cur(p), out = [];
+    if (c.title !== p.title) out.push('Title: ' + c.title);
+    if (c.desc !== p.desc) out.push('Description: ' + c.desc);
+    if (c.kw !== p.kw) out.push('Focus keyword: ' + c.kw);
+    if (c.note.trim()) out.push('Note: ' + c.note.trim());
+    return out;
+  }
+
+  /* ---- sending to the review sheet ---------------------------------- */
+  var pending = {}, timer = null;
+  var syncEl = document.getElementById('sync');
+  function rowFor(p) {
+    var c = cur(p), e = edits(p);
+    if (!c.verdict && !e.length) return { reviewerId: state.rid, key: '/seo-review/#' + p.path, deleted: true };
+    return {
+      reviewer: state.reviewer || '', reviewerId: state.rid, concept: 'SEO', page: p.name, section: 'Google listing',
+      verdict: c.verdict === 'approved' ? 'Like' : c.verdict === 'changes' ? "Don't like" : '',
+      comment: e.join('\n'), url: PREVIEW + p.path, order: PAGES.indexOf(p) + 1,
+      key: '/seo-review/#' + p.path, at: (state.pages[p.path] || {}).at || new Date().toISOString()
+    };
+  }
+  function queue(p) {
+    pending[p.path] = p;
+    clearTimeout(timer);
+    syncEl.textContent = 'Saving…';
+    timer = setTimeout(flush, 1200);
+  }
+  function flush() {
+    var rows = Object.keys(pending).map(function (k) { return rowFor(pending[k]); });
+    pending = {};
+    if (!rows.length) return;
+    fetch(ENDPOINT, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ rows: rows }) })
+      .then(function () { syncEl.textContent = 'All changes sent to the Fig Leaf team'; },
+            function () { syncEl.textContent = 'Saved in this browser. Couldn’t reach the team just now; it will retry.'; rows.forEach(function (r) { var p = PAGES.filter(function (x) { return '/seo-review/#' + x.path === r.key; })[0]; if (p) pending[p.path] = p; }); setTimeout(flush, 15000); });
+  }
+  window.addEventListener('pagehide', function () { if (Object.keys(pending).length) { clearTimeout(timer); flush(); } });
+
+  /* ---- cards ---------------------------------------------------------- */
+  var list = document.getElementById('list');
+  var cards = [];
+  var lastGroup = '';
+  PAGES.forEach(function (p) {
+    if (p.group !== lastGroup) { list.appendChild(el('h2', { class: 'group', text: p.group, 'data-group': p.group })); lastGroup = p.group; }
+    var id = 'p' + PAGES.indexOf(p);
+    var card = el('article', { class: 'card', id: id, 'aria-labelledby': id + 'h' });
+    var urlPath = p.path === '/' ? '' : ' › ' + p.path.replace(/^\/|\/$/g, '').split('/').join(' › ');
+    card.innerHTML =
+      '<div class="card__head"><h3 id="' + id + 'h">' + esc(p.name) + '</h3>' +
+      '<a href="' + PREVIEW + p.path + '" target="_blank" rel="noopener">See the page ↗</a>' +
+      '<span class="status"></span></div>' +
+      '<div class="serp" aria-label="Google preview"><div class="serp__site"><span class="serp__fav"><img src="../assets/pages/assets/fig-leaf-fill.svg" alt=""></span>' +
+      '<span><span class="serp__name">The Fig Leaf Agency</span><br><span class="serp__url">figleafagency.com' + esc(urlPath) + '</span></span></div>' +
+      '<div class="serp__title"></div><div class="serp__desc"></div></div>' +
+      '<p class="cap">Preview of the Google result. Google sometimes rewrites these, but this is what we ask it to show.</p>' +
+      field(id, 'title', 'Title', 'input') + field(id, 'desc', 'Description', 'textarea') + field(id, 'kw', 'Focus keyword', 'input') +
+      '<div class="kwchecks" aria-live="polite"></div>' +
+      '<div class="field"><div class="field__top"><label for="' + id + 'note">Note for the Fig Leaf team (optional)</label></div><textarea id="' + id + 'note" data-k="note" rows="2" placeholder="Anything you’d like changed or explained"></textarea></div>' +
+      '<div class="actions"><button type="button" class="choice choice--ok" data-v="approved" aria-pressed="false">✓ Approve</button>' +
+      '<button type="button" class="choice choice--chg" data-v="changes" aria-pressed="false">✎ Needs changes</button><span class="saved"></span></div>';
+    list.appendChild(card);
+    var c = cur(p);
+    ['title', 'desc', 'kw', 'note'].forEach(function (k) { card.querySelector('[data-k="' + k + '"]').value = c[k]; });
+    card.addEventListener('input', function (e) {
+      var k = e.target.getAttribute('data-k'); if (!k) return;
+      var s = state.pages[p.path] = state.pages[p.path] || {};
+      s[k] = e.target.value; s.at = new Date().toISOString();
+      persist(); paint(p, card); queue(p);
+    });
+    card.addEventListener('click', function (e) {
+      var r = e.target.closest('[data-reset]');
+      if (r) {
+        var k = r.getAttribute('data-reset'), s = state.pages[p.path] = state.pages[p.path] || {};
+        delete s[k]; s.at = new Date().toISOString();
+        card.querySelector('[data-k="' + k + '"]').value = p[k];
+        persist(); paint(p, card); queue(p); return;
+      }
+      var b = e.target.closest('[data-v]'); if (!b) return;
+      var s2 = state.pages[p.path] = state.pages[p.path] || {};
+      var v = b.getAttribute('data-v');
+      s2.verdict = s2.verdict === v ? '' : v; s2.at = new Date().toISOString();
+      persist(); paint(p, card); queue(p); progress();
+    });
+    cards.push({ p: p, card: card });
+    paint(p, card);
+  });
+
+  function field(id, k, label, tag) {
+    var ctl = tag === 'input'
+      ? '<input type="text" id="' + id + k + '" data-k="' + k + '">'
+      : '<textarea id="' + id + k + '" data-k="' + k + '" rows="3"></textarea>';
+    return '<div class="field" data-field="' + k + '"><div class="field__top"><label for="' + id + k + '">' + label + '</label>' +
+      (k === 'kw' ? '' : '<span class="count"></span>') + '</div>' + ctl +
+      '<div class="was">Originally: <span class="was__text"></span> <button type="button" data-reset="' + k + '">Undo my change</button></div></div>';
+  }
+
+  function paint(p, card) {
+    var c = cur(p);
+    var t = card.querySelector('.serp__title'); t.textContent = c.title || '(no title)';
+    var d = card.querySelector('.serp__desc');
+    // bold the keyword words, the way Google bolds what was searched
+    var kws = words(c.kw);
+    d.innerHTML = esc(c.desc || '(no description)').replace(/[A-Za-z0-9&']+/g, function (w) { return kws.indexOf(w.toLowerCase()) > -1 ? '<b>' + w + '</b>' : w; });
+    ['title', 'desc', 'kw'].forEach(function (k) {
+      var f = card.querySelector('[data-field="' + k + '"]');
+      f.classList.toggle('is-edited', c[k] !== p[k]);
+      f.querySelector('.was__text').textContent = p[k];
+      var n = f.querySelector('.count');
+      if (n) {
+        var len = c[k].length, lim = LIMIT[k];
+        n.textContent = len + ' / ' + lim[1] + ' characters';
+        n.className = 'count ' + (len > lim[1] + 5 ? 'bad' : len > lim[1] || len < lim[0] ? 'warn' : 'ok');
+      }
+    });
+    var kc = card.querySelector('.kwchecks');
+    var inT = hasAll(c.title, c.kw), inD = hasAll(c.desc, c.kw);
+    kc.innerHTML = '<span class="count ' + (inT ? 'ok' : 'warn') + '">' + (inT ? '✓ Keyword in title' : '✗ Keyword not in title') + '</span>' +
+      '<span class="count ' + (inD ? 'ok' : 'warn') + '">' + (inD ? '✓ Keyword in description' : '✗ Keyword not in description') + '</span>';
+    card.classList.toggle('is-approved', c.verdict === 'approved');
+    card.classList.toggle('is-changes', c.verdict === 'changes');
+    card.querySelector('.status').textContent = c.verdict === 'approved' ? 'Approved' : c.verdict === 'changes' ? 'Needs changes' : edits(p).length ? 'Edited' : 'To review';
+    card.querySelectorAll('[data-v]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-v') === c.verdict)); });
+    var at = (state.pages[p.path] || {}).at;
+    card.querySelector('.saved').textContent = at ? 'Saved ' + new Date(at).toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) : '';
+    card.dataset.state = c.verdict === 'approved' ? 'approved' : (c.verdict === 'changes' || edits(p).length) ? 'changes' : 'todo';
+  }
+
+  /* ---- progress and filters ------------------------------------------- */
+  function progress() {
+    var n = cards.filter(function (x) { return cur(x.p).verdict === 'approved'; }).length;
+    document.getElementById('prog').textContent = n + ' of ' + cards.length + ' approved';
+    document.getElementById('meter').style.width = (100 * n / cards.length) + '%';
+    applyFilter();
+  }
+  var filter = 'all';
+  document.querySelectorAll('.chip').forEach(function (b) {
+    b.addEventListener('click', function () {
+      filter = b.getAttribute('data-filter');
+      document.querySelectorAll('.chip').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      applyFilter();
+    });
+  });
+  function applyFilter() {
+    var shown = 0, groupShown = {};
+    cards.forEach(function (x) {
+      var on = filter === 'all' || x.card.dataset.state === filter;
+      x.card.hidden = !on; if (on) { shown++; groupShown[x.p.group] = true; }
+    });
+    document.querySelectorAll('h2.group').forEach(function (h) { h.hidden = !groupShown[h.getAttribute('data-group')]; });
+    document.getElementById('empty').style.display = shown ? 'none' : 'block';
+  }
+  progress();
+
+  /* ---- reviewer name -------------------------------------------------- */
+  var nameEl = document.getElementById('reviewer');
+  nameEl.value = state.reviewer || '';
+  nameEl.addEventListener('change', function () {
+    state.reviewer = nameEl.value.trim(); persist();
+    cards.forEach(function (x) { if (state.pages[x.p.path]) pending[x.p.path] = x.p; });
+    if (Object.keys(pending).length) { syncEl.textContent = 'Saving…'; flush(); }
+  });
+
+  /* ---- CSV download ------------------------------------------------- */
+  document.getElementById('download').addEventListener('click', function () {
+    var rows = [['Page', 'URL', 'Status', 'Title', 'Description', 'Focus keyword', 'Note', 'Title changed', 'Description changed', 'Keyword changed']];
+    cards.forEach(function (x) {
+      var p = x.p, c = cur(p);
+      rows.push([p.name, SITE + p.path, c.verdict === 'approved' ? 'Approved' : c.verdict === 'changes' ? 'Needs changes' : '', c.title, c.desc, c.kw, c.note,
+        c.title !== p.title ? 'yes' : '', c.desc !== p.desc ? 'yes' : '', c.kw !== p.kw ? 'yes' : '']);
+    });
+    var csv = '﻿' + rows.map(function (r) { return r.map(function (v) { return '"' + String(v).replace(/"/g, '""') + '"'; }).join(','); }).join('\r\n');
+    var a = el('a', { href: URL.createObjectURL(new Blob([csv], { type: 'text/csv' })), download: 'fig-leaf-seo-review' + (state.reviewer ? '-' + state.reviewer.replace(/\W+/g, '-') : '') + '.csv' });
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+})();
+</script>
+</body>
+</html>

@@ -48,3 +48,12 @@ Vercel settings: Framework Preset "Other", no build command, output directory = 
 
 Business photos on the Business Insurance pages are Adobe Stock picks; the business photo in `assets/photos/` is
 from Unsplash, [ZmzH-M7B6Vk](https://unsplash.com/photos/red-building-ZmzH-M7B6Vk), under the Unsplash License.
+
+## SEO review page
+
+`seo-review/` is a review page for the client, not part of the site (noindex, not linked). It has one card per page
+with a Google result preview and the proposed search title, meta description and focus keyword, which the reviewer
+can edit, approve or mark "Needs changes". Edits are kept in the browser and sent to the client review Google Sheet
+(same Apps Script `ENDPOINT` as `review/review.js`) under the concept **SEO**, section "Google listing": the verdict
+is in the Verdict column (✓ = approved, ✕ = needs changes) and the edited wording is in Comment. A **Download my
+edits (CSV)** button is the fallback. The proposed tags themselves live in the project files under `seo/`.
