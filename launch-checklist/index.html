@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Launch checklist | The Fig Leaf Agency</title>
+<link rel="icon" href="../assets/pages/assets/fig-leaf-fill.svg" type="image/svg+xml">
+<style>
+:root{--ink:#1c2420;--muted:#5d6762;--line:#d9e0dc;--bg:#f4f6f5;--card:#fff;--green:#17402b;--green-2:#2f7a4f;--ok:#14532d;--ok-bg:#d9f2e3;--warn:#7a5200;--warn-bg:#fdf0c8;--bad:#8a1c12;--bad-bg:#fbdcd8;--info:#1d3f72;--info-bg:#dde8f8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+a{color:var(--green-2)}
+code{font:13px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#eef1ef;border-radius:4px;padding:1px 5px;word-break:break-word}
+pre{font:12.5px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#1c2420;color:#e8efe9;border-radius:8px;padding:10px 12px;overflow:auto;margin:8px 0 0}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px}
+header.top{background:var(--green);color:#fff;padding:28px 0 22px}
+header.top h1{margin:0 0 6px;font-size:28px;line-height:1.2}
+header.top p{margin:0 0 6px;color:#dbe8e0;max-width:700px}
+header.top a{color:#fff}
+.bar{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 2px 6px rgba(0,0,0,.04)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding-top:10px;padding-bottom:10px}
+.progress{font-size:14px;font-weight:600}
+.progress .meter{display:inline-block;vertical-align:middle;width:120px;height:8px;background:#e6ebe8;border-radius:4px;overflow:hidden;margin-left:6px}
+.progress .meter i{display:block;height:100%;background:var(--green-2);width:0;transition:width .2s}
+.filters{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font:inherit;font-size:13px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 11px;cursor:pointer;color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
+.btn{font:inherit;font-size:14px;font-weight:600;border-radius:8px;padding:7px 14px;cursor:pointer;border:1px solid var(--green);background:#fff;color:var(--green)}
+.btn:hover{background:#eef3f0}
+.bar .btn{margin-left:auto}
+.howto{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:22px 0 6px;font-size:15px}
+.howto ul{margin:6px 0 0;padding-left:20px}
+.howto li{margin:3px 0}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:13px;color:var(--muted)}
+h2.phase{font-size:24px;margin:36px 0 4px;color:var(--green)}
+p.phase-note{margin:0 0 8px;color:var(--muted);font-size:15px}
+h3.group{font-size:17px;margin:22px 0 8px;color:var(--ink);text-transform:uppercase;letter-spacing:.04em;font-size:13px;color:var(--muted)}
+.item{display:grid;grid-template-columns:28px minmax(0,1fr);gap:4px 12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:0 0 10px}
+.item.is-done{background:#f8fbf9;border-color:#cfe6d8}
+.item.is-done .item__title{color:var(--muted);text-decoration:line-through;text-decoration-color:#9fb6a8}
+.item input[type=checkbox]{width:22px;height:22px;margin:2px 0 0;accent-color:var(--green-2);cursor:pointer}
+.item__head{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.item__title{font-weight:650;font-size:16px;cursor:pointer}
+.tag{font-size:12px;font-weight:600;border-radius:999px;padding:1px 9px;white-space:nowrap}
+.tag--pass{background:var(--ok-bg);color:var(--ok)}
+.tag--fix{background:var(--bad-bg);color:var(--bad)}
+.tag--todo{background:#eef1ef;color:var(--muted)}
+.tag--seo{background:var(--info-bg);color:var(--info)}
+.item__body{grid-column:2;font-size:15px;color:#36403b}
+.item__body p{margin:4px 0}
+.item__body ul{margin:4px 0;padding-left:20px}
+.found{font-size:13px;color:var(--muted);margin-top:6px}
+.found strong{color:var(--ink);font-weight:600}
+.note{grid-column:2;margin-top:6px}
+.note summary{font-size:13px;color:var(--green-2);cursor:pointer}
+.note textarea{display:block;width:100%;font:inherit;font-size:14px;padding:7px 9px;border:1px solid var(--line);border-radius:8px;margin-top:6px;min-height:52px;resize:vertical}
+.empty{display:none;text-align:center;color:var(--muted);padding:30px 0}
+footer{color:var(--muted);font-size:13px;padding:24px 0 40px}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:600px){.bar .btn{margin-left:0}header.top h1{font-size:23px}}
+@media print{.bar,.note,footer .btn{display:none}.item{break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <h1>Launch checklist: moving figleafagency.com to the new site</h1>
+  <p>Everything to finish before, on and after the day figleafagency.com switches from the old Beaver Builder site to the new WordPress site on SiteGround.</p>
+  <p>Items marked <strong>Passes</strong> were checked on the live sites on December 7, 2026 and start ticked. Tick the rest off as you go; your ticks and notes are kept in this browser.</p>
+</div></header>
+
+<div class="bar"><div class="wrap">
+  <span class="progress"><span id="prog">0 of 0 done</span><span class="meter" aria-hidden="true"><i id="meter"></i></span></span>
+  <div class="filters" role="group" aria-label="Show">
+    <button class="chip" data-filter="all" aria-pressed="true">All</button>
+    <button class="chip" data-filter="open" aria-pressed="false">Still open</button>
+    <button class="chip" data-filter="fix" aria-pressed="false">Needs fixing</button>
+    <button class="chip" data-filter="done" aria-pressed="false">Done</button>
+  </div>
+  <button class="btn" id="copy" type="button">Copy open items</button>
+</div></div>
+
+<main class="wrap">
+  <section class="howto">
+    <strong>What the sites look like today</strong>
+    <ul>
+      <li><strong>New site:</strong> <a href="https://bryant30.sg-host.com/">bryant30.sg-host.com</a>, WordPress with the Fig Leaf theme, on SiteGround server 35.212.70.71. 36 pages in its sitemap.</li>
+      <li><strong>Old site:</strong> <a href="https://figleafagency.com/">figleafagency.com</a>, Beaver Builder with Yoast, on SiteGround server 35.212.1.197. Mostly a one-page site plus Privacy, Terms, a quote page, a thank-you page and 31 carrier pages.</li>
+      <li><strong>DNS:</strong> figleafagency.com uses SiteGround's nameservers. Email runs through Microsoft 365 (Outlook MX record), so the email records must not change at launch.</li>
+      <li><strong>Vercel preview:</strong> <a href="https://fig-leaf-concepts.vercel.app/">fig-leaf-concepts.vercel.app</a> and its review tools are all set to noindex. It is not part of the launch.</li>
+    </ul>
+    <div class="legend">
+      <span><span class="tag tag--pass">Passes</span> checked and fine</span>
+      <span><span class="tag tag--fix">Needs fixing</span> a problem found in the check</span>
+      <span><span class="tag tag--seo">SEO build</span> being added to the theme now</span>
+      <span><span class="tag tag--todo">To do</span> not checked yet, or needs a person</span>
+    </div>
+  </section>
+
+  <div id="list"></div>
+  <p class="empty" id="empty">Nothing to show for this filter.</p>
+</main>
+
+<footer class="wrap">
+  <p>Ticks and notes are saved in this browser only. <button class="btn" id="reset" type="button">Clear my ticks and notes</button></p>
+</footer>
+
+<script>
+(function () {
+  var NEW = 'https://bryant30.sg-host.com';
+  // status: pass | fix | seo | todo
+  var DATA = [
+    { phase: 'Before launch', note: 'Do these on the new site while it is still at bryant30.sg-host.com.', groups: [
+      { name: 'Content', items: [
+        { id: 'site-title', s: 'fix', t: 'Set the WordPress site title and tagline',
+          b: '<p>Settings &gt; General. The site is still called "My WordPress", which shows in the browser tab on the 404 page, search results, the login page and the RSS feed. Set it to "The Fig Leaf Agency" and add a tagline.</p>',
+          f: 'The 404 page title is "Page not found | My WordPress".' },
+        { id: 'stray-pages', s: 'fix', t: 'Delete the leftover "Sample Page" and "Get a Quote" pages',
+          b: '<p>Both are in the sitemap with "| My WordPress" titles and no description. <a href="' + NEW + '/get-a-quote/">/get-a-quote/</a> duplicates the real quote page at /crq-form/. Delete both, empty the trash, and redirect <code>/get-a-quote/</code> to <code>/crq-form/</code>.</p>',
+          f: 'Found in <code>/wp-sitemap-posts-page-1.xml</code>.' },
+        { id: 'bop-page', s: 'fix', t: 'Add the Business Owners Policy page to WordPress',
+          b: '<p>The page exists on the Vercel build at /business-owners-policy/ but returns 404 on WordPress, and nothing in the WordPress menus links to it yet.</p>' },
+        { id: 'hash-links', s: 'fix', t: 'Replace the placeholder links that go nowhere',
+          b: '<p>These links point to <code>#</code> today:</p><ul>' +
+             '<li>Every page footer: the address (should open Google Maps), Request Policy Documents, and Follow us on Facebook (the old site uses facebook.com/thefigleafagency).</li>' +
+             '<li>Home hero: See business coverage, and Ask about boat coverage.</li>' +
+             '<li>Home: the Personal and Business links under "Every policy you need", Learn more on Business Insurance and Contractor Policies.</li>' +
+             '<li>Defensive Driving Course, Start the course. The old site links to the drivesafetoday.com referral page with agent ID 267.</li>' +
+             '<li>Home and Testimonials: See all reviews, Review us on Google, and each Read the full review link.</li></ul>',
+          f: '14 on the home page, 9 on Testimonials, 4 on every other page (the footer ones).' },
+        { id: 'agency-content', s: 'todo', t: 'Get the content still owed by the agency',
+          b: '<p>The <a href="../checklist/">Still needed from the agency</a> list: bios, testimonial videos, Health and Pet copy, business page sign-off, Privacy and Terms sign-off, and stock photo licensing picks.</p>' },
+        { id: 'placeholders', s: 'todo', t: 'Make sure no [highlighted placeholder] text is left on any page',
+          b: '<p>Click through every page once the agency content is in. Any yellow placeholder left will be public on launch day.</p>' },
+        { id: 'stock-licence', s: 'todo', t: 'Licence the stock photos and swap in the licensed files',
+          b: '<p>Replace any Adobe Stock preview with the licensed download, keeping the same file name so the alt text stays matched.</p>' },
+        { id: 'privacy-text', s: 'todo', t: 'Confirm the Privacy Policy wording',
+          b: '<p>The Privacy Policy page opens with a "Web Site Terms and Conditions of Use" section. That is how it reads on the old site too, so it was copied as is. Worth a look by the agency before launch.</p>' },
+        { id: 'proofread', s: 'todo', t: 'Proofread contact details and hours on every page',
+          b: '<p>Phone (908) 862-3447, fax (908) 357-2241, quotes@figleafagency.com, 1338 State Route 36. Check the office-hours badge shows the right hours and holidays. The old site also lists a toll-free number, 877-9-THE-FIG, which is not on the new site; decide whether it should be.</p>' }
+      ]},
+      { name: 'Forms and quotes', items: [
+        { id: 'contact-test', s: 'todo', t: 'Send a test message through the contact form',
+          b: '<p>Send one from <a href="' + NEW + '/contact/">/contact/</a> on a phone and one on a computer. Confirm both arrive at quotes@figleafagency.com and not in junk.</p>' },
+        { id: 'smtp', s: 'fix', t: 'Send the site\'s email through Microsoft 365, not the web server',
+          b: '<p>The domain\'s SPF record only allows Microsoft 365 and dnssmarthost to send for figleafagency.com, and ends in <code>-all</code>. Form emails sent straight from the SiteGround server are likely to be rejected or land in junk once the site sends as @figleafagency.com. Install WP Mail SMTP (or similar) and send through the Microsoft 365 mailbox.</p>',
+          f: 'SPF: <code>v=spf1 include:spf.protection.outlook.com include:figleafagency.com.spf.auto.dnssmarthost.net -all</code>' },
+        { id: 'quote-iframe', s: 'pass', t: 'The quote form loads',
+          b: '<p>/crq-form/ embeds the ConsumerRateQuotes form (site key 3006535) and it loads.</p>' },
+        { id: 'quote-test', s: 'todo', t: 'Submit one test quote end to end',
+          b: '<p>Confirm the agency receives it. Ask ConsumerRateQuotes whether the form needs the new pages added to an allowed list.</p>' },
+        { id: 'thank-you', s: 'todo', t: 'Decide what replaces the old /thank-you/ page',
+          b: '<p>The old site has a /thank-you/ page (often used to count form sign-ups). The new site has none. Either build one or redirect it to the home page (see Redirects).</p>' },
+        { id: 'tel-links', s: 'pass', t: 'Phone links dial correctly',
+          b: '<p>Every phone link uses <code>tel:+19088623447</code>.</p>' }
+      ]},
+      { name: 'Links', items: [
+        { id: 'internal-links', s: 'pass', t: 'No broken links inside the site',
+          b: '<p>All 35 internal links across the 36 pages return a working page.</p>' },
+        { id: 'external-links', s: 'todo', t: 'Spot-check the carrier links',
+          b: '<p>On <a href="' + NEW + '/carriers/">/carriers/</a>, test a few claim, payment and customer service links.</p>' },
+        { id: '404', s: 'pass', t: 'Missing pages show a styled 404 page',
+          b: '<p>Correct 404 status and site styling. Its title will be right once the site title is set.</p>' }
+      ]},
+      { name: 'SEO', items: [
+        { id: 'titles', s: 'pass', t: 'Every real page has its own title, description and canonical',
+          b: '<p>All 34 real pages have a title, a meta description, one H1, a canonical tag and <code>lang="en-US"</code>. The client is approving the wording on the SEO review page.</p>' },
+        { id: 'testimonials-desc', s: 'seo', t: 'Give the Testimonials page its own description',
+          b: '<p>It reuses the home page description word for word.</p>' },
+        { id: 'og', s: 'seo', t: 'Add social sharing tags to About and the bio pages',
+          b: '<p>About and all 9 bio pages have no Open Graph tags, so links shared on Facebook or in texts show no picture or summary. The insurance pages, Contact and the quote pages have tags but no share image.</p>' },
+        { id: 'alt', s: 'seo', t: 'Write descriptive alt text for every photo',
+          b: '<p>Every image already has an alt attribute (decorative ones are blank on purpose). The SEO build is reviewing the wording.</p>' },
+        { id: 'schema', s: 'pass', t: 'Structured data is in place',
+          b: '<p>InsuranceAgency on Home, Carriers and Contact; Service and breadcrumbs on each insurance page; ContactPage on Contact. Validate it in Google\'s Rich Results Test after launch.</p>' },
+        { id: 'seo-plugin', s: 'todo', t: 'Decide whether to install an SEO plugin',
+          b: '<p>No SEO plugin is installed. The theme already writes the titles, descriptions and schema, so installing Yoast or Rank Math as-is would print a second set of tags. Pick one source: keep the theme\'s, or install a plugin and turn its title, description and schema output off or move the theme\'s values into it.</p>' },
+        { id: 'sitemap', s: 'pass', t: 'XML sitemap and robots.txt exist',
+          b: '<p>WordPress\'s own sitemap is at /wp-sitemap.xml and robots.txt points to it. Once the two leftover pages are deleted and the BOP page is added, it will list exactly the real pages.</p>' },
+        { id: 'staging-indexable', s: 'fix', t: 'Hide the staging address from Google until launch',
+          b: '<p>bryant30.sg-host.com can be indexed right now: "Discourage search engines" is off and no page has noindex. Google could list the staging copy alongside the old site. Tick Settings &gt; Reading &gt; "Discourage search engines" now, and untick it on launch day (it is on the launch-day list).</p>' },
+        { id: 'review-tools', s: 'pass', t: 'The SEO review and agency checklist pages are hidden',
+          b: '<p>/seo-review/ and /checklist/ only exist on the Vercel preview, both with noindex. They are not on WordPress, so nothing moves to figleafagency.com.</p>' }
+      ]},
+      { name: 'Redirects from the old site', items: [
+        { id: 'old-urls', s: 'pass', t: 'The old main pages keep their addresses',
+          b: '<p>/, /privacy-policy/, /terms-conditions/ and /crq/ all exist on the new site at the same address.</p>' },
+        { id: 'redirects', s: 'todo', t: 'Set up 301 redirects for the old addresses that are gone',
+          b: '<p>Google has the old site\'s 31 carrier pages (like /carrier/travelers/) and /thank-you/. They return 404 on the new site. Add these with the Redirection plugin, or in the new site\'s .htaccess above the WordPress block:</p>' +
+             '<pre>RedirectMatch 301 ^/carrier/.*$ /carriers/\nRedirect 301 /thank-you/ /\nRedirect 301 /get-a-quote/ /crq-form/</pre>',
+          f: 'From the old site\'s Yoast sitemaps: page-sitemap.xml and carrier-sitemap.xml.' }
+      ]},
+      { name: 'Phones and accessibility', items: [
+        { id: 'mobile', s: 'pass', t: 'Pages fit a phone screen',
+          b: '<p>12 key pages checked at iPhone width (390px): none scroll sideways.</p>' },
+        { id: 'a11y-basics', s: 'pass', t: 'Accessibility basics are in place',
+          b: '<p>Skip-to-content link, labelled menus, alt attributes on every image, and labelled form fields.</p>' },
+        { id: 'keyboard', s: 'todo', t: 'Do a keyboard and real-phone run-through',
+          b: '<p>Tab through the menus, the hero cards, the office-hours and News popovers and the Language button. Check the gold-on-dark text is readable in sunlight on a real phone, on both iPhone and Android.</p>' }
+      ]},
+      { name: 'Speed', items: [
+        { id: 'speed', s: 'pass', t: 'The home page loads quickly',
+          b: '<p>Main image shown at about 1.5 s, no layout jumping (CLS 0), server reply about 0.4 s, and 35 of 40 images load only when scrolled to. Measured on a computer without the cache.</p>' },
+        { id: 'logo', s: 'fix', t: 'Shrink the logo and hero photos',
+          b: '<p>The logo is a 295 KB PNG, 1200px wide, shown at about 210px in the header and footer. Use the SVG logo or a 440px version. The hero car photo is also 295 KB at 1600px wide.</p>' },
+        { id: 'sg-optimizer', s: 'todo', t: 'Turn on SiteGround Optimizer image and file settings',
+          b: '<p>Caching is working (pages come back as cache hits). Also turn on WebP images (none are served as WebP today), and CSS and JS minifying, then re-test the pages.</p>' }
+      ]},
+      { name: 'Analytics and Google accounts', items: [
+        { id: 'ga4', s: 'fix', t: 'Install Google Analytics 4',
+          b: '<p>Neither the new site nor the old site has any analytics tag. Add GA4 (Site Kit, or the tag in the theme) before launch so the first day is counted. Track quote form opens, contact form sends and phone taps as key events.</p>' },
+        { id: 'gsc', s: 'todo', t: 'Set up Google Search Console for the domain',
+          b: '<p>Add figleafagency.com as a Domain property, verified with a TXT record in SiteGround DNS. The old site has no verification tag, so this is probably new.</p>' },
+        { id: 'bing', s: 'todo', t: 'Add Bing Webmaster Tools', b: '<p>Import it straight from Search Console.</p>' },
+        { id: 'gbp', s: 'todo', t: 'Get the Google Business Profile review link',
+          b: '<p>It is needed for the "Review us on Google" and "See all reviews" links. The profile\'s website stays figleafagency.com.</p>' }
+      ]},
+      { name: 'Security and backups', items: [
+        { id: 'backup-old', s: 'todo', t: 'Take a full backup of the old site and download it',
+          b: '<p>SiteGround backup of files and database. Keep a downloaded copy for at least 90 days.</p>' },
+        { id: 'updates', s: 'todo', t: 'Update WordPress and plugins, and remove what is not used',
+          b: '<p>Update core and plugins, delete unused plugins and default themes, use strong passwords and turn on two-factor login in SiteGround Security.</p>' },
+        { id: 'timezone', s: 'todo', t: 'Set the WordPress time zone to New York',
+          b: '<p>Settings &gt; General. No time zone is set now, so WordPress is on UTC.</p>' }
+      ]}
+    ]},
+    { phase: 'Launch day', note: 'Pick a quiet time, such as after 5 PM or a weekend, and tell the agency first. Allow about two hours.', groups: [
+      { name: 'Switch the domain', items: [
+        { id: 'freeze', s: 'todo', t: 'Freeze changes on the old site and take a fresh backup of the new site' },
+        { id: 'dns-snapshot', s: 'todo', t: 'Screenshot the whole DNS zone before changing anything',
+          b: '<p>Keep the MX, SPF and any other email records exactly as they are. Email runs through Microsoft 365 and must not move.</p>' },
+        { id: 'switch', s: 'todo', t: 'Point figleafagency.com at the new site',
+          b: '<p>Both sites are at SiteGround. Either change the new site\'s primary domain to figleafagency.com in Site Tools (Domain &gt; Change Primary Domain), or point the A record for figleafagency.com at the new site\'s IP (35.212.70.71; www already follows it). Ask SiteGround support which they prefer for two sites on the same account.</p>' },
+        { id: 'urls', s: 'todo', t: 'Change every bryant30.sg-host.com address to https://figleafagency.com',
+          b: '<p>Settings &gt; General (WordPress and Site address), then a database search-and-replace (SiteGround does this with Change Primary Domain, or use Better Search Replace). View the page source of a few pages afterwards and search for "sg-host". Check the contact form\'s <code>data-endpoint</code> now says figleafagency.com.</p>' },
+        { id: 'ssl', s: 'todo', t: 'Install the SSL certificate and force HTTPS',
+          b: '<p>Let\'s Encrypt for figleafagency.com and www in Site Tools &gt; Security &gt; SSL Manager, then turn on HTTPS Enforce. Check that http:// and www both land on https://figleafagency.com/.</p>' },
+        { id: 'unhide', s: 'todo', t: 'Untick "Discourage search engines"',
+          b: '<p>Then check robots.txt has no <code>Disallow: /</code> and the home page source has no <code>noindex</code>. This is the step most often missed.</p>' },
+        { id: 'redirects-live', s: 'todo', t: 'Turn on the redirects and test a few old carrier addresses' },
+        { id: 'purge', s: 'todo', t: 'Purge the SiteGround cache' }
+      ]},
+      { name: 'Smoke test', items: [
+        { id: 'smoke-pages', s: 'todo', t: 'Click every menu and footer link on a phone and a computer' },
+        { id: 'smoke-forms', s: 'todo', t: 'Send a contact form and a test quote from the live domain' },
+        { id: 'smoke-email', s: 'todo', t: 'Send and receive one email at quotes@figleafagency.com', b: '<p>Proves the email records survived the DNS change.</p>' },
+        { id: 'smoke-ga', s: 'todo', t: 'Watch yourself appear in Google Analytics real-time' }
+      ]}
+    ]},
+    { phase: 'After launch', note: 'The first two weeks.', groups: [
+      { name: 'Google', items: [
+        { id: 'submit-sitemap', s: 'todo', t: 'Submit the sitemap in Search Console', b: '<p>https://figleafagency.com/wp-sitemap.xml. Then inspect the home page and the main insurance pages and request indexing.</p>' },
+        { id: 'watch-404', s: 'todo', t: 'Check Search Console for 404s each week for a month', b: '<p>Add a redirect for any old address Google still tries.</p>' },
+        { id: 'rich-results', s: 'todo', t: 'Run the Rich Results Test on Home and Auto Insurance' },
+        { id: 'psi', s: 'todo', t: 'Run PageSpeed Insights on a phone for Home and Auto Insurance', b: '<p>Fix anything in red. (The free daily quota was used up when this list was made.)</p>' },
+        { id: 'brand-search', s: 'todo', t: 'Search "Fig Leaf Agency" and "insurance agency Hazlet NJ" after a week', b: '<p>Check the new titles and descriptions show and nothing points at the staging address.</p>' }
+      ]},
+      { name: 'Housekeeping', items: [
+        { id: 'listings', s: 'todo', t: 'Update links elsewhere', b: '<p>Facebook page, Google Business Profile, BNI and Gateway Chamber listings, and email signatures, pointing at the new page addresses where they have changed.</p>' },
+        { id: 'uptime', s: 'todo', t: 'Set up uptime alerts and a backup schedule', b: '<p>SiteGround daily backups plus a free uptime monitor that emails you if the site goes down.</p>' },
+        { id: 'old-site', s: 'todo', t: 'Retire the old site after 30 days', b: '<p>Keep the downloaded backup, then remove the old site from SiteGround.</p>' },
+        { id: 'vercel', s: 'todo', t: 'Lock or take down the Vercel preview once the client signs off', b: '<p>It is already noindex, so this is tidying rather than urgent.</p>' }
+      ]}
+    ]}
+  ];
+
+  var KEY = 'figleaf-launch-checklist-v1';
+  var state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+  var LABEL = { pass: 'Passes', fix: 'Needs fixing', seo: 'SEO build', todo: 'To do' };
+  function isDone(it) { var st = state[it.id]; if (st && typeof st.done === 'boolean') return st.done; return it.s === 'pass'; }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  var all = [];
+  var list = document.getElementById('list');
+  var html = '';
+  DATA.forEach(function (ph) {
+    html += '<section class="phase-wrap"><h2 class="phase">' + esc(ph.phase) + '</h2><p class="phase-note">' + esc(ph.note) + '</p>';
+    ph.groups.forEach(function (g) {
+      html += '<div class="grp"><h3 class="group">' + esc(g.name) + '</h3>';
+      g.items.forEach(function (it) {
+        it.phase = ph.phase; all.push(it);
+        var cid = 'c-' + it.id;
+        html += '<article class="item" data-id="' + it.id + '" data-s="' + it.s + '">' +
+          '<input type="checkbox" id="' + cid + '">' +
+          '<div><div class="item__head"><label class="item__title" for="' + cid + '">' + esc(it.t) + '</label><span class="tag tag--' + it.s + '">' + LABEL[it.s] + '</span></div></div>' +
+          ((it.b || it.f) ? '<div class="item__body">' + (it.b || '') + (it.f ? '<p class="found"><strong>Found:</strong> ' + it.f + '</p>' : '') + '</div>' : '') +
+          '<details class="note"><summary>Add a note</summary><label class="visually-hidden" for="n-' + it.id + '">Note</label><textarea id="n-' + it.id + '"></textarea></details>' +
+          '</article>';
+      });
+      html += '</div>';
+    });
+    html += '</section>';
+  });
+  list.innerHTML = html;
+
+  var byId = {}; all.forEach(function (it) { byId[it.id] = it; });
+  var filter = 'all';
+
+  function paint() {
+    var done = 0;
+    list.querySelectorAll('.item').forEach(function (el) {
+      var it = byId[el.dataset.id], d = isDone(it);
+      if (d) done++;
+      el.classList.toggle('is-done', d);
+      el.querySelector('input').checked = d;
+      var show = filter === 'all' || (filter === 'open' && !d) || (filter === 'done' && d) || (filter === 'fix' && !d && it.s === 'fix');
+      el.hidden = !show;
+    });
+    list.querySelectorAll('.grp').forEach(function (g) { g.hidden = !g.querySelector('.item:not([hidden])'); });
+    list.querySelectorAll('.phase-wrap').forEach(function (p) { p.hidden = !p.querySelector('.item:not([hidden])'); });
+    document.getElementById('empty').style.display = list.querySelector('.item:not([hidden])') ? 'none' : 'block';
+    document.getElementById('prog').textContent = done + ' of ' + all.length + ' done';
+    document.getElementById('meter').style.width = (100 * done / all.length) + '%';
+  }
+
+  list.querySelectorAll('.item').forEach(function (el) {
+    var id = el.dataset.id, ta = el.querySelector('textarea');
+    var st = state[id] || {};
+    if (st.note) { ta.value = st.note; el.querySelector('details').open = true; }
+    el.querySelector('input').addEventListener('change', function (e) {
+      state[id] = state[id] || {}; state[id].done = e.target.checked; save(); paint();
+    });
+    ta.addEventListener('input', function () { state[id] = state[id] || {}; state[id].note = ta.value; save(); });
+  });
+
+  document.querySelectorAll('.chip').forEach(function (b) {
+    b.addEventListener('click', function () {
+      filter = b.dataset.filter;
+      document.querySelectorAll('.chip').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      paint();
+    });
+  });
+
+  document.getElementById('copy').addEventListener('click', function () {
+    var out = [], last = '';
+    all.forEach(function (it) {
+      if (isDone(it)) return;
+      if (it.phase !== last) { out.push((out.length ? '\n' : '') + it.phase.toUpperCase()); last = it.phase; }
+      var n = state[it.id] && state[it.id].note ? ' (note: ' + state[it.id].note.replace(/\s+/g, ' ') + ')' : '';
+      out.push('[ ] ' + it.t + (it.s === 'fix' ? '  [needs fixing]' : '') + n);
+    });
+    var text = out.join('\n'), btn = this;
+    function ok() { btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy open items'; }, 1600); }
+    if (navigator.clipboard) navigator.clipboard.writeText(text).then(ok, function () { window.prompt('Copy this:', text); });
+    else window.prompt('Copy this:', text);
+  });
+
+  document.getElementById('reset').addEventListener('click', function () {
+    if (!window.confirm('Clear your ticks and notes on this computer?')) return;
+    state = {}; save();
+    list.querySelectorAll('textarea').forEach(function (t) { t.value = ''; });
+    paint();
+  });
+
+  paint();
+})();
+</script>
+</body>
+</html>
