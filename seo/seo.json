@@ -1,0 +1,560 @@
+{
+ "_about": "The search tags, share images, schema details and photo alt text for every page. Edit this file, then run: python3 seo/apply.py && python3 wordpress/build/convert.py. See seo/README.md.",
+ "site": "https://figleafagency.com",
+ "agency": {
+  "name": "The Fig Leaf Agency",
+  "alternateName": "Fig Leaf Insurance Agency",
+  "description": "Independent insurance agency in Hazlet, NJ offering auto, home, renters, condo, boat, umbrella, life, health, pet and business insurance from top-rated carriers.",
+  "telephone": "+1-908-862-3447",
+  "faxNumber": "+1-908-357-2241",
+  "email": "quotes@figleafagency.com",
+  "streetAddress": "1338 State Route 36",
+  "addressLocality": "Hazlet",
+  "addressRegion": "NJ",
+  "postalCode": "07730",
+  "opens": "09:00",
+  "closes": "17:00",
+  "days": [
+   "Monday",
+   "Tuesday",
+   "Wednesday",
+   "Thursday",
+   "Friday"
+  ],
+  "logo": "home/assets/figleaf-logo-full.png",
+  "image": "og/fig-leaf-og-office.jpg",
+  "sameAs": [
+   "https://www.facebook.com/thefigleafagency/"
+  ]
+ },
+ "pages": [
+  {
+   "path": "/",
+   "name": "Homepage",
+   "title": "NJ Insurance Agency in Hazlet | The Fig Leaf Agency",
+   "description": "Independent insurance agency in Hazlet, NJ. We compare top carriers for auto, home, boat and business insurance, then explain every line. Call (908) 862-3447.",
+   "focus_keyword": "insurance agency Hazlet NJ",
+   "og_title": "We cover your car, your home, your business and your boat",
+   "og_description": "We cover what matters. We uncover everything else. Auto, home, boat and business insurance from an independent agency in Hazlet, NJ.",
+   "og_image": "og/fig-leaf-og-home.jpg"
+  },
+  {
+   "path": "/about/",
+   "name": "About",
+   "title": "About Us | Independent Insurance Agency in Hazlet, NJ",
+   "description": "Meet The Fig Leaf Agency, an independent insurance agency in Hazlet, NJ built on lower insurance costs, personal service and keeping our word. Meet the team.",
+   "focus_keyword": "independent insurance agency Hazlet",
+   "og_title": "Insurance, explained by people who keep their word.",
+   "og_description": "Lower insurance costs and personal service, from an independent agency in Hazlet, NJ. Our story and the people behind your policy.",
+   "og_image": "og/fig-leaf-og-team.jpg"
+  },
+  {
+   "path": "/about/testimonials/",
+   "name": "Testimonials",
+   "title": "Client Reviews and Testimonials | The Fig Leaf Agency",
+   "description": "Hear it from the people we protect. The Fig Leaf Agency in Hazlet, NJ is rated 5.0 across 140+ Google reviews for auto, home and business insurance.",
+   "focus_keyword": "Fig Leaf Agency reviews",
+   "og_title": "Hear it from our clients",
+   "og_description": "Rated 5.0 across 140+ Google reviews. Watch and read what clients say about The Fig Leaf Agency in Hazlet, NJ.",
+   "og_image": "og/fig-leaf-og-testimonials.jpg"
+  },
+  {
+   "path": "/about/bryan-tomko/",
+   "name": "Bryan Tomko",
+   "title": "Bryan Tomko | The Fig Leaf Agency, Hazlet NJ",
+   "description": "Meet Bryan Tomko of The Fig Leaf Agency, an independent insurance agency in Hazlet, NJ. Talk to Bryan about your auto, home or business coverage.",
+   "focus_keyword": "Bryan Tomko",
+   "og_title": "Meet Bryan Tomko",
+   "og_description": "Bryan Tomko of The Fig Leaf Agency, an independent insurance agency in Hazlet, NJ.",
+   "og_image": "og/fig-leaf-og-team.jpg",
+   "person": {
+    "jobTitle": ""
+   }
+  },
+  {
+   "path": "/about/magdalena-tomko/",
+   "name": "Magdalena Tomko",
+   "title": "Magdalena Tomko | The Fig Leaf Agency, Hazlet NJ",
+   "description": "Meet Magdalena Tomko of The Fig Leaf Agency, an independent insurance agency in Hazlet, NJ. Talk to Magdalena about your auto, home or business coverage.",
+   "focus_keyword": "Magdalena Tomko",
+   "og_title": "Meet Magdalena Tomko",
+   "og_description": "Magdalena Tomko of The Fig Leaf Agency, an independent insurance agency in Hazlet, NJ.",
+   "og_image": "og/fig-leaf-og-team.jpg",
+   "person": {
+    "jobTitle": ""
+   }
+  },
+  {
+   "path": "/about/burke/",
+   "name": "Burke",
+   "title": "Burke, The Insurance Guy | The Fig Leaf Agency",
+   "description": "Meet Burke of The Fig Leaf Agency in Hazlet, NJ. A Linden native and Rowan graduate who brings Wall Street experience and hometown service to every client.",
+   "focus_keyword": "Burke Fig Leaf Agency",
+   "og_title": "Meet Burke, The Insurance Guy",
+   "og_description": "Trading-floor discipline, hometown service. Burke of The Fig Leaf Agency in Hazlet, NJ.",
+   "og_image": "og/fig-leaf-og-team.jpg",
+   "person": {
+    "jobTitle": ""
+   }
+  },
+  {
+   "path": "/about/les-silverman/",
+   "name": "Les Silverman",
+   "title": "Les Silverman, Sr. Account Executive | The Fig Leaf Agency",
+   "description": "Meet Les Silverman, Sr. Account Executive at The Fig Leaf Agency, an independent insurance agency in Hazlet, NJ. Talk to Les about your coverage.",
+   "focus_keyword": "Les Silverman",
+   "og_title": "Meet Les Silverman",
+   "og_description": "Les Silverman, Sr. Account Executive at The Fig Leaf Agency in Hazlet, NJ.",
+   "og_image": "og/fig-leaf-og-team.jpg",
+   "person": {
+    "jobTitle": "Sr. Account Executive"
+   }
+  },
+  {
+   "path": "/about/danielle-mohr/",
+   "name": "Danielle Mohr",
+   "title": "Danielle Mohr, Business Development | The Fig Leaf Agency",
+   "description": "Meet Danielle Mohr, Business Development Manager and licensed P&C agent at The Fig Leaf Agency in Hazlet, NJ. Coverage you understand, explained with care.",
+   "focus_keyword": "Danielle Mohr",
+   "og_title": "Meet Danielle Mohr",
+   "og_description": "Coverage you understand, explained by someone who cares. Danielle Mohr of The Fig Leaf Agency in Hazlet, NJ.",
+   "og_image": "og/fig-leaf-og-team.jpg",
+   "person": {
+    "jobTitle": "Business Development Manager"
+   }
+  },
+  {
+   "path": "/about/russell-mardonov/",
+   "name": "Russell Mardonov",
+   "title": "Russell Mardonov | The Fig Leaf Agency, Hazlet NJ",
+   "description": "Meet Russell Mardonov of The Fig Leaf Agency, an independent insurance agency in Hazlet, NJ. Talk to Russell about your auto, home or business coverage.",
+   "focus_keyword": "Russell Mardonov",
+   "og_title": "Meet Russell Mardonov",
+   "og_description": "Russell Mardonov of The Fig Leaf Agency, an independent insurance agency in Hazlet, NJ.",
+   "og_image": "og/fig-leaf-og-team.jpg",
+   "person": {
+    "jobTitle": ""
+   }
+  },
+  {
+   "path": "/about/chris-oliveira/",
+   "name": "Chris Oliveira",
+   "title": "Chris Oliveira, Account Executive | The Fig Leaf Agency",
+   "description": "Meet Chris Oliveira, Account Executive at The Fig Leaf Agency in Hazlet, NJ. Clear answers about your coverage, and a policy that fits your budget.",
+   "focus_keyword": "Chris Oliveira",
+   "og_title": "Meet Chris Oliveira",
+   "og_description": "Here to explain, not just to sell. Chris Oliveira of The Fig Leaf Agency in Hazlet, NJ.",
+   "og_image": "og/fig-leaf-og-team.jpg",
+   "person": {
+    "jobTitle": "Account Executive"
+   }
+  },
+  {
+   "path": "/about/jarihana-abreu/",
+   "name": "Jarihana Abreu",
+   "title": "Jarihana Abreu, Licensed Agent | The Fig Leaf Agency",
+   "description": "Meet Jarihana Abreu, Licensed Insurance Agent at The Fig Leaf Agency in Hazlet, NJ, helping families with home, auto and personal insurance.",
+   "focus_keyword": "Jarihana Abreu",
+   "og_title": "Meet Jarihana Abreu",
+   "og_description": "Insurance for your home, your car and your family. Jarihana Abreu of The Fig Leaf Agency in Hazlet, NJ.",
+   "og_image": "og/fig-leaf-og-team.jpg",
+   "person": {
+    "jobTitle": "Licensed Insurance Agent"
+   }
+  },
+  {
+   "path": "/about/juan-rosario/",
+   "name": "Juan Rosario",
+   "title": "Juan Rosario | The Fig Leaf Agency, Hazlet NJ",
+   "description": "Meet Juan Rosario of The Fig Leaf Agency, an independent insurance agency in Hazlet, NJ. Talk to Juan about your auto, home or business coverage.",
+   "focus_keyword": "Juan Rosario",
+   "og_title": "Meet Juan Rosario",
+   "og_description": "Juan Rosario of The Fig Leaf Agency, an independent insurance agency in Hazlet, NJ.",
+   "og_image": "og/fig-leaf-og-team.jpg",
+   "person": {
+    "jobTitle": ""
+   }
+  },
+  {
+   "path": "/about/leidy-sepulveda/",
+   "name": "Leidy Sepulveda",
+   "title": "Leidy Sepulveda, Customer Service | The Fig Leaf Agency",
+   "description": "Meet Leidy Sepulveda, Customer Service Representative at The Fig Leaf Agency, an independent insurance agency in Hazlet, NJ.",
+   "focus_keyword": "Leidy Sepulveda",
+   "og_title": "Meet Leidy Sepulveda",
+   "og_description": "Leidy Sepulveda, Customer Service Representative at The Fig Leaf Agency in Hazlet, NJ.",
+   "og_image": "og/fig-leaf-og-team.jpg",
+   "person": {
+    "jobTitle": "Customer Service Representative"
+   }
+  },
+  {
+   "path": "/carriers/",
+   "name": "Carriers",
+   "title": "Insurance Carrier Claims and Payments | The Fig Leaf Agency",
+   "description": "Report a claim, make a payment or reach customer service for your insurance carrier, from Progressive to Travelers. The Fig Leaf Agency, Hazlet, NJ.",
+   "focus_keyword": "insurance carrier claims",
+   "og_title": "Your carrier, one click away",
+   "og_description": "Select your insurance carrier to file a claim, make a payment or find customer service. The Fig Leaf Agency, Hazlet, NJ.",
+   "og_image": "og/fig-leaf-og-office.jpg"
+  },
+  {
+   "path": "/contact/",
+   "name": "Contact",
+   "title": "Contact an Insurance Agent in Hazlet, NJ | Fig Leaf Agency",
+   "description": "Call (908) 862-3447, email quotes@figleafagency.com or visit us at 1338 State Route 36 in Hazlet, NJ. Talk to a real insurance agent, usually the same day.",
+   "focus_keyword": "insurance agent Hazlet NJ",
+   "og_title": "Talk to a real person, right here in Hazlet.",
+   "og_description": "Call, email or visit The Fig Leaf Agency, an independent insurance agency on Route 36 in Hazlet, NJ.",
+   "og_image": "og/fig-leaf-og-office.jpg"
+  },
+  {
+   "path": "/crq/",
+   "name": "Quote page",
+   "title": "Get a Free Insurance Quote in NJ | The Fig Leaf Agency",
+   "description": "Get a free auto, home, renters or condo insurance quote from The Fig Leaf Agency. We compare top carriers for you, with no obligation. Or call (908) 862-3447.",
+   "focus_keyword": "free insurance quote NJ",
+   "og_title": "Get your Free Insurance Quote",
+   "og_description": "Fast, free auto, home, renters and condo insurance estimates from an independent agency in Hazlet, NJ.",
+   "og_image": "og/fig-leaf-og-home.jpg"
+  },
+  {
+   "path": "/crq-form/",
+   "name": "Quote form",
+   "title": "Insurance Quote Form | The Fig Leaf Agency",
+   "description": "Start your free auto, home, renters or condo insurance quote online. Enter your address and The Fig Leaf Agency in Hazlet, NJ will compare rates for you.",
+   "focus_keyword": "insurance quote form",
+   "og_title": "Get your Free Insurance Quote",
+   "og_description": "Fast, free auto, home, renters and condo insurance estimates from an independent agency in Hazlet, NJ.",
+   "og_image": "og/fig-leaf-og-home.jpg"
+  },
+  {
+   "path": "/privacy-policy/",
+   "name": "Privacy Policy",
+   "title": "Privacy Policy | The Fig Leaf Agency",
+   "description": "How The Fig Leaf Agency collects, uses and protects your personal information, including our SMS privacy policy and the website terms of use.",
+   "focus_keyword": "Fig Leaf Agency privacy policy",
+   "og_title": "Privacy Policy | The Fig Leaf Agency",
+   "og_description": "How The Fig Leaf Agency collects, uses and protects your personal information, including our SMS privacy policy.",
+   "og_image": "og/fig-leaf-og-team.jpg"
+  },
+  {
+   "path": "/terms-conditions/",
+   "name": "Terms & Conditions",
+   "title": "Terms and Conditions | The Fig Leaf Agency",
+   "description": "The terms and conditions for using The Fig Leaf Agency website and receiving SMS and MMS messages from our insurance agency in Hazlet, NJ.",
+   "focus_keyword": "Fig Leaf Agency terms and conditions",
+   "og_title": "Terms and Conditions | The Fig Leaf Agency",
+   "og_description": "The terms and conditions for using The Fig Leaf Agency website and SMS/MMS messages.",
+   "og_image": "og/fig-leaf-og-team.jpg"
+  },
+  {
+   "path": "/auto-insurance/",
+   "name": "Auto Insurance",
+   "title": "Auto Insurance in New Jersey | The Fig Leaf Agency",
+   "description": "Compare New Jersey auto insurance from top carriers with The Fig Leaf Agency in Hazlet. Liability, PIP, collision and comprehensive, explained line by line.",
+   "focus_keyword": "auto insurance New Jersey",
+   "og_title": "Insurance for the way you actually drive.",
+   "og_description": "Every mile you drive, covered. Auto insurance from an independent agency in Hazlet, NJ.",
+   "og_image": "og/fig-leaf-og-auto.jpg",
+   "service": "Auto insurance"
+  },
+  {
+   "path": "/homeowners-insurance/",
+   "name": "Homeowners Insurance",
+   "title": "Homeowners Insurance in New Jersey | The Fig Leaf Agency",
+   "description": "Homeowners insurance in New Jersey from The Fig Leaf Agency. We compare top carriers to cover your dwelling, belongings and liability. Call (908) 862-3447.",
+   "focus_keyword": "homeowners insurance New Jersey",
+   "og_title": "Everything under your roof, covered properly.",
+   "og_description": "Your home, covered from the ground up. Homeowners, condo and renters insurance from an independent agency in Hazlet, NJ.",
+   "og_image": "og/fig-leaf-og-homeowners.jpg",
+   "service": "Homeowners insurance"
+  },
+  {
+   "path": "/renters-insurance/",
+   "name": "Renters Insurance",
+   "title": "Renters Insurance in New Jersey | The Fig Leaf Agency",
+   "description": "Renters insurance in New Jersey covers your belongings, liability and extra living costs. Compare carriers and bundle with auto at The Fig Leaf Agency.",
+   "focus_keyword": "renters insurance New Jersey",
+   "og_title": "Your landlord insures the walls. We’ll insure the rest.",
+   "og_description": "Your landlord covers the building. Renters insurance covers your things.",
+   "og_image": "og/fig-leaf-og-renters.jpg",
+   "service": "Renters insurance"
+  },
+  {
+   "path": "/condo-insurance/",
+   "name": "Condo Insurance",
+   "title": "Condo Insurance in New Jersey | The Fig Leaf Agency",
+   "description": "Condo insurance in New Jersey for your unit’s interior, belongings, liability and loss assessments, where your association’s master policy stops.",
+   "focus_keyword": "condo insurance New Jersey",
+   "og_title": "What’s inside your walls is up to you.",
+   "og_description": "Your association covers the building. What’s inside your walls is up to you.",
+   "og_image": "og/fig-leaf-og-homeowners.jpg",
+   "service": "Condo insurance"
+  },
+  {
+   "path": "/boat-insurance/",
+   "name": "Boat Insurance",
+   "title": "Boat Insurance in New Jersey | The Fig Leaf Agency",
+   "description": "Boat insurance in New Jersey from The Fig Leaf Agency in Hazlet. Liability, physical damage, uninsured boaters and emergency service, explained clearly.",
+   "focus_keyword": "boat insurance New Jersey",
+   "og_title": "Boat insurance as ready for the water as you are.",
+   "og_description": "Boat insurance as ready for the water as you are. From an independent agency in Hazlet, NJ.",
+   "og_image": "og/fig-leaf-og-boat.jpg",
+   "service": "Boat insurance"
+  },
+  {
+   "path": "/personal-umbrella-insurance/",
+   "name": "Personal Umbrella Insurance",
+   "title": "Personal Umbrella Insurance in NJ | The Fig Leaf Agency",
+   "description": "Personal umbrella insurance in New Jersey adds liability coverage above your home and auto policies, to protect your savings and future earnings.",
+   "focus_keyword": "personal umbrella insurance NJ",
+   "og_title": "An extra layer over everything else.",
+   "og_description": "An extra layer over everything else. Personal umbrella insurance from an independent agency in Hazlet, NJ.",
+   "og_image": "og/fig-leaf-og-umbrella.jpg",
+   "service": "Umbrella insurance"
+  },
+  {
+   "path": "/health-insurance/",
+   "name": "Health Insurance",
+   "title": "Health Insurance in New Jersey | The Fig Leaf Agency",
+   "description": "Compare individual and family health insurance plans in New Jersey with The Fig Leaf Agency. We explain what each plan really covers before you choose.",
+   "focus_keyword": "health insurance New Jersey",
+   "og_title": "Health plans are confusing on purpose. We’re not.",
+   "og_description": "Health plans are confusing on purpose. We’re not. Individual and family plans from an independent agency in Hazlet, NJ.",
+   "og_image": "og/fig-leaf-og-life.jpg",
+   "service": "Health insurance"
+  },
+  {
+   "path": "/life-insurance/",
+   "name": "Life Insurance",
+   "title": "Life Insurance in New Jersey | The Fig Leaf Agency",
+   "description": "Compare term and permanent life insurance in New Jersey with The Fig Leaf Agency in Hazlet. Plain-English answers and quotes from top rated carriers.",
+   "focus_keyword": "life insurance New Jersey",
+   "og_title": "Keep looking after the people you love, even when you can’t be there.",
+   "og_description": "Keep looking after the people you love. Life insurance from an independent agency in Hazlet, NJ.",
+   "og_image": "og/fig-leaf-og-life.jpg",
+   "service": "Life insurance"
+  },
+  {
+   "path": "/pet-insurance/",
+   "name": "Pet Insurance",
+   "title": "Pet Insurance in New Jersey | The Fig Leaf Agency",
+   "description": "Pet insurance in New Jersey helps pay vet bills when your dog or cat is sick or injured, from accidents and illnesses to routine wellness care.",
+   "focus_keyword": "pet insurance New Jersey",
+   "og_title": "They’re family. Vet bills can arrive without warning.",
+   "og_description": "They’re family. Pet insurance from an independent agency in Hazlet, NJ.",
+   "og_image": "og/fig-leaf-og-team.jpg",
+   "service": "Pet insurance"
+  },
+  {
+   "path": "/commercial-auto-insurance/",
+   "name": "Commercial Auto Insurance",
+   "title": "Commercial Auto Insurance in NJ | The Fig Leaf Agency",
+   "description": "Commercial auto insurance in New Jersey for one van or a whole fleet. Liability, collision, hired and non-owned auto, compared across top carriers.",
+   "focus_keyword": "commercial auto insurance NJ",
+   "og_title": "One van or a whole fleet, covered properly.",
+   "og_description": "Coverage for the vehicles your business runs on. From an independent agency in Hazlet, NJ.",
+   "og_image": "og/fig-leaf-og-business.jpg",
+   "service": "Commercial auto insurance"
+  },
+  {
+   "path": "/workers-comp-insurance/",
+   "name": "Workers' Comp Insurance",
+   "title": "Workers Comp Insurance in NJ | The Fig Leaf Agency",
+   "description": "New Jersey requires most employers to carry workers comp. Cover medical bills, lost wages and employer’s liability with a policy from The Fig Leaf Agency.",
+   "focus_keyword": "workers comp insurance NJ",
+   "og_title": "Workers comp that looks after your crew and your business.",
+   "og_description": "Look after your people when they get hurt on the job. Workers comp from an independent agency in Hazlet, NJ.",
+   "og_image": "og/fig-leaf-og-business.jpg",
+   "service": "Workers compensation insurance"
+  },
+  {
+   "path": "/general-liability-insurance/",
+   "name": "General Liability Insurance",
+   "title": "General Liability Insurance in NJ | The Fig Leaf Agency",
+   "description": "General liability insurance in New Jersey for customer injuries, property damage and advertising claims. The policy landlords and clients ask to see.",
+   "focus_keyword": "general liability insurance NJ",
+   "og_title": "Customers, clients and accidents, covered.",
+   "og_description": "One slip, one claim, one lawsuit. General liability from an independent agency in Hazlet, NJ.",
+   "og_image": "og/fig-leaf-og-liability.jpg",
+   "service": "General liability insurance"
+  },
+  {
+   "path": "/commercial-umbrella-insurance/",
+   "name": "Commercial Umbrella Insurance",
+   "title": "Commercial Umbrella Insurance in NJ | The Fig Leaf Agency",
+   "description": "Commercial umbrella insurance in New Jersey adds $1 million or more in liability limits above your business auto, general liability and employer’s liability.",
+   "focus_keyword": "commercial umbrella insurance NJ",
+   "og_title": "Extra liability limits for the claims you can’t predict.",
+   "og_description": "Extra protection when a claim is bigger than your policy. From an independent agency in Hazlet, NJ.",
+   "og_image": "og/fig-leaf-og-business.jpg",
+   "service": "Commercial umbrella insurance"
+  },
+  {
+   "path": "/employee-benefits/",
+   "name": "Employee Benefits",
+   "title": "Employee Benefits in New Jersey | The Fig Leaf Agency",
+   "description": "Group health, dental, vision, life and disability plans for New Jersey small businesses. We compare plans and explain them to your team in plain English.",
+   "focus_keyword": "employee benefits New Jersey",
+   "og_title": "Benefits that help you hire and keep good people.",
+   "og_description": "Benefits that help you hire and keep good people. From an independent agency in Hazlet, NJ.",
+   "og_image": "og/fig-leaf-og-business.jpg",
+   "service": "Group employee benefits"
+  },
+  {
+   "path": "/business-owners-policy/",
+   "name": "Business Owners Policy",
+   "title": "Business Owners Policy (BOP) in NJ | The Fig Leaf Agency",
+   "description": "A business owners policy (BOP) bundles property, general liability and business income coverage for New Jersey small businesses into one package.",
+   "focus_keyword": "business owners policy NJ",
+   "og_title": "Your shop, your stock, your income. One policy.",
+   "og_description": "Your property, your liability and your income in one policy. Business owners policies from an independent agency in Hazlet, NJ.",
+   "og_image": "og/fig-leaf-og-business.jpg",
+   "service": "Business owners policy"
+  },
+  {
+   "path": "/contractors-policies/",
+   "name": "Contractors Policies",
+   "title": "Contractor Insurance in New Jersey | The Fig Leaf Agency",
+   "description": "Contractor insurance in New Jersey: general liability, tools and equipment, commercial auto, workers comp and builder’s risk for builders and the trades.",
+   "focus_keyword": "contractor insurance New Jersey",
+   "og_title": "Insurance built for builders and the trades.",
+   "og_description": "Stay covered on every job. Contractor insurance from an independent agency in Hazlet, NJ.",
+   "og_image": "og/fig-leaf-og-business.jpg",
+   "service": "Contractor insurance"
+  }
+ ],
+ "alt": [
+  {
+   "page": "/",
+   "image": "hero/car.jpg",
+   "alt": "A dark sedan driving a winding mountain road at sunset"
+  },
+  {
+   "page": "/",
+   "image": "hero/home.jpg",
+   "alt": "A family home with its lights on at dusk"
+  },
+  {
+   "page": "/",
+   "image": "hero/business.jpg",
+   "alt": "A red brick corner market on a sunny street"
+  },
+  {
+   "page": "/",
+   "image": "hero/boat.jpg",
+   "alt": "A speedboat cruising on open water at sunset"
+  },
+  {
+   "page": "/",
+   "image": "business-insurance.jpg",
+   "alt": "A salon owner helping a client at the front desk"
+  },
+  {
+   "page": "/",
+   "image": "contractor-policies.jpg",
+   "alt": "A contractor in a hard hat carrying lumber on a job site"
+  },
+  {
+   "page": "/",
+   "image": "defensive-driving-course.jpg",
+   "alt": "A driver’s view of the highway at sunset"
+  },
+  {
+   "page": "/",
+   "image": "life-insurance.jpg",
+   "alt": "A large family holding hands on the beach at sunset"
+  },
+  {
+   "page": "/",
+   "image": "testimonial-poster.jpg",
+   "alt": "A client telling his story about The Fig Leaf Agency in a video testimonial"
+  },
+  {
+   "page": "/about/testimonials/",
+   "image": "testimonial-poster.jpg",
+   "alt": "A client telling his story about The Fig Leaf Agency in a video testimonial"
+  },
+  {
+   "page": "/auto-insurance/",
+   "image": "hero/car.jpg",
+   "alt": "A dark sedan on a mountain road at sunset"
+  },
+  {
+   "page": "/boat-insurance/",
+   "image": "hero/boat.jpg",
+   "alt": "A speedboat cruising on open water at sunset"
+  },
+  {
+   "page": "/homeowners-insurance/",
+   "image": "homeowners/home-1.jpg",
+   "alt": "A large white two-story home with a landscaped front yard"
+  },
+  {
+   "page": "/condo-insurance/",
+   "image": "_F_471487131",
+   "alt": "A bright condo living room with a gray sofa and city views"
+  },
+  {
+   "page": "/renters-insurance/",
+   "image": "_F_754956689",
+   "alt": "A young woman relaxing with a mug on the sofa in her apartment"
+  },
+  {
+   "page": "/personal-umbrella-insurance/",
+   "image": "life-insurance.jpg",
+   "alt": "A large family holding hands on the beach at sunset"
+  },
+  {
+   "page": "/health-insurance/",
+   "image": "_F_592619383",
+   "alt": "A smiling patient going over results with his doctor"
+  },
+  {
+   "page": "/life-insurance/",
+   "image": "_F_531002360",
+   "alt": "A laughing family of three on the sofa at home"
+  },
+  {
+   "page": "/pet-insurance/",
+   "image": "_F_2100257871",
+   "alt": "A vet examining a large fluffy dog while its owner looks on"
+  },
+  {
+   "page": "/commercial-auto-insurance/",
+   "image": "_F_1574718981",
+   "alt": "A row of white commercial vans parked in a lot"
+  },
+  {
+   "page": "/workers-comp-insurance/",
+   "image": "_F_269989072",
+   "alt": "A nurse bandaging a worker’s hand on a factory floor"
+  },
+  {
+   "page": "/general-liability-insurance/",
+   "image": "_F_190197002",
+   "alt": "A yellow wet floor sign in a supermarket aisle"
+  },
+  {
+   "page": "/commercial-umbrella-insurance/",
+   "image": "_F_267537980",
+   "alt": "A smiling cafe owner in an apron outside his shop"
+  },
+  {
+   "page": "/employee-benefits/",
+   "image": "_F_533203277",
+   "alt": "A doctor taking notes while talking with a patient"
+  },
+  {
+   "page": "/contractors-policies/",
+   "image": "_F_2047140568",
+   "alt": "A contractor in a hard hat going over plans with a homeowner"
+  },
+  {
+   "page": "/business-owners-policy/",
+   "image": "business-insurance.jpg",
+   "alt": "A salon owner helping a client at the front desk"
+  }
+ ]
+}
