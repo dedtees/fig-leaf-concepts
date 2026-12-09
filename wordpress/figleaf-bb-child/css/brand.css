@@ -94,8 +94,8 @@ a:hover, a:focus { color: var(--fls-leaf); }
 
 .fls-band--ink .fl-rich-text,
 .fls-band--forest .fl-rich-text { color: rgba(255, 255, 255, 0.86); }
-.fls-band--ink a:not(.fl-button),
-.fls-band--forest a:not(.fl-button) { color: var(--fls-gold); }
+.fls-band--ink a:not(.fl-button):not([class*="flt-hero__"]),
+.fls-band--forest a:not(.fl-button):not([class*="flt-hero__"]) { color: var(--fls-gold); }
 
 /* A gold hairline between bands */
 .fls-band--ink + .fls-band--forest > .fl-row-content-wrap,
@@ -236,8 +236,12 @@ a:hover, a:focus { color: var(--fls-leaf); }
 	letter-spacing: 0.01em;
 	text-transform: uppercase;
 	text-decoration: none;
+	white-space: nowrap;
+	padding-left: 11px;
+	padding-right: 11px;
 	color: var(--fls-white);
 }
+.fls-mainbar .fl-menu .menu > li.fl-has-submenu > .fl-has-submenu-container > a { padding-right: 28px; }
 .fls-mainbar .fl-menu .menu > li > a:hover,
 .fls-mainbar .fl-menu .menu > li > .fl-has-submenu-container > a:hover { color: var(--fls-gold); }
 .fls-mainbar .fl-menu .sub-menu {
@@ -247,7 +251,9 @@ a:hover, a:focus { color: var(--fls-leaf); }
 	padding: 8px;
 	box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
 }
+.fls-mainbar .fl-menu .sub-menu { min-width: 270px; }
 .fls-mainbar .fl-menu .sub-menu a {
+	white-space: nowrap;
 	text-decoration: none;
 	font-family: var(--fls-nav);
 	font-size: 15px;
@@ -269,7 +275,9 @@ a:hover, a:focus { color: var(--fls-leaf); }
 	font-weight: 600;
 	font-size: 14px;
 	padding: 14px 20px;
+	white-space: nowrap;
 }
+.fls-header-cta .fl-button-wrap { text-align: right; }
 .fls-header-cta a.fl-button:hover { background: var(--fls-gold); color: var(--fls-ink); }
 
 /* ---- Footer (Themer layout with the class fls-footer on its rows) --------- */
@@ -293,11 +301,12 @@ a:hover, a:focus { color: var(--fls-leaf); }
 }
 .fls-footer a { color: var(--fls-white); text-decoration: none; }
 .fls-footer a:hover { color: var(--fls-gold); }
-.fls-footer .fl-menu .menu a { padding: 4px 0; color: var(--fls-white); font-family: var(--fls-footer); }
+.fls-footer .fl-menu .menu a { padding: 5px 0; line-height: 1.35; color: var(--fls-white); font-family: var(--fls-footer); }
 .fls-footer .fl-menu .menu a:hover { color: var(--fls-gold); }
 .fls-footer .fls-phone a { color: var(--fls-gold); font-size: 1.15rem; }
 .fls-footer .fl-photo.fls-logo img,
 .fls-footer .fls-logo img { max-width: 220px; }
+.fls-logo .fl-photo { text-align: left; }
 .fls-footer .fls-badges .fl-photo img { max-width: 120px; filter: brightness(0) invert(1); }
 .fls-footer-bottom > .fl-row-content-wrap {
 	background: var(--fls-ink);
@@ -324,5 +333,31 @@ a:hover, a:focus { color: var(--fls-leaf); }
 /* ---- Phones ---------------------------------------------------------------- */
 @media (max-width: 768px) {
 	.fls-utility .fls-inline .fl-rich-text { justify-content: center; font-size: 13px; }
-	.fls-mainbar .fl-photo img { max-height: 84px; }
+	.fls-mainbar .fl-photo img { max-height: 64px; }
+	/* Logo, quote button and menu button on one line; the menu opens below. */
+	.fls-mainbar .fl-row-content { position: relative; }
+	.fls-mainbar .fl-col-group { display: flex; flex-wrap: nowrap; align-items: center; gap: 10px; }
+	.fls-mainbar .fl-col-group > .fl-col { width: auto !important; max-width: none; float: none; position: static; }
+	.fls-mainbar .fl-col-group > .fl-col:first-child { flex: 1 1 auto; min-width: 0; }
+	.fls-mainbar .fl-col-group > .fl-col:nth-child(2) { order: 3; flex: 0 0 auto; }
+	.fls-mainbar .fl-col-group > .fl-col:nth-child(3) { order: 2; flex: 0 0 auto; }
+	.fls-mainbar .fl-col-content, .fls-mainbar .fl-module, .fls-mainbar .fl-module-content, .fls-mainbar .fl-menu { position: static; }
+	.fls-mainbar .fl-module-content { margin: 0; }
+	.fls-mainbar .fls-header-cta a.fl-button { padding: 10px 14px; font-size: 12px; }
+	.fls-mainbar .fl-menu .menu {
+		position: absolute;
+		top: 100%;
+		left: 0;
+		right: 0;
+		z-index: 100;
+		padding: 8px 20px 16px;
+		background: var(--fls-ink);
+		border-top: 1px solid rgba(232, 194, 126, 0.35);
+	}
+	.fls-mainbar .fl-menu .menu > li > a,
+	.fls-mainbar .fl-menu .menu > li > .fl-has-submenu-container > a { padding: 12px 0; }
+	.fls-mainbar .fl-menu .sub-menu { position: static; min-width: 0; box-shadow: none; border: 0; padding: 0 0 8px 14px; }
+	.fls-mainbar .fl-menu .menu li { position: relative; float: none; display: block; text-align: left; }
+	.fls-mainbar .fl-menu .menu > li.fl-has-submenu > .fl-has-submenu-container > a { padding-right: 44px; }
+	.fls-mainbar .fl-menu .menu .fl-menu-toggle { right: 0; left: auto; }
 }

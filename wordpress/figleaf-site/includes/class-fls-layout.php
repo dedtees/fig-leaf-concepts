@@ -93,7 +93,7 @@ class FLS_Layout {
 			foreach ( $groups as $columns ) {
 				$group_id          = $this->node_id();
 				$data[ $group_id ] = $this->node( $group_id, 'column-group', $row_id, '' );
-				$default_size      = count( $columns ) ? round( 100 / count( $columns ), 2 ) : 100;
+				$default_size      = count( $columns ) ? floor( 10000 / count( $columns ) ) / 100 : 100;
 
 				foreach ( $columns as $col_spec ) {
 					$col_id               = $this->node_id();

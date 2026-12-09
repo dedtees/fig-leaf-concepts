@@ -59,11 +59,12 @@
          "photo_src": "{{image_url:logo}}",
          "photo_source": "library",
          "link_type": "url",
-         "link_url": "{{url:/}}"
+         "link_url": "{{url:/}}",
+         "class": "fls-logo"
         }
        }
       ],
-      "size": 26
+      "size": 22
      },
      {
       "modules": [
@@ -74,13 +75,13 @@
          "menu": "{{menu:main}}",
          "menu_layout": "horizontal",
          "mobile_toggle": "hamburger",
-         "mobile_breakpoint": "medium",
+         "mobile_breakpoint": "medium-mobile",
          "menu_align": "right",
          "submenu_hover_toggle": "arrows"
         }
        }
       ],
-      "size": 60
+      "size": 64
      },
      {
       "modules": [
