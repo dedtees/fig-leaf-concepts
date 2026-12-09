@@ -16,3 +16,5 @@ Paths: the scripts assume the repo at `/home/user/fig-leaf-concepts`, the stand-
 - Accessibility: `npm i axe-core` in a scratch folder, then run axe on the rendered stand-in or on staging at 1440 and 390 px, and with reduced motion. As of 2.1: no WCAG 2.2 AA or best-practice failures.
 
 The 9 Dec 2026 run on staging2 found two things the stand-in missed, both now in `bb-core.css` so the stand-in catches them too: Beaver Builder 2.12 prints a 32px number size for every Number Counter, and the BB theme sets every button to 16px below 992px.
+
+Beaver Builder markup: the stand-in renders modules in the older wrapped markup that Fig Leaf Build writes. Staging's homepage now has the newer markup (saved in the editor), so `staging-compare.js` on staging tests that one. To check a CSS change on staging before installing it, load the page, replace the theme's `site.css`/`home.css` with the new text in DevTools (or a `<style>` tag), and run `staging-compare.js`.

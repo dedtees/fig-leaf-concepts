@@ -105,6 +105,9 @@ img, svg { max-width: 100%; }
 .fls-mainbar .fl-module-content,
 .fls-hero-row .fl-module-content,
 .hs-footer .fl-module-content { margin: 0; }
+/* modules saved in the editor since Beaver Builder 2.12 have no wrapper; the
+   same reset for them (see the note at the top of home.css) */
+:where(.fls-utility, .fls-mainbar, .fls-hero-row, .hs-footer) .fl-module { margin: 0; }
 .fls-utility .fl-col, .fls-mainbar .fl-col, .hs-footer .fl-col { float: none; max-width: none; }
 .hs-footer .fl-col { margin-left: 0; margin-right: 0; }
 .fls-hero-row .fl-row-content { max-width: none; }
@@ -235,6 +238,7 @@ html:not(.fls-js) .translate { display: none; }
 .fls-mainbar__cta { flex: 0 0 auto; margin-left: var(--nav-gap); }
 
 .fls-mainbar .fls-logo .fl-photo,
+.fls-mainbar .fls-logo.fl-photo,
 .fls-mainbar .fls-logo .fl-photo-content { display: block; line-height: 0; }
 .fls-mainbar .fls-logo a { display: block; }
 .fls-mainbar .fls-logo img,
@@ -412,7 +416,8 @@ html:not(.fls-js) .translate { display: none; }
 .fls-mainbar .fl-menu-mobile-toggle:focus-visible { outline: 2px solid var(--c1-gold); outline-offset: 3px; border-radius: 4px; }
 
 /* Get a Quote */
-.fls-mainbar .fls-header-cta .fl-button-wrap { text-align: left; }
+.fls-mainbar .fls-header-cta .fl-button-wrap,
+.fls-mainbar .fls-header-cta.fl-button-wrap { text-align: left; }
 .fls-mainbar .fls-header-cta a.fl-button,
 .fls-mainbar .fls-header-cta a.fl-button:visited {
 	display: inline-block;
@@ -618,15 +623,22 @@ html:not(.fls-js) .translate { display: none; }
 .hs-footer__top .fl-col-content { display: block; }
 
 .hs-footer__logo .fl-photo,
+.hs-footer__logo.fl-photo,
 .hs-footer__logo .fl-photo-content { display: block; text-align: left; line-height: 0; }
 .hs-footer__logo img,
 .hs-footer__logo .fl-photo-content img { display: block; width: 220px; max-width: 100%; height: auto; margin-bottom: 20px; }
 .hs-footer__intro p { margin: 0 0 20px; max-width: 42ch; }
-.hs-footer__contact .fl-rich-text { display: grid; gap: 6px; }
+/* keeps the last paragraph's margin in Beaver Builder's newer rich-text markup (see home.css) */
+.hs-footer .hs-footer__intro p:last-child { margin-bottom: 20px; }
+.hs-footer__contact .fl-rich-text,
+.hs-footer__contact.fl-rich-text { display: grid; gap: 6px; }
+.hs-footer__contact.fl-rich-text::before,
+.hs-footer__contact.fl-rich-text::after { content: none; } /* Beaver Builder's clearfix would add grid gaps */
 .hs-footer__contact p { margin: 0; }
 .hs-footer__contact a[href^="tel"] { color: var(--c1-gold); font-weight: 700; font-size: 1.15rem; }
 
 .hs-footer .hs-footer__head .fl-heading,
+.hs-footer .hs-footer__head.fl-heading,
 .hs-footer__head .fl-heading-text {
 	font-family: var(--font-footer);
 	font-size: 0.8rem;
@@ -667,6 +679,7 @@ html:not(.fls-js) .translate { display: none; }
 }
 .hs-footer__members .hs-footer__head { flex: 0 0 100%; margin-bottom: 4px; }
 .hs-footer__badge .fl-photo,
+.hs-footer__badge.fl-photo,
 .hs-footer__badge .fl-photo-content { display: block; line-height: 0; }
 .hs-footer__badge img,
 .hs-footer__badge .fl-photo-content img { display: block; height: 48px; width: auto; max-width: 120px; object-fit: contain; }

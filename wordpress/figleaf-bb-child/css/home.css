@@ -63,18 +63,37 @@
 .fl-builder-content .hs-section .fl-col { float: none; width: auto; margin-left: 0; margin-right: 0; }
 .fl-builder-content .hs-section .fl-col.fl-col-small { max-width: none; }
 .hs-section .fl-col-content { display: block; }
+/* Beaver Builder prints modules two ways. Modules saved before the editor's
+   2.12 update sit in a wrapper (div.fl-module > div.fl-module-content >
+   h2.fl-heading); modules added or saved in the editor since are the element
+   itself (h2.fl-module.fl-heading.hs-split__title). Every rule below works
+   for both. The resets use :where() so the design's own class rules, which
+   come later in this file, always win over them. */
 .hs-section .fl-module-content { margin: 0; }
-.hs-section .fl-rich-text { display: flow-root; }
+.hs-section :where(.fl-module) { margin: 0; }
+.hs-section :where(.fl-rich-text) { display: flow-root; }
 .hs-section .fl-col-group { display: contents; }
 .hs-section *,
 .hs-section *::before,
 .hs-section *::after { box-sizing: border-box; }
 .hs-section img { max-width: 100%; height: auto; display: block; }
-.hs-section .fl-photo { line-height: 0; }
+.hs-section :where(.fl-photo) { line-height: 0; }
 .hs-section .fl-photo-content { display: block; }
-/* headings take the look of the module they sit in */
-.hs-section .fl-heading,
-.hs-section .fl-heading-text {
+/* headings take the look of the module they sit in (wrapped modules)... */
+.hs-section :is(.fl-heading, .fl-heading-text):not(.fl-module) {
+	margin: 0;
+	padding: 0;
+	font: inherit;
+	color: inherit;
+	letter-spacing: inherit;
+	text-transform: inherit;
+	text-align: inherit;
+	text-wrap: inherit;
+	line-height: inherit;
+}
+/* ...or are the module (newer markup): start from the section's text, and
+   the module's class (hs-split__title, hs-line__title, hs-heading) adds the look */
+.hs-section :where(.fl-heading.fl-module) {
 	margin: 0;
 	padding: 0;
 	font: inherit;
@@ -143,7 +162,8 @@
 }
 
 /* ---- buttons (Button module, class "hs-btn hs-btn--primary" or "--outline") */
-.hs-btn .fl-button-wrap { text-align: left; }
+.hs-btn .fl-button-wrap,
+.hs-btn.fl-button-wrap { text-align: left; }
 .fl-builder-content .hs-btn a.fl-button,
 .fl-builder-content .hs-btn a.fl-button:visited {
 	display: inline-flex;
@@ -511,6 +531,9 @@ a.hs-more:hover { border-bottom-color: currentColor; }
 	margin: 0 0 0.6em;
 }
 .hs-about__text p { margin: 0 0 16px; font-size: 1.05rem; color: var(--c1-black); }
+/* Beaver Builder's newer rich-text markup drops the last paragraph's margin
+   (.fl-module.fl-rich-text p:last-child); the design keeps it here */
+.hs-about-section .hs-about__text p:last-child { margin-bottom: 16px; }
 .hs-about__body .hs-btn { margin-top: 10px; }
 .fl-builder-content .hs-about-section .hs-btn--outline a.fl-button,
 .fl-builder-content .hs-about-section .hs-btn--outline a.fl-button:visited { border-color: var(--c1-green); color: var(--c1-green); }
@@ -633,11 +656,12 @@ a.hs-more:hover { border-bottom-color: currentColor; }
 }
 .vr-video.is-playing .vr-video__play { display: none; }
 .vr-video__cap { padding: clamp(20px, 2.2vw, 28px); line-height: 1.4; }
-.vr-video__cap .fl-rich-text { display: grid; gap: 4px; }
+.vr-video__cap .fl-rich-text,
+.vr-video__cap.fl-rich-text { display: grid; gap: 4px; }
 .vr-video__cap p { display: contents; color: #fff; }
 .vr-video__cap strong { display: block; }
 .vr-video__cap .vr-video__more { justify-self: start; }
-.vr-video__cap strong { font-family: var(--hs-heading); font-size: 1.25rem; font-weight: 600; }
+.hs-section .vr-video__cap strong { font-family: var(--hs-heading); font-size: 1.25rem; font-weight: 600; } /* beats Beaver Builder's .fl-builder-content .fl-rich-text strong */
 .vr-video__more,
 .vr-carousel__more {
 	display: inline-flex;

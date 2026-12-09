@@ -15,6 +15,11 @@ Write each release in the changelog below.
 
 ## Changelog
 
+### Child theme 2.0.2 (staging, 9 December 2026)
+
+- Editing the homepage in Beaver Builder no longer changes its look. Beaver Builder 2.12 prints Heading, Text Editor, Photo and Button modules in a newer, shorter markup once they are saved in the editor (the module is the heading itself, with no wrapper). The theme's styles only matched the older markup, so after a save the section titles fell back to plain body text, and the cards and review boxes lost their spacing and layout. The styles now work with both markups, in the homepage sections, header and footer.
+- Checked on staging2 after Eric's save (newer markup): the layout check matches the approved page at all six widths. Header and footer converted to the newer markup in the browser: no element moved. Older markup (stand-in): unchanged.
+
 ### Fig Leaf Site 2.1.1 (staging, 9 December 2026)
 
 - Fixed a critical error on pages with the Hero rotator: the hero still called the module's old class name after the rename. The local stand-in now loads the real module class, so it reproduces this error with the old code.

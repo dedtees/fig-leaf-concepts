@@ -20,4 +20,5 @@ If something breaks, roll back (`rollback.md`) and send the layout-check table a
 What is most likely to break, and where to look:
 - Beaver Builder changes a module's markup or default CSS: `css/home.css` and `css/site.css` target BB classes (`.fl-col`, `.fl-number-*`, `.fl-menu`, `.fl-photo`). The layout check shows which section moved.
 - BB changes default sizes (as with the 32 px number size in 2.12): the layout check catches it.
+- BB moves modules to a newer markup when they are saved in the editor (2.12 did this for Heading, Text Editor, Photo and Button: `h2.fl-module.fl-heading.hs-split__title` instead of `div.fl-module > div.fl-module-content > h2.fl-heading`). Pages built by Fig Leaf Build use the older markup until someone saves them, so a page can show either. The theme's rules cover both; the note at the top of `css/home.css` explains the pattern. After a BB update, save the homepage once in the editor on staging and rerun the layout check, so both markups are tested.
 - Themer changes header or footer locations: Site Health "header and footer menus" item.
