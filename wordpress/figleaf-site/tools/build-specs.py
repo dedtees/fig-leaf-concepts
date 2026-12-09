@@ -172,9 +172,9 @@ header = {"title": "Fig Leaf header", "rows": [
         col(text("<p>[figleaf_address]</p><p>[figleaf_phone]</p>", cls="fls-inline"), size=55),
     ]], "fls-utility", padding_top="8", padding_bottom="8"),
     row("Main bar", [[
-        col(photo("logo", url("/"), cls="fls-logo"), size=22),
-        col(menu("main"), size=64),
-        col(button("Get a Quote", QUOTE, cls="fls-header-cta"), size=14),
+        col(photo("logo", url("/"), cls="fls-logo"), size=31),
+        col(menu("main"), size=57),
+        col(button("Get a Quote", QUOTE, cls="fls-header-cta"), size=12),
     ]], "fls-mainbar", padding_top="18", padding_bottom="18"),
 ]}
 
