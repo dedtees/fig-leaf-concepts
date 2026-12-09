@@ -1,0 +1,1163 @@
+{
+ "title": "Fig Leaf homepage test",
+ "slug": "fig-leaf-homepage-test",
+ "source": "index.html (approved homepage design)",
+ "images": {
+  "hero-car": {
+   "file": "car.jpg",
+   "alt": "A dark sedan driving a winding mountain road at sunset"
+  },
+  "hero-home": {
+   "file": "home.jpg",
+   "alt": "A family home with its lights on at dusk"
+  },
+  "hero-business": {
+   "file": "business.jpg",
+   "alt": "A red brick corner market on a sunny street"
+  },
+  "hero-boat": {
+   "file": "boat.jpg",
+   "alt": "A speedboat cruising on open water at sunset"
+  },
+  "about-building": {
+   "file": "old-building-figleaf.jpg",
+   "alt": "Painting of the agency's original office, its sign reading Fig Leaf Agency"
+  },
+  "about-team": {
+   "file": "team-photo.jpg",
+   "alt": "The Fig Leaf Insurance Agency team in their office"
+  },
+  "svc-business": {
+   "file": "business-insurance.jpg",
+   "alt": "A salon owner helping a client at the front desk"
+  },
+  "svc-contractor": {
+   "url": "https://figleafagency.com/wp-content/uploads/contractor-policies.jpg",
+   "alt": "A contractor in a hard hat carrying lumber on a job site"
+  },
+  "svc-course": {
+   "url": "https://figleafagency.com/wp-content/uploads/defensive-driving-course.jpg",
+   "alt": "A driver's view of the highway at sunset"
+  },
+  "svc-life": {
+   "file": "life-insurance.jpg",
+   "alt": "A large family holding hands on the beach at sunset"
+  },
+  "testimonial-poster": {
+   "file": "testimonial-poster.jpg",
+   "alt": "A client telling his story about The Fig Leaf Agency in a video testimonial"
+  },
+  "carrier-plymouth-rock": {
+   "url": "https://figleafagency.com/wp-content/uploads/provider_logo_plymouth_rock.png",
+   "alt": "Plymouth Rock"
+  },
+  "carrier-progressive": {
+   "url": "https://figleafagency.com/wp-content/uploads/provider_logo_progressive.png",
+   "alt": "Progressive"
+  },
+  "carrier-travelers": {
+   "url": "https://figleafagency.com/wp-content/uploads/provider_logo_travellers.png",
+   "alt": "Travelers"
+  },
+  "carrier-mercury-insurance": {
+   "url": "https://figleafagency.com/wp-content/uploads/provider_logo_mercury_insurance.png",
+   "alt": "Mercury Insurance"
+  },
+  "carrier-foremost": {
+   "url": "https://figleafagency.com/wp-content/uploads/provider_logo_foremost.png",
+   "alt": "Foremost"
+  },
+  "carrier-cure": {
+   "url": "https://figleafagency.com/wp-content/uploads/provider_logo_cure.png",
+   "alt": "CURE"
+  },
+  "carrier-cumberland-insurance-group": {
+   "url": "https://figleafagency.com/wp-content/uploads/provider_logo_cumberland_insurance_group.png",
+   "alt": "Cumberland Insurance Group"
+  },
+  "carrier-philadelphia-contributionship": {
+   "url": "https://figleafagency.com/wp-content/uploads/provider_logo_philadelphia_contributionship.png",
+   "alt": "The Philadelphia Contributionship"
+  },
+  "carrier-cabrillo-coastal": {
+   "url": "https://figleafagency.com/wp-content/uploads/provider_logo_cabrillo_coastal.png",
+   "alt": "Cabrillo Coastal"
+  },
+  "carrier-bristol-west": {
+   "url": "https://figleafagency.com/wp-content/uploads/provider_logo_bristol_west.png",
+   "alt": "Bristol West"
+  },
+  "carrier-american-modern": {
+   "url": "https://figleafagency.com/wp-content/uploads/provider_logo_american_modern.png",
+   "alt": "American Modern"
+  },
+  "carrier-hagerty": {
+   "url": "https://figleafagency.com/wp-content/uploads/provider_logo_hagerty.png",
+   "alt": "Hagerty"
+  },
+  "carrier-cincinnati-insurance": {
+   "url": "https://figleafagency.com/wp-content/uploads/provider_logo_cincinnati.png",
+   "alt": "Cincinnati Insurance"
+  },
+  "carrier-franklin-mutual": {
+   "url": "https://figleafagency.com/wp-content/uploads/provider_logo_franklin_mutual.png",
+   "alt": "Franklin Mutual"
+  },
+  "carrier-great-bay": {
+   "url": "https://figleafagency.com/wp-content/uploads/provider_logo_great_bay.png",
+   "alt": "Great Bay"
+  },
+  "carrier-jimcor": {
+   "url": "https://figleafagency.com/wp-content/uploads/provider_logo_jimcor.png",
+   "alt": "Jimcor"
+  },
+  "carrier-swyfft": {
+   "url": "https://figleafagency.com/wp-content/uploads/provider_logo_swyfft.png",
+   "alt": "Swyfft"
+  },
+  "carrier-foremost-star": {
+   "url": "https://figleafagency.com/wp-content/uploads/provider_logo_foremost_star.png",
+   "alt": "Foremost STAR"
+  },
+  "carrier-national-general": {
+   "url": "https://figleafagency.com/wp-content/uploads/provider_logo_national_general.png",
+   "alt": "National General"
+  },
+  "carrier-providence-mutual": {
+   "url": "https://figleafagency.com/wp-content/uploads/provider_logo_providence_mutual.png",
+   "alt": "Providence Mutual"
+  },
+  "carrier-orchid": {
+   "url": "https://figleafagency.com/wp-content/uploads/provider_logo_orchid.png",
+   "alt": "Orchid"
+  },
+  "carrier-american-collectors-insurance": {
+   "url": "https://figleafagency.com/wp-content/uploads/provider_logo_american_collectors_insurance.png",
+   "alt": "American Collectors Insurance"
+  },
+  "carrier-msi": {
+   "url": "https://figleafagency.com/wp-content/uploads/provider_logo_msi.png",
+   "alt": "MSI"
+  },
+  "carrier-steadily": {
+   "url": "https://figleafagency.com/wp-content/uploads/provider_logo_steadily.png",
+   "alt": "Steadily"
+  }
+ },
+ "rows": [
+  {
+   "label": "Hero",
+   "settings": {
+    "padding_top": "48",
+    "padding_bottom": "48",
+    "class": "flt-row flt-row-hero"
+   },
+   "groups": [
+    [
+     {
+      "modules": [
+       {
+        "type": "figleaf-hero-rotator",
+        "settings": {
+         "lead": "We cover",
+         "prefix": "your",
+         "subhead": "Your car, your home, your business, your boat. We find the right coverage at the best value, then walk you through every line of it, so nothing stays hidden.",
+         "items": [
+          {
+           "word": "car.",
+           "label": "Auto",
+           "photo": "{{image:hero-car}}",
+           "photo_src": "{{image_url:hero-car}}",
+           "card_title": "Auto insurance",
+           "card_text": "Liability, collision and comprehensive, compared across our carriers.",
+           "link_text": "Start a car insurance quote",
+           "link": "https://figleafagency.com/crq-form/"
+          },
+          {
+           "word": "home.",
+           "label": "Home",
+           "photo": "{{image:hero-home}}",
+           "photo_src": "{{image_url:hero-home}}",
+           "card_title": "Homeowners insurance",
+           "card_text": "Your house, your belongings and your liability, explained line by line.",
+           "link_text": "Start a home insurance quote",
+           "link": "https://figleafagency.com/crq-form/"
+          },
+          {
+           "word": "business.",
+           "label": "Business",
+           "photo": "{{image:hero-business}}",
+           "photo_src": "{{image_url:hero-business}}",
+           "card_title": "Business insurance",
+           "card_text": "Liability, property, commercial auto and workers comp for local businesses.",
+           "link_text": "See business coverage",
+           "link": "https://figleafagency.com/business-owners-policy/"
+          },
+          {
+           "word": "boat.",
+           "label": "Boat",
+           "photo": "{{image:hero-boat}}",
+           "photo_src": "{{image_url:hero-boat}}",
+           "card_title": "Boat insurance",
+           "card_text": "Hull, liability and on-the-water coverage for weekends on the bay.",
+           "link_text": "Ask about boat coverage",
+           "link": "https://figleafagency.com/boat-insurance/"
+          }
+         ],
+         "cta_text": "Start My New Quote",
+         "cta_link": "https://figleafagency.com/crq-form/",
+         "call_text": "Call (908) 862-3447",
+         "call_link": "tel:+19088623447",
+         "animate": "yes",
+         "seconds": "3.6",
+         "resume_after": "2.5"
+        }
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "label": "Coverage",
+   "settings": {
+    "padding_top": "72",
+    "padding_bottom": "72",
+    "bg_type": "color",
+    "bg_color": "F7F5EF",
+    "class": "flt-row flt-row-coverage"
+   },
+   "groups": [
+    [
+     {
+      "modules": [
+       {
+        "type": "numbers",
+        "settings": {
+         "layout": "default",
+         "number_type": "standard",
+         "number": "20",
+         "number_suffix": "+",
+         "after_number_text": "Years serving New Jersey families and businesses"
+        }
+       }
+      ]
+     },
+     {
+      "modules": [
+       {
+        "type": "numbers",
+        "settings": {
+         "layout": "default",
+         "number_type": "standard",
+         "number": "1000",
+         "number_suffix": "s",
+         "after_number_text": "Happy clients across personal and commercial lines"
+        }
+       }
+      ]
+     },
+     {
+      "modules": [
+       {
+        "type": "numbers",
+        "settings": {
+         "layout": "default",
+         "number_type": "standard",
+         "number": "5",
+         "number_suffix": "★",
+         "after_number_text": "Five star rated across 140+ Google reviews"
+        }
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "modules": [
+       {
+        "type": "heading",
+        "settings": {
+         "heading": "Every policy you need",
+         "tag": "h2"
+        }
+       }
+      ],
+      "size": 40
+     },
+     {
+      "modules": [
+       {
+        "type": "rich-text",
+        "settings": {
+         "text": "<p>Coverage for the things that matter most, from your home and vehicle to your assets and financial future. See all Personal and Business insurance policies.</p>"
+        }
+       }
+      ],
+      "size": 60
+     }
+    ],
+    [
+     {
+      "modules": [
+       {
+        "type": "heading",
+        "settings": {
+         "heading": "Auto Insurance",
+         "tag": "h3"
+        }
+       },
+       {
+        "type": "rich-text",
+        "settings": {
+         "text": "<p>Protect yourself, your passengers and your vehicle from accidents, damage and the unexpected.</p>"
+        }
+       },
+       {
+        "type": "button",
+        "settings": {
+         "text": "Learn more",
+         "link": "https://figleafagency.com/auto-insurance/",
+         "link_target": "_self"
+        }
+       }
+      ]
+     },
+     {
+      "modules": [
+       {
+        "type": "heading",
+        "settings": {
+         "heading": "Home Insurance",
+         "tag": "h3"
+        }
+       },
+       {
+        "type": "rich-text",
+        "settings": {
+         "text": "<p>Protect your home, belongings and property from damage, theft, accidents and liability.</p>"
+        }
+       },
+       {
+        "type": "button",
+        "settings": {
+         "text": "Learn more",
+         "link": "https://figleafagency.com/homeowners-insurance/",
+         "link_target": "_self"
+        }
+       }
+      ]
+     },
+     {
+      "modules": [
+       {
+        "type": "heading",
+        "settings": {
+         "heading": "Boat Insurance",
+         "tag": "h3"
+        }
+       },
+       {
+        "type": "rich-text",
+        "settings": {
+         "text": "<p>Protect your boat, passengers and yourself with coverage for damage, accidents, liability and more.</p>"
+        }
+       },
+       {
+        "type": "button",
+        "settings": {
+         "text": "Learn more",
+         "link": "https://figleafagency.com/boat-insurance/",
+         "link_target": "_self"
+        }
+       }
+      ]
+     },
+     {
+      "modules": [
+       {
+        "type": "heading",
+        "settings": {
+         "heading": "Personal Umbrella",
+         "tag": "h3"
+        }
+       },
+       {
+        "type": "rich-text",
+        "settings": {
+         "text": "<p>Protect your assets and future earnings with extra liability coverage when you need it most.</p>"
+        }
+       },
+       {
+        "type": "button",
+        "settings": {
+         "text": "Learn more",
+         "link": "https://figleafagency.com/personal-umbrella-insurance/",
+         "link_target": "_self"
+        }
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "label": "Bundle",
+   "settings": {
+    "padding_top": "72",
+    "padding_bottom": "72",
+    "class": "flt-row flt-row-bundle"
+   },
+   "groups": [
+    [
+     {
+      "modules": [
+       {
+        "type": "heading",
+        "settings": {
+         "heading": "Bundle your home and car",
+         "tag": "h2"
+        }
+       }
+      ],
+      "size": 50
+     },
+     {
+      "modules": [
+       {
+        "type": "rich-text",
+        "settings": {
+         "text": "<p>You can select either Homeowners, Renters, or Condo Owners alone or bundle it with Auto!</p>"
+        }
+       },
+       {
+        "type": "button",
+        "settings": {
+         "text": "Start My New Quote",
+         "link": "https://figleafagency.com/crq-form/",
+         "link_target": "_self"
+        }
+       }
+      ],
+      "size": 50
+     }
+    ]
+   ]
+  },
+  {
+   "label": "About",
+   "settings": {
+    "padding_top": "72",
+    "padding_bottom": "72",
+    "bg_type": "color",
+    "bg_color": "F7F5EF",
+    "class": "flt-row flt-row-about"
+   },
+   "groups": [
+    [
+     {
+      "modules": [
+       {
+        "type": "photo",
+        "label": "about-building",
+        "settings": {
+         "photo": "{{image:about-building}}",
+         "photo_src": "{{image_url:about-building}}",
+         "photo_source": "library"
+        }
+       },
+       {
+        "type": "photo",
+        "label": "about-team",
+        "settings": {
+         "photo": "{{image:about-team}}",
+         "photo_src": "{{image_url:about-team}}",
+         "photo_source": "library"
+        }
+       }
+      ],
+      "size": 50
+     },
+     {
+      "modules": [
+       {
+        "type": "heading",
+        "settings": {
+         "heading": "A better way to buy insurance in New Jersey",
+         "tag": "h2"
+        }
+       },
+       {
+        "type": "rich-text",
+        "settings": {
+         "text": "<p>Fig Leaf Insurance Agency was founded to give New Jersey a better alternative to high insurance costs and impersonal service. We take the time to find the best possible coverage and price while making sure every client understands what they're buying and how they're protected.</p>"
+        }
+       },
+       {
+        "type": "rich-text",
+        "settings": {
+         "text": "<p>Our leadership learned an important lesson while working on the NYSE that applies to every industry: Your word is your bond.</p>"
+        }
+       },
+       {
+        "type": "button",
+        "settings": {
+         "text": "Learn More About Us",
+         "link": "https://figleafagency.com/about/",
+         "link_target": "_self"
+        }
+       }
+      ],
+      "size": 50
+     }
+    ]
+   ]
+  },
+  {
+   "label": "Services",
+   "settings": {
+    "padding_top": "72",
+    "padding_bottom": "72",
+    "class": "flt-row flt-row-services"
+   },
+   "groups": [
+    [
+     {
+      "modules": [
+       {
+        "type": "heading",
+        "settings": {
+         "heading": "Beyond home and auto",
+         "tag": "h2"
+        }
+       }
+      ],
+      "size": 40
+     },
+     {
+      "modules": [
+       {
+        "type": "rich-text",
+        "settings": {
+         "text": "<p>Beyond your everyday policies, we protect local businesses and families, help contractors stay covered on the job, and help drivers keep their records and premiums down.</p>"
+        }
+       }
+      ],
+      "size": 60
+     }
+    ],
+    [
+     {
+      "modules": [
+       {
+        "type": "photo",
+        "label": "svc-business",
+        "settings": {
+         "photo": "{{image:svc-business}}",
+         "photo_src": "{{image_url:svc-business}}",
+         "photo_source": "library"
+        }
+       },
+       {
+        "type": "heading",
+        "settings": {
+         "heading": "Business Insurance",
+         "tag": "h3"
+        }
+       },
+       {
+        "type": "rich-text",
+        "settings": {
+         "text": "<p>Protection for New Jersey shops, offices and service businesses, from general liability and business owners policies to commercial auto, workers comp and employee benefits.</p>"
+        }
+       },
+       {
+        "type": "button",
+        "settings": {
+         "text": "Learn more",
+         "link": "https://figleafagency.com/business-owners-policy/",
+         "link_target": "_self"
+        }
+       }
+      ]
+     },
+     {
+      "modules": [
+       {
+        "type": "photo",
+        "label": "svc-contractor",
+        "settings": {
+         "photo": "{{image:svc-contractor}}",
+         "photo_src": "{{image_url:svc-contractor}}",
+         "photo_source": "library"
+        }
+       },
+       {
+        "type": "heading",
+        "settings": {
+         "heading": "Contractor Policies",
+         "tag": "h3"
+        }
+       },
+       {
+        "type": "rich-text",
+        "settings": {
+         "text": "<p>Coverage built for trades working across New Jersey, including general liability, tools and equipment, and workers comp all in one place.</p>"
+        }
+       },
+       {
+        "type": "button",
+        "settings": {
+         "text": "Learn more",
+         "link": "https://figleafagency.com/contractors-policies/",
+         "link_target": "_self"
+        }
+       }
+      ]
+     },
+     {
+      "modules": [
+       {
+        "type": "photo",
+        "label": "svc-course",
+        "settings": {
+         "photo": "{{image:svc-course}}",
+         "photo_src": "{{image_url:svc-course}}",
+         "photo_source": "library"
+        }
+       },
+       {
+        "type": "heading",
+        "settings": {
+         "heading": "Defensive Driving Course",
+         "tag": "h3"
+        }
+       },
+       {
+        "type": "rich-text",
+        "settings": {
+         "text": "<p>Remove points from your license and earn a discount on your car insurance while taking the course on your own schedule.</p>"
+        }
+       }
+      ]
+     },
+     {
+      "modules": [
+       {
+        "type": "photo",
+        "label": "svc-life",
+        "settings": {
+         "photo": "{{image:svc-life}}",
+         "photo_src": "{{image_url:svc-life}}",
+         "photo_source": "library"
+        }
+       },
+       {
+        "type": "heading",
+        "settings": {
+         "heading": "Life Insurance",
+         "tag": "h3"
+        }
+       },
+       {
+        "type": "rich-text",
+        "settings": {
+         "text": "<p>Term and whole life policies that keep your family secure, compared across our carriers and explained before you sign.</p>"
+        }
+       },
+       {
+        "type": "button",
+        "settings": {
+         "text": "Learn more",
+         "link": "https://figleafagency.com/life-insurance/",
+         "link_target": "_self"
+        }
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "label": "Reviews",
+   "settings": {
+    "padding_top": "72",
+    "padding_bottom": "72",
+    "bg_type": "color",
+    "bg_color": "F7F5EF",
+    "class": "flt-row flt-row-reviews"
+   },
+   "groups": [
+    [
+     {
+      "modules": [
+       {
+        "type": "heading",
+        "settings": {
+         "heading": "140+ five-star reviews",
+         "tag": "h2"
+        }
+       },
+       {
+        "type": "rich-text",
+        "settings": {
+         "text": "<p><strong>5.0</strong> across 140+ reviews</p>"
+        }
+       }
+      ],
+      "size": 40
+     },
+     {
+      "modules": [
+       {
+        "type": "photo",
+        "label": "testimonial-poster",
+        "settings": {
+         "photo": "{{image:testimonial-poster}}",
+         "photo_src": "{{image_url:testimonial-poster}}",
+         "photo_source": "library",
+         "link_type": "url",
+         "link_url": "https://figleafagency.com/about/testimonials/"
+        }
+       },
+       {
+        "type": "button",
+        "settings": {
+         "text": "See more testimonials",
+         "link": "https://figleafagency.com/about/testimonials/",
+         "link_target": "_self"
+        }
+       }
+      ],
+      "size": 60
+     }
+    ],
+    [
+     {
+      "modules": [
+       {
+        "type": "rich-text",
+        "settings": {
+         "text": "<blockquote><p>“Jarihana genuinely was a big help! She helped me get lower insurance than the one I previously had…”</p></blockquote><p>Natalie Montesino, Google review</p>"
+        }
+       }
+      ]
+     },
+     {
+      "modules": [
+       {
+        "type": "rich-text",
+        "settings": {
+         "text": "<blockquote><p>“Jarihana muy amable, profesional, me contestó mis inquietudes. Hablamos por teléfono siempre dispuesta a ayudar…”</p></blockquote><p>Jaylynn Cabrera, Google review</p>"
+        }
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "label": "Carriers",
+   "settings": {
+    "padding_top": "72",
+    "padding_bottom": "72",
+    "class": "flt-row flt-row-carriers"
+   },
+   "groups": [
+    [
+     {
+      "modules": [
+       {
+        "type": "heading",
+        "settings": {
+         "heading": "We shop the carriers",
+         "tag": "h2"
+        }
+       }
+      ],
+      "size": 40
+     },
+     {
+      "modules": [
+       {
+        "type": "rich-text",
+        "settings": {
+         "text": "<p>As an independent agency we compare policies from dozens of trusted carriers to find the right fit for you. <a href=\"https://figleafagency.com/carriers/\">See all our carriers</a>.</p>"
+        }
+       }
+      ],
+      "size": 60
+     }
+    ],
+    [
+     {
+      "modules": [
+       {
+        "type": "photo",
+        "label": "carrier-plymouth-rock",
+        "settings": {
+         "photo": "{{image:carrier-plymouth-rock}}",
+         "photo_src": "{{image_url:carrier-plymouth-rock}}",
+         "photo_source": "library",
+         "link_type": "url",
+         "link_url": "https://figleafagency.com/carriers/#plymouth-rock"
+        }
+       }
+      ]
+     },
+     {
+      "modules": [
+       {
+        "type": "photo",
+        "label": "carrier-progressive",
+        "settings": {
+         "photo": "{{image:carrier-progressive}}",
+         "photo_src": "{{image_url:carrier-progressive}}",
+         "photo_source": "library",
+         "link_type": "url",
+         "link_url": "https://figleafagency.com/carriers/#progressive"
+        }
+       }
+      ]
+     },
+     {
+      "modules": [
+       {
+        "type": "photo",
+        "label": "carrier-travelers",
+        "settings": {
+         "photo": "{{image:carrier-travelers}}",
+         "photo_src": "{{image_url:carrier-travelers}}",
+         "photo_source": "library",
+         "link_type": "url",
+         "link_url": "https://figleafagency.com/carriers/#travelers"
+        }
+       }
+      ]
+     },
+     {
+      "modules": [
+       {
+        "type": "photo",
+        "label": "carrier-mercury-insurance",
+        "settings": {
+         "photo": "{{image:carrier-mercury-insurance}}",
+         "photo_src": "{{image_url:carrier-mercury-insurance}}",
+         "photo_source": "library",
+         "link_type": "url",
+         "link_url": "https://figleafagency.com/carriers/#mercury-insurance"
+        }
+       }
+      ]
+     },
+     {
+      "modules": [
+       {
+        "type": "photo",
+        "label": "carrier-foremost",
+        "settings": {
+         "photo": "{{image:carrier-foremost}}",
+         "photo_src": "{{image_url:carrier-foremost}}",
+         "photo_source": "library",
+         "link_type": "url",
+         "link_url": "https://figleafagency.com/carriers/#foremost"
+        }
+       }
+      ]
+     },
+     {
+      "modules": [
+       {
+        "type": "photo",
+        "label": "carrier-cure",
+        "settings": {
+         "photo": "{{image:carrier-cure}}",
+         "photo_src": "{{image_url:carrier-cure}}",
+         "photo_source": "library",
+         "link_type": "url",
+         "link_url": "https://figleafagency.com/carriers/#cure"
+        }
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "modules": [
+       {
+        "type": "photo",
+        "label": "carrier-cumberland-insurance-group",
+        "settings": {
+         "photo": "{{image:carrier-cumberland-insurance-group}}",
+         "photo_src": "{{image_url:carrier-cumberland-insurance-group}}",
+         "photo_source": "library",
+         "link_type": "url",
+         "link_url": "https://figleafagency.com/carriers/#cumberland-insurance-group"
+        }
+       }
+      ]
+     },
+     {
+      "modules": [
+       {
+        "type": "photo",
+        "label": "carrier-philadelphia-contributionship",
+        "settings": {
+         "photo": "{{image:carrier-philadelphia-contributionship}}",
+         "photo_src": "{{image_url:carrier-philadelphia-contributionship}}",
+         "photo_source": "library",
+         "link_type": "url",
+         "link_url": "https://figleafagency.com/carriers/#philadelphia-contributionship"
+        }
+       }
+      ]
+     },
+     {
+      "modules": [
+       {
+        "type": "photo",
+        "label": "carrier-cabrillo-coastal",
+        "settings": {
+         "photo": "{{image:carrier-cabrillo-coastal}}",
+         "photo_src": "{{image_url:carrier-cabrillo-coastal}}",
+         "photo_source": "library",
+         "link_type": "url",
+         "link_url": "https://figleafagency.com/carriers/#cabrillo-coastal"
+        }
+       }
+      ]
+     },
+     {
+      "modules": [
+       {
+        "type": "photo",
+        "label": "carrier-bristol-west",
+        "settings": {
+         "photo": "{{image:carrier-bristol-west}}",
+         "photo_src": "{{image_url:carrier-bristol-west}}",
+         "photo_source": "library",
+         "link_type": "url",
+         "link_url": "https://figleafagency.com/carriers/#bristol-west"
+        }
+       }
+      ]
+     },
+     {
+      "modules": [
+       {
+        "type": "photo",
+        "label": "carrier-american-modern",
+        "settings": {
+         "photo": "{{image:carrier-american-modern}}",
+         "photo_src": "{{image_url:carrier-american-modern}}",
+         "photo_source": "library",
+         "link_type": "url",
+         "link_url": "https://figleafagency.com/carriers/#american-modern"
+        }
+       }
+      ]
+     },
+     {
+      "modules": [
+       {
+        "type": "photo",
+        "label": "carrier-hagerty",
+        "settings": {
+         "photo": "{{image:carrier-hagerty}}",
+         "photo_src": "{{image_url:carrier-hagerty}}",
+         "photo_source": "library",
+         "link_type": "url",
+         "link_url": "https://figleafagency.com/carriers/#hagerty"
+        }
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "modules": [
+       {
+        "type": "photo",
+        "label": "carrier-cincinnati-insurance",
+        "settings": {
+         "photo": "{{image:carrier-cincinnati-insurance}}",
+         "photo_src": "{{image_url:carrier-cincinnati-insurance}}",
+         "photo_source": "library",
+         "link_type": "url",
+         "link_url": "https://figleafagency.com/carriers/#cincinnati-insurance"
+        }
+       }
+      ]
+     },
+     {
+      "modules": [
+       {
+        "type": "photo",
+        "label": "carrier-franklin-mutual",
+        "settings": {
+         "photo": "{{image:carrier-franklin-mutual}}",
+         "photo_src": "{{image_url:carrier-franklin-mutual}}",
+         "photo_source": "library",
+         "link_type": "url",
+         "link_url": "https://figleafagency.com/carriers/#franklin-mutual"
+        }
+       }
+      ]
+     },
+     {
+      "modules": [
+       {
+        "type": "photo",
+        "label": "carrier-great-bay",
+        "settings": {
+         "photo": "{{image:carrier-great-bay}}",
+         "photo_src": "{{image_url:carrier-great-bay}}",
+         "photo_source": "library",
+         "link_type": "url",
+         "link_url": "https://figleafagency.com/carriers/#great-bay"
+        }
+       }
+      ]
+     },
+     {
+      "modules": [
+       {
+        "type": "photo",
+        "label": "carrier-jimcor",
+        "settings": {
+         "photo": "{{image:carrier-jimcor}}",
+         "photo_src": "{{image_url:carrier-jimcor}}",
+         "photo_source": "library",
+         "link_type": "url",
+         "link_url": "https://figleafagency.com/carriers/#jimcor"
+        }
+       }
+      ]
+     },
+     {
+      "modules": [
+       {
+        "type": "photo",
+        "label": "carrier-swyfft",
+        "settings": {
+         "photo": "{{image:carrier-swyfft}}",
+         "photo_src": "{{image_url:carrier-swyfft}}",
+         "photo_source": "library",
+         "link_type": "url",
+         "link_url": "https://figleafagency.com/carriers/#swyfft"
+        }
+       }
+      ]
+     },
+     {
+      "modules": [
+       {
+        "type": "photo",
+        "label": "carrier-foremost-star",
+        "settings": {
+         "photo": "{{image:carrier-foremost-star}}",
+         "photo_src": "{{image_url:carrier-foremost-star}}",
+         "photo_source": "library",
+         "link_type": "url",
+         "link_url": "https://figleafagency.com/carriers/#foremost-star"
+        }
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "modules": [
+       {
+        "type": "photo",
+        "label": "carrier-national-general",
+        "settings": {
+         "photo": "{{image:carrier-national-general}}",
+         "photo_src": "{{image_url:carrier-national-general}}",
+         "photo_source": "library",
+         "link_type": "url",
+         "link_url": "https://figleafagency.com/carriers/#national-general"
+        }
+       }
+      ]
+     },
+     {
+      "modules": [
+       {
+        "type": "photo",
+        "label": "carrier-providence-mutual",
+        "settings": {
+         "photo": "{{image:carrier-providence-mutual}}",
+         "photo_src": "{{image_url:carrier-providence-mutual}}",
+         "photo_source": "library",
+         "link_type": "url",
+         "link_url": "https://figleafagency.com/carriers/#providence-mutual"
+        }
+       }
+      ]
+     },
+     {
+      "modules": [
+       {
+        "type": "photo",
+        "label": "carrier-orchid",
+        "settings": {
+         "photo": "{{image:carrier-orchid}}",
+         "photo_src": "{{image_url:carrier-orchid}}",
+         "photo_source": "library",
+         "link_type": "url",
+         "link_url": "https://figleafagency.com/carriers/#orchid"
+        }
+       }
+      ]
+     },
+     {
+      "modules": [
+       {
+        "type": "photo",
+        "label": "carrier-american-collectors-insurance",
+        "settings": {
+         "photo": "{{image:carrier-american-collectors-insurance}}",
+         "photo_src": "{{image_url:carrier-american-collectors-insurance}}",
+         "photo_source": "library",
+         "link_type": "url",
+         "link_url": "https://figleafagency.com/carriers/#american-collectors-insurance"
+        }
+       }
+      ]
+     },
+     {
+      "modules": [
+       {
+        "type": "photo",
+        "label": "carrier-msi",
+        "settings": {
+         "photo": "{{image:carrier-msi}}",
+         "photo_src": "{{image_url:carrier-msi}}",
+         "photo_source": "library",
+         "link_type": "url",
+         "link_url": "https://figleafagency.com/carriers/#msi"
+        }
+       }
+      ]
+     },
+     {
+      "modules": [
+       {
+        "type": "photo",
+        "label": "carrier-steadily",
+        "settings": {
+         "photo": "{{image:carrier-steadily}}",
+         "photo_src": "{{image_url:carrier-steadily}}",
+         "photo_source": "library",
+         "link_type": "url",
+         "link_url": "https://figleafagency.com/carriers/#steadily"
+        }
+       }
+      ]
+     }
+    ]
+   ]
+  }
+ ]
+}
