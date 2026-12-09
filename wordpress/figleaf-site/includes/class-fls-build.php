@@ -238,6 +238,7 @@ class FLS_Build {
 		$added = 0;
 		foreach ( self::spec( 'images' ) as $key => $image ) {
 			if ( isset( $existing[ $key ] ) ) {
+				self::fill_caption( $existing[ $key ]['id'], $image );
 				continue;
 			}
 			if ( ! empty( $image['file'] ) ) {
@@ -276,6 +277,7 @@ class FLS_Build {
 			if ( ! empty( $image['alt'] ) ) {
 				update_post_meta( $id, '_wp_attachment_image_alt', sanitize_text_field( $image['alt'] ) );
 			}
+			self::fill_caption( (int) $id, $image );
 			$existing[ $key ] = array(
 				'id'  => (int) $id,
 				'url' => (string) wp_get_attachment_url( $id ),
@@ -284,6 +286,28 @@ class FLS_Build {
 		}
 		$this->log[] = $added . ' images added, ' . ( count( $existing ) - $added ) . ' already there.';
 		return $existing;
+	}
+
+	/**
+	 * Give an image the caption its spec asks for (the Photo module shows the
+	 * media library caption), unless an editor has already written one.
+	 *
+	 * @param int   $id    Attachment ID.
+	 * @param array $image Image spec.
+	 */
+	private static function fill_caption( $id, array $image ) {
+		if ( empty( $image['caption'] ) || ! $id ) {
+			return;
+		}
+		$post = get_post( $id );
+		if ( $post && '' === trim( (string) $post->post_excerpt ) ) {
+			wp_update_post(
+				array(
+					'ID'           => $id,
+					'post_excerpt' => sanitize_text_field( $image['caption'] ),
+				)
+			);
+		}
 	}
 
 	/* ---- Site settings ------------------------------------------------------ */
@@ -411,7 +435,7 @@ class FLS_Build {
 				0,
 				array(
 					'menu-item-title'     => $item['title'],
-					'menu-item-url'       => $is_label ? home_url( '/' ) : home_url( $item['path'] ),
+					'menu-item-url'       => $is_label ? '' : home_url( $item['path'] ),
 					'menu-item-type'      => 'custom',
 					'menu-item-status'    => 'publish',
 					'menu-item-parent-id' => $parent_id,

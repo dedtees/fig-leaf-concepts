@@ -61,10 +61,6 @@
       "path": "/general-liability-insurance/"
      },
      {
-      "title": "Business Owners Policy",
-      "path": "/business-owners-policy/"
-     },
-     {
       "title": "Commercial Umbrella",
       "path": "/commercial-umbrella-insurance/"
      },
@@ -159,10 +155,6 @@
     "path": "/general-liability-insurance/"
    },
    {
-    "title": "Business Owners Policy",
-    "path": "/business-owners-policy/"
-   },
-   {
     "title": "Commercial Umbrella",
     "path": "/commercial-umbrella-insurance/"
    },
@@ -194,6 +186,10 @@
    {
     "title": "Carriers",
     "path": "/carriers/"
+   },
+   {
+    "title": "Request Policy Documents",
+    "label": true
    },
    {
     "title": "Contact",

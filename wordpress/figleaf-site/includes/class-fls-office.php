@@ -43,9 +43,28 @@ class FLS_Office {
 		add_action( 'admin_menu', array( __CLASS__, 'menu' ) );
 		add_action( 'admin_init', array( __CLASS__, 'register' ) );
 		add_action( 'wp_head', array( __CLASS__, 'print_config' ), 5 );
-		foreach ( array( 'phone', 'fax', 'address', 'email', 'year' ) as $code ) {
+		foreach ( array( 'phone', 'fax', 'address', 'email', 'year', 'link', 'translate' ) as $code ) {
 			add_shortcode( 'figleaf_' . $code, array( __CLASS__, 'shortcode_' . $code ) );
 		}
+	}
+
+	/**
+	 * Links the agency still has to supply (audit item A2). Until one is set,
+	 * [figleaf_link] shows its text with the link's look but no link, so the
+	 * page never points visitors at "#".
+	 *
+	 * @return array<string, string> Key => label in the settings page.
+	 */
+	public static function link_keys() {
+		return array(
+			'facebook'      => 'Facebook page',
+			'reviews'       => 'All Google reviews ("See all reviews")',
+			'review_google' => 'Leave a Google review ("Review us on Google")',
+			'documents'     => 'Request Policy Documents',
+			'course'        => 'Defensive driving course',
+			'personal'      => 'Personal insurance overview',
+			'business'      => 'Business insurance overview',
+		);
 	}
 
 	/**
@@ -68,6 +87,7 @@ class FLS_Office {
 			'fax'                => '(908) 357-2241',
 			'address'            => '1338 State Route 36, Hazlet, NJ 07730',
 			'map_url'            => '',
+			'links'              => array(),
 			'email'              => 'quotes@figleafagency.com',
 			'timezone'           => 'America/New_York',
 			'hours'              => $hours,
@@ -179,6 +199,10 @@ class FLS_Office {
 		}
 		$out['email']    = isset( $in['email'] ) ? sanitize_email( $in['email'] ) : '';
 		$out['map_url']  = isset( $in['map_url'] ) ? esc_url_raw( $in['map_url'] ) : '';
+		$out['links']    = array();
+		foreach ( array_keys( self::link_keys() ) as $key ) {
+			$out['links'][ $key ] = isset( $in['links'][ $key ] ) ? esc_url_raw( $in['links'][ $key ] ) : '';
+		}
 		$out['timezone'] = isset( $in['timezone'] ) && in_array( $in['timezone'], timezone_identifiers_list(), true ) ? $in['timezone'] : 'America/New_York';
 
 		foreach ( array_keys( self::DAYS ) as $day ) {
@@ -279,6 +303,16 @@ class FLS_Office {
 					self::text_row( 'Address', $n . '[address]', $o['address'] );
 					self::text_row( 'Map link (Google Maps)', $n . '[map_url]', $o['map_url'], 'url', 'Leave empty until the agency confirms its Google Maps link; the address then shows without a link.' );
 					self::text_row( 'Email', $n . '[email]', $o['email'], 'email' );
+					?>
+				</table>
+
+				<h2>Links</h2>
+				<p>Until a link is set, its text shows on the site without a link.</p>
+				<table class="form-table" role="presentation">
+					<?php
+					foreach ( self::link_keys() as $key => $label ) {
+						self::text_row( $label, $n . '[links][' . $key . ']', isset( $o['links'][ $key ] ) ? $o['links'][ $key ] : '', 'url' );
+					}
 					?>
 				</table>
 
@@ -574,6 +608,61 @@ class FLS_Office {
 	public static function shortcode_email() {
 		$o = self::get();
 		return $o['email'] ? '<a href="mailto:' . esc_attr( antispambot( $o['email'] ) ) . '">' . esc_html( antispambot( $o['email'] ) ) . '</a>' : '';
+	}
+
+	/**
+	 * [figleaf_link to="facebook" class="hs-more"]See all reviews[/figleaf_link]
+	 * — a link to one of the agency's links (Settings > Fig Leaf Office >
+	 * Links). Until that link is set, the text shows in a span with the same
+	 * classes, so it keeps its look but goes nowhere.
+	 *
+	 * @param array|string $atts    to, class, label (accessible name).
+	 * @param string|null  $content Link text.
+	 * @return string
+	 */
+	public static function shortcode_link( $atts, $content = null ) {
+		$atts  = shortcode_atts(
+			array(
+				'to'    => '',
+				'class' => '',
+				'label' => '',
+			),
+			$atts,
+			'figleaf_link'
+		);
+		$url   = self::link( $atts['to'] );
+		$text  = do_shortcode( (string) $content );
+		$class = $atts['class'] ? ' class="' . esc_attr( $atts['class'] ) . '"' : '';
+		$label = $atts['label'] ? ' aria-label="' . esc_attr( $atts['label'] ) . '"' : '';
+		if ( $url ) {
+			return '<a' . $class . $label . ' href="' . esc_url( $url ) . '">' . wp_kses_post( $text ) . '</a>';
+		}
+		return '<span' . ( $atts['class'] ? ' class="' . esc_attr( $atts['class'] . ' fls-link-pending' ) . '"' : ' class="fls-link-pending"' ) . '>' . wp_kses_post( $text ) . '</span>';
+	}
+
+	/**
+	 * [figleaf_translate] — the approved "Language" button. Google's
+	 * translate widget loads only after a visitor opens it (child theme
+	 * js/site.js), so nothing from Google loads before that.
+	 *
+	 * @return string
+	 */
+	public static function shortcode_translate() {
+		static $count = 0;
+		$id = 'fls-translate-panel' . ( $count++ ? '-' . $count : '' );
+		return '<span class="translate"><button class="utility__item translate__toggle" type="button" aria-expanded="false" aria-controls="' . esc_attr( $id ) . '">Language</button>'
+			. '<span class="translate__panel" id="' . esc_attr( $id ) . '" hidden><span class="translate__element"></span><span class="translate__loading">Loading languages…</span></span></span>';
+	}
+
+	/**
+	 * One of the agency's links, or '' when it isn't set yet.
+	 *
+	 * @param string $key Link key.
+	 * @return string
+	 */
+	public static function link( $key ) {
+		$o = self::get();
+		return isset( $o['links'][ $key ] ) ? (string) $o['links'][ $key ] : '';
 	}
 
 	/**

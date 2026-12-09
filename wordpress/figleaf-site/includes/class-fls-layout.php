@@ -12,6 +12,7 @@
  *   {{image_url:key}}  its URL
  *   {{url:/path/}}     an address on this site (home_url)
  *   {{menu:key}}       the slug of a menu the build created
+ *   {{asset:path}}     a file in the active (child) theme, e.g. images/icons/car.svg
  *
  * @package FigLeafSite
  */
@@ -244,6 +245,13 @@ class FLS_Layout {
 				}
 				return $this->menus[ $m[1] ];
 			}
+			$value = preg_replace_callback(
+				'/\{\{asset:([^}]*)\}\}/',
+				function ( $m ) {
+					return get_stylesheet_directory_uri() . '/' . ltrim( $m[1], '/' );
+				},
+				$value
+			);
 			return preg_replace_callback(
 				'/\{\{url:([^}]*)\}\}/',
 				function ( $m ) {

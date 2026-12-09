@@ -39,11 +39,13 @@
  },
  "about-building": {
   "file": "old-building-figleaf.jpg",
-  "alt": "Painting of the agency's original office, its sign reading Fig Leaf Agency"
+  "alt": "Painting of the agency's original office, its sign reading Fig Leaf Agency",
+  "caption": "Where we started"
  },
  "about-team": {
   "file": "team-photo.jpg",
-  "alt": "The Fig Leaf Insurance Agency team in their office"
+  "alt": "The Fig Leaf Insurance Agency team in their office",
+  "caption": "Our team today"
  },
  "svc-business": {
   "file": "business-insurance.jpg",

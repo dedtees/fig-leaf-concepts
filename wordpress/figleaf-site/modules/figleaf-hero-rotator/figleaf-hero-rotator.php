@@ -29,6 +29,19 @@ class FLT_Hero_Rotator_Module extends FLBuilderModule {
 			)
 		);
 	}
+
+	/**
+	 * The item's key ("car", "home"): ties the headline word to its photo
+	 * panel, and picks the approved photo framing for car, home and boat.
+	 *
+	 * @param object $item  Item settings.
+	 * @param int    $index Item position.
+	 * @return string
+	 */
+	public static function scene_key( $item, $index ) {
+		$key = sanitize_key( ! empty( $item->key ) ? $item->key : (string) $item->word );
+		return '' !== $key ? $key : 'item-' . ( $index + 1 );
+	}
 }
 
 FLBuilder::register_module(
@@ -40,20 +53,25 @@ FLBuilder::register_module(
 				'headline' => array(
 					'title'  => __( 'Headline', 'figleaf-site' ),
 					'fields' => array(
-						'lead'    => array(
+						'lead'        => array(
 							'type'    => 'text',
 							'label'   => __( 'Lead text', 'figleaf-site' ),
 							'default' => 'We cover',
 						),
-						'prefix'  => array(
+						'prefix'      => array(
 							'type'    => 'text',
 							'label'   => __( 'Word before each item', 'figleaf-site' ),
 							'default' => 'your',
 						),
-						'subhead' => array(
+						'subhead'     => array(
 							'type'  => 'textarea',
 							'label' => __( 'Subheading', 'figleaf-site' ),
 							'rows'  => 3,
+						),
+						'scene_label' => array(
+							'type'        => 'text',
+							'label'       => __( 'Description of the photos, for screen readers', 'figleaf-site' ),
+							'description' => __( 'Leave empty to use the photos\' alt text.', 'figleaf-site' ),
 						),
 					),
 				),
@@ -145,6 +163,11 @@ FLBuilder::register_settings_form(
 							'label'      => array(
 								'type'  => 'text',
 								'label' => __( 'Short label on the photo', 'figleaf-site' ),
+							),
+							'key'        => array(
+								'type'        => 'text',
+								'label'       => __( 'Key', 'figleaf-site' ),
+								'description' => __( 'Optional. car, home or boat keeps the approved photo framing.', 'figleaf-site' ),
 							),
 							'photo'      => array(
 								'type'  => 'photo',

@@ -1,6 +1,9 @@
 <?php
 /**
- * Hero rotator output. Every value is escaped.
+ * Hero output: the approved homepage hero ("We cover your car / home /
+ * business / boat" with the stacked photo panels), with the approved class
+ * names so the approved styles (css/frontend.css) apply unchanged. Every
+ * value comes from the module settings and is escaped.
  *
  * @package FigLeafSite
  *
@@ -13,55 +16,93 @@ defined( 'ABSPATH' ) || exit;
 $flt_items   = is_array( $settings->items ) ? array_values( array_filter( $settings->items, 'is_object' ) ) : array();
 $flt_seconds = is_numeric( $settings->seconds ) ? (float) $settings->seconds : 3.6;
 $flt_resume  = is_numeric( $settings->resume_after ) ? (float) $settings->resume_after : 2.5;
-$flt_words   = wp_list_pluck( $flt_items, 'word' );
-$flt_title   = 'fltc-' . $module->node;
+$flt_title   = 'hero-title-' . $module->node;
+$flt_prefix  = trim( (string) $settings->prefix );
+$flt_spoken  = array();
+$flt_alts    = array();
+
+foreach ( $flt_items as $flt_i => $flt_item ) {
+	$flt_item->key  = FLT_Hero_Rotator_Module::scene_key( $flt_item, $flt_i );
+	$flt_word       = rtrim( trim( (string) $flt_item->word ), '.' );
+	$flt_spoken[]   = trim( $flt_prefix . ' ' . $flt_word );
+	$flt_item->alt  = ! empty( $flt_item->photo ) ? (string) get_post_meta( (int) $flt_item->photo, '_wp_attachment_image_alt', true ) : '';
+	$flt_alts[]     = $flt_item->alt;
+	$flt_items[ $flt_i ] = $flt_item;
+}
+
+// "your car, your home, your business and your boat."
+$flt_sentence = $flt_spoken;
+if ( count( $flt_sentence ) > 1 ) {
+	$flt_last     = array_pop( $flt_sentence );
+	$flt_sentence = implode( ', ', $flt_sentence ) . ' and ' . $flt_last . '.';
+} else {
+	$flt_sentence = implode( '', $flt_sentence ) . '.';
+}
+$flt_group_label = $settings->scene_label ? $settings->scene_label : implode( ', ', array_filter( $flt_alts ) );
 ?>
-<section class="flt-hero" aria-labelledby="<?php echo esc_attr( $flt_title ); ?>"
-	data-auto="<?php echo esc_attr( 'no' === $settings->animate ? '0' : '1' ); ?>"
-	data-ms="<?php echo esc_attr( (int) round( $flt_seconds * 1000 ) ); ?>"
-	data-resume="<?php echo esc_attr( (int) round( $flt_resume * 1000 ) ); ?>">
-	<div class="flt-hero__content">
-		<h1 class="flt-hero__title" id="<?php echo esc_attr( $flt_title ); ?>">
-			<span class="flt-hero__lead"><?php echo esc_html( $settings->lead ); ?></span>
-			<span class="flt-hero__line" aria-hidden="true">
+<section class="hero hero--scene hero--stack" aria-labelledby="<?php echo esc_attr( $flt_title ); ?>">
+
+	<div class="hero__content">
+		<h1 class="hero__title" id="<?php echo esc_attr( $flt_title ); ?>">
+			<span class="hero__eyebrow"><?php echo esc_html( $settings->lead ); ?></span>
+			<span class="scene-line" aria-hidden="true">
 				<?php foreach ( $flt_items as $flt_i => $flt_item ) : ?>
-					<span class="flt-hero__word<?php echo 0 === $flt_i ? ' is-active' : ''; ?>"><?php echo esc_html( $settings->prefix ); ?> <em><?php echo esc_html( $flt_item->word ); ?></em></span>
+					<span class="scene-word<?php echo 0 === $flt_i ? ' is-active' : ''; ?>" data-scene="<?php echo esc_attr( $flt_item->key ); ?>"><?php echo esc_html( $flt_prefix ); ?> <em><?php echo esc_html( $flt_item->word ); ?></em></span>
 				<?php endforeach; ?>
 			</span>
-			<span class="screen-reader-text"><?php echo esc_html( $settings->prefix . ' ' . implode( ', ', $flt_words ) ); ?></span>
+			<span class="visually-hidden"><?php echo esc_html( $flt_sentence ); ?></span>
 		</h1>
-		<span class="flt-hero__rule" aria-hidden="true"></span>
+		<span class="hero__rule" aria-hidden="true"></span>
 		<?php if ( $settings->subhead ) : ?>
-			<p class="flt-hero__subhead"><?php echo esc_html( $settings->subhead ); ?></p>
+			<p class="hero__subhead"><?php echo esc_html( $settings->subhead ); ?></p>
 		<?php endif; ?>
-		<p class="flt-hero__actions">
+		<div class="hero__actions">
 			<?php if ( $settings->cta_text && $settings->cta_link ) : ?>
-				<a class="flt-hero__cta" href="<?php echo esc_url( $settings->cta_link ); ?>"><?php echo esc_html( $settings->cta_text ); ?></a>
+				<a class="hero__cta" href="<?php echo esc_url( $settings->cta_link ); ?>"><?php echo esc_html( $settings->cta_text ); ?></a>
 			<?php endif; ?>
 			<?php if ( $settings->call_text && $settings->call_link ) : ?>
-				<a class="flt-hero__call" href="<?php echo esc_url( $settings->call_link, array( 'http', 'https', 'tel', 'mailto' ) ); ?>"><?php echo esc_html( $settings->call_text ); ?></a>
+				<a class="hero__call" href="<?php echo esc_url( $settings->call_link, array( 'http', 'https', 'tel', 'mailto' ) ); ?>"><?php echo esc_html( $settings->call_text ); ?></a>
 			<?php endif; ?>
-		</p>
+		</div>
 	</div>
-	<div class="flt-hero__panels" role="group" aria-label="<?php echo esc_attr( implode( ', ', wp_list_pluck( $flt_items, 'card_title' ) ) ); ?>">
+
+	<div class="scene hx hx--panels" data-hx data-count="<?php echo esc_attr( count( $flt_items ) ); ?>"
+		data-auto="<?php echo esc_attr( 'no' === $settings->animate ? '0' : '1' ); ?>"
+		data-auto-ms="<?php echo esc_attr( (int) round( $flt_seconds * 1000 ) ); ?>"
+		data-resume-ms="<?php echo esc_attr( (int) round( $flt_resume * 1000 ) ); ?>"
+		role="group" aria-label="<?php echo esc_attr( $flt_group_label ); ?>">
 		<?php foreach ( $flt_items as $flt_i => $flt_item ) : ?>
-			<div class="flt-hero__item<?php echo 0 === $flt_i ? ' is-active' : ''; ?>">
+			<?php $flt_body = 'hx-' . $module->node . '-' . $flt_item->key; ?>
+			<div class="hx__item<?php echo 0 === $flt_i ? ' is-active' : ''; ?>" data-scene="<?php echo esc_attr( $flt_item->key ); ?>">
 				<?php
 				if ( ! empty( $flt_item->photo ) ) {
-					echo wp_get_attachment_image( (int) $flt_item->photo, 'large', false, array( 'class' => 'flt-hero__img' ) );
+					echo wp_get_attachment_image(
+						(int) $flt_item->photo,
+						'full',
+						false,
+						array(
+							'class'    => 'hx__img',
+							'decoding' => 'async',
+							'loading'  => 0 === $flt_i ? 'eager' : 'lazy',
+							'sizes'    => '(max-width: 760px) 100vw, 50vw',
+						)
+					);
 				}
 				?>
-				<button type="button" class="flt-hero__hit" aria-pressed="<?php echo 0 === $flt_i ? 'true' : 'false'; ?>">
-					<span class="flt-hero__num"><?php echo esc_html( sprintf( '%02d', $flt_i + 1 ) ); ?></span>
-					<span class="flt-hero__label"><?php echo esc_html( $flt_item->label ); ?></span>
-				</button>
-				<div class="flt-hero__card">
-					<p class="flt-hero__card-title"><?php echo esc_html( $flt_item->card_title ); ?></p>
-					<p class="flt-hero__card-text"><?php echo esc_html( $flt_item->card_text ); ?></p>
+				<span class="hx__tag" aria-hidden="true"><span class="hx__num"><?php echo esc_html( sprintf( '%02d', $flt_i + 1 ) ); ?></span><span class="hx__label"><?php echo esc_html( $flt_item->label ); ?></span></span>
+				<button class="hx__hit" type="button" aria-pressed="<?php echo 0 === $flt_i ? 'true' : 'false'; ?>" aria-controls="<?php echo esc_attr( $flt_body ); ?>"><span class="visually-hidden"><?php echo esc_html( $flt_item->card_title ); ?></span></button>
+				<div class="hx__body" id="<?php echo esc_attr( $flt_body ); ?>">
+					<span class="hx__num" aria-hidden="true"><?php echo esc_html( sprintf( '%02d', $flt_i + 1 ) ); ?></span>
+					<p class="hx__title"><?php echo esc_html( $flt_item->card_title ); ?></p>
+					<p class="hx__text"><?php echo esc_html( $flt_item->card_text ); ?></p>
 					<?php if ( ! empty( $flt_item->link ) && ! empty( $flt_item->link_text ) ) : ?>
-						<a class="flt-hero__card-link" href="<?php echo esc_url( $flt_item->link ); ?>"><?php echo esc_html( $flt_item->link_text ); ?> <span aria-hidden="true">&rarr;</span></a>
+						<a class="hx__link" href="<?php echo esc_url( $flt_item->link ); ?>"><?php echo esc_html( $flt_item->link_text ); ?> <span aria-hidden="true">&rarr;</span></a>
+					<?php elseif ( ! empty( $flt_item->link_text ) ) : ?>
+						<?php // No address yet: the text keeps the link's look but goes nowhere. ?>
+						<span class="hx__link fls-link-pending"><?php echo esc_html( $flt_item->link_text ); ?> <span aria-hidden="true">&rarr;</span></span>
 					<?php endif; ?>
 				</div>
+				<span class="hx__bar" aria-hidden="true"></span>
 			</div>
 		<?php endforeach; ?>
 	</div>

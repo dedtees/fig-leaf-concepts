@@ -6,9 +6,7 @@
    "settings": {
     "width": "full",
     "content_width": "fixed",
-    "padding_top": "80",
-    "padding_bottom": "48",
-    "class": "fls-footer"
+    "class": "hs-footer hs-footer__top"
    },
    "groups": [
     [
@@ -23,23 +21,27 @@
          "photo_source": "library",
          "link_type": "url",
          "link_url": "{{url:/}}",
-         "class": "fls-logo"
+         "class": "hs-footer__logo"
         }
        },
        {
         "type": "rich-text",
         "settings": {
-         "text": "<p>The Fig Leaf Agency cordially invites you to experience a new level of customer service and hustle that we believe you will find unparalleled in our field.</p>"
+         "text": "<p>The Fig Leaf Agency cordially invites you to experience a new level of customer service and hustle that we believe you will find unparalleled in our field.</p>",
+         "class": "hs-footer__intro"
         }
        },
        {
         "type": "rich-text",
         "settings": {
-         "text": "<p>[figleaf_address]</p><p class=\"fls-phone\">[figleaf_phone]</p><p>[figleaf_fax]</p><p>[figleaf_email]</p>"
+         "text": "<p>[figleaf_address]</p><p>[figleaf_phone]</p><p>[figleaf_fax]</p><p>[figleaf_email]</p>",
+         "class": "hs-footer__contact"
         }
        }
       ],
-      "size": 28
+      "settings": {
+       "class": "hs-footer__brand"
+      }
      },
      {
       "modules": [
@@ -47,7 +49,8 @@
         "type": "heading",
         "settings": {
          "heading": "Personal Insurance",
-         "tag": "h2"
+         "tag": "h2",
+         "class": "hs-footer__head"
         }
        },
        {
@@ -56,11 +59,14 @@
         "settings": {
          "menu": "{{menu:footer-personal}}",
          "menu_layout": "vertical",
-         "mobile_toggle": "expanded"
+         "mobile_toggle": "expanded",
+         "class": "hs-footer__menu"
         }
        }
       ],
-      "size": 18
+      "settings": {
+       "class": "hs-footer__col"
+      }
      },
      {
       "modules": [
@@ -68,7 +74,8 @@
         "type": "heading",
         "settings": {
          "heading": "Business Insurance",
-         "tag": "h2"
+         "tag": "h2",
+         "class": "hs-footer__head"
         }
        },
        {
@@ -77,11 +84,14 @@
         "settings": {
          "menu": "{{menu:footer-business}}",
          "menu_layout": "vertical",
-         "mobile_toggle": "expanded"
+         "mobile_toggle": "expanded",
+         "class": "hs-footer__menu"
         }
        }
       ],
-      "size": 18
+      "settings": {
+       "class": "hs-footer__col"
+      }
      },
      {
       "modules": [
@@ -89,7 +99,8 @@
         "type": "heading",
         "settings": {
          "heading": "Company",
-         "tag": "h2"
+         "tag": "h2",
+         "class": "hs-footer__head"
         }
        },
        {
@@ -98,11 +109,14 @@
         "settings": {
          "menu": "{{menu:footer-company}}",
          "menu_layout": "vertical",
-         "mobile_toggle": "expanded"
+         "mobile_toggle": "expanded",
+         "class": "hs-footer__menu"
         }
        }
       ],
-      "size": 18
+      "settings": {
+       "class": "hs-footer__col"
+      }
      },
      {
       "modules": [
@@ -110,7 +124,8 @@
         "type": "heading",
         "settings": {
          "heading": "Memberships",
-         "tag": "h2"
+         "tag": "h2",
+         "class": "hs-footer__head"
         }
        },
        {
@@ -119,7 +134,8 @@
         "settings": {
          "photo": "{{image:badge-bni}}",
          "photo_src": "{{image_url:badge-bni}}",
-         "photo_source": "library"
+         "photo_source": "library",
+         "class": "hs-footer__badge"
         }
        },
        {
@@ -128,7 +144,8 @@
         "settings": {
          "photo": "{{image:badge-gateway}}",
          "photo_src": "{{image_url:badge-gateway}}",
-         "photo_source": "library"
+         "photo_source": "library",
+         "class": "hs-footer__badge"
         }
        },
        {
@@ -137,13 +154,20 @@
         "settings": {
          "photo": "{{image:badge-digicert}}",
          "photo_src": "{{image_url:badge-digicert}}",
-         "photo_source": "library"
+         "photo_source": "library",
+         "class": "hs-footer__badge"
+        }
+       },
+       {
+        "type": "rich-text",
+        "settings": {
+         "text": "<p>[figleaf_link to=\"facebook\" class=\"hs-footer__social\"]<span class=\"visually-hidden\">Follow us on Facebook</span>[/figleaf_link]</p>",
+         "class": "hs-footer__follow"
         }
        }
       ],
-      "size": 18,
       "settings": {
-       "class": "fls-badges"
+       "class": "hs-footer__col hs-footer__members"
       }
      }
     ]
@@ -154,9 +178,7 @@
    "settings": {
     "width": "full",
     "content_width": "fixed",
-    "padding_top": "20",
-    "padding_bottom": "20",
-    "class": "fls-footer-bottom"
+    "class": "hs-footer hs-footer__bottom"
    },
    "groups": [
     [

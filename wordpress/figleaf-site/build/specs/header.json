@@ -6,8 +6,6 @@
    "settings": {
     "width": "full",
     "content_width": "fixed",
-    "padding_top": "8",
-    "padding_bottom": "8",
     "class": "fls-utility"
    },
    "groups": [
@@ -19,21 +17,25 @@
         "settings": {
          "show_bell": "yes"
         }
-       }
-      ],
-      "size": 45
-     },
-     {
-      "modules": [
+       },
        {
         "type": "rich-text",
         "settings": {
-         "text": "<p>[figleaf_address]</p><p>[figleaf_phone]</p>",
-         "class": "fls-inline"
+         "text": "<p class=\"fls-utility__item fls-utility__item--pin\">[figleaf_address]</p><p class=\"fls-utility__item fls-utility__item--phone\">[figleaf_phone]</p>",
+         "class": "fls-utility__links"
+        }
+       },
+       {
+        "type": "rich-text",
+        "settings": {
+         "text": "<p class=\"fls-translate\">[figleaf_translate]</p>",
+         "class": "fls-utility__translate"
         }
        }
       ],
-      "size": 55
+      "settings": {
+       "class": "fls-utility__bar"
+      }
      }
     ]
    ]
@@ -43,8 +45,6 @@
    "settings": {
     "width": "full",
     "content_width": "fixed",
-    "padding_top": "18",
-    "padding_bottom": "18",
     "class": "fls-mainbar"
    },
    "groups": [
@@ -64,7 +64,10 @@
         }
        }
       ],
-      "size": 31
+      "size": 31,
+      "settings": {
+       "class": "fls-mainbar__brand"
+      }
      },
      {
       "modules": [
@@ -81,7 +84,10 @@
         }
        }
       ],
-      "size": 57
+      "size": 57,
+      "settings": {
+       "class": "fls-mainbar__nav"
+      }
      },
      {
       "modules": [
@@ -95,7 +101,10 @@
         }
        }
       ],
-      "size": 12
+      "size": 12,
+      "settings": {
+       "class": "fls-mainbar__cta"
+      }
      }
     ]
    ]
