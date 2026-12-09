@@ -15,6 +15,10 @@ Write each release in the changelog below.
 
 ## Changelog
 
+### Fig Leaf Site 2.1.1 (staging, 9 December 2026)
+
+- Fixed a critical error on pages with the Hero rotator: the hero still called the module's old class name after the rename. The local stand-in now loads the real module class, so it reproduces this error with the old code.
+
 ### 2.1.0 (staging, December 2026)
 
 Fig Leaf Site 2.1.0, Fig Leaf Build 2.1.0 (new), child theme 2.0.1.

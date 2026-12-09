@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Fig Leaf Site
  * Description:       The Fig Leaf Agency's live-site features: office settings (hours, closures, announcements, contact details, quote page) with shortcodes, and the office status and hero rotator Beaver Builder modules. The build tool is a separate plugin, Fig Leaf Build, used only while building.
- * Version:           2.1.0
+ * Version:           2.1.1
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            The Fig Leaf Agency
@@ -14,7 +14,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'FLS_VERSION', '2.1.0' );
+define( 'FLS_VERSION', '2.1.1' );
 define( 'FLS_DIR', plugin_dir_path( __FILE__ ) );
 define( 'FLS_URL', plugin_dir_url( __FILE__ ) );
 

@@ -185,10 +185,19 @@ function module( $m ) {
 			$o .= ob_get_clean();
 			break;
 		case 'figleaf-hero-rotator':
-			if ( ! class_exists( 'FLT_Hero_Rotator_Module' ) ) {
-				eval( 'class FLT_Hero_Rotator_Module { public $node; public static function scene_key( $item, $index ) { $key = sanitize_key( ! empty( $item->key ) ? $item->key : (string) $item->word ); return "" !== $key ? $key : "item-" . ( $index + 1 ); } }' );
+			// the real module class, with Beaver Builder stubbed, so a renamed
+			// or missing class fails here as it would on the site
+			if ( ! class_exists( 'FLBuilderModule' ) ) {
+				eval( 'class FLBuilderModule { public $node; public function __construct( $a = array() ) {} } class FLBuilder { public static function register_module( $c, $f ) {} public static function register_settings_form( $i, $f ) {} }' );
 			}
-			$module       = new FLT_Hero_Rotator_Module();
+			if ( ! defined( 'FLS_URL' ) ) {
+				define( 'FLS_URL', 'http://127.0.0.1:8765' . FLS_DIR );
+			}
+			if ( ! function_exists( '__' ) ) {
+				function __( $t, $d = '' ) { return $t; }
+			}
+			require_once FLS_DIR . 'modules/figleaf-hero-rotator/figleaf-hero-rotator.php';
+			$module       = new FLS_Hero_Rotator_Module();
 			$module->node = $n;
 			$settings     = $s;
 			ob_start();

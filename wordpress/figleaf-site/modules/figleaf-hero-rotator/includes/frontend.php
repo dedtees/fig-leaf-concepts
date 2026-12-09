@@ -7,7 +7,7 @@
  *
  * @package FigLeafSite
  *
- * @var FLT_Hero_Rotator_Module $module
+ * @var FLS_Hero_Rotator_Module $module
  * @var object                  $settings
  */
 
@@ -22,7 +22,7 @@ $flt_spoken  = array();
 $flt_alts    = array();
 
 foreach ( $flt_items as $flt_i => $flt_item ) {
-	$flt_item->key       = FLT_Hero_Rotator_Module::scene_key( $flt_item, $flt_i );
+	$flt_item->key       = FLS_Hero_Rotator_Module::scene_key( $flt_item, $flt_i );
 	$flt_word            = rtrim( trim( (string) $flt_item->word ), '.' );
 	$flt_spoken[]        = trim( $flt_prefix . ' ' . $flt_word );
 	$flt_item->alt       = ! empty( $flt_item->photo ) ? (string) get_post_meta( (int) $flt_item->photo, '_wp_attachment_image_alt', true ) : '';
