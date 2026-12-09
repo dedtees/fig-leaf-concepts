@@ -99,6 +99,13 @@
          "link_target": "_self",
          "class": "fls-header-cta"
         }
+       },
+       {
+        "type": "rich-text",
+        "settings": {
+         "text": "<p>[figleaf_phone]</p>",
+         "class": "fls-header-call"
+        }
        }
       ],
       "size": 12,

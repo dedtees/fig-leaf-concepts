@@ -33,7 +33,7 @@ class FLS_Build {
 	public static function steps() {
 		return array(
 			'images' => 'Copy the logo, badges and homepage photos into the Media Library',
-			'site'   => 'Site icon and Beaver Builder row width (1240 px)',
+			'site'   => 'Site icon, Beaver Builder row width (1240 px) and menu breakpoint (1000 px)',
 			'menus'  => 'Main menu and the three footer menus',
 			'header' => 'Site-wide header (Beaver Themer)',
 			'footer' => 'Site-wide footer (Beaver Themer)',
@@ -319,7 +319,7 @@ class FLS_Build {
 	 */
 	private function step_site( array $images ) {
 		if ( $this->dry_run ) {
-			$this->log[] = 'Would set the site icon and a 1240 px row width.';
+			$this->log[] = 'Would set the site icon, a 1240 px row width and a 1000 px medium breakpoint.';
 			return;
 		}
 		if ( ! empty( $images['site-icon'] ) ) {
@@ -336,8 +336,17 @@ class FLS_Build {
 			$settings = (array) FLBuilderModel::get_global_settings();
 			if ( array_key_exists( 'row_width', $settings ) ) {
 				$settings['row_width'] = '1240';
+				$this->log[]           = 'Beaver Builder row width set to 1240 px.';
+				// The approved header switches to the menu button at 1000 px. Beaver Builder's
+				// menu script uses the "medium" breakpoint, so move it from its 992 px default
+				// to 1000 px. A value someone already changed is left alone.
+				if ( ! isset( $settings['medium_breakpoint'] ) || 992 === (int) $settings['medium_breakpoint'] || $this->force ) {
+					$settings['medium_breakpoint'] = '1000';
+					$this->log[]                   = 'Beaver Builder medium breakpoint set to 1000 px (the approved menu switch).';
+				} elseif ( 1000 !== (int) $settings['medium_breakpoint'] ) {
+					$this->log[] = 'Beaver Builder medium breakpoint left at ' . (int) $settings['medium_breakpoint'] . ' px: it had been changed.';
+				}
 				FLBuilderModel::save_global_settings( $settings );
-				$this->log[] = 'Beaver Builder row width set to 1240 px.';
 				return;
 			}
 		}
@@ -424,7 +433,7 @@ class FLS_Build {
 	 * Add menu items, with children.
 	 *
 	 * @param int   $menu_id   Menu term ID.
-	 * @param array $items     Items: title, path (or label: true), children.
+	 * @param array $items     Items: title, path (or label: true), class, children.
 	 * @param int   $parent_id Parent item ID.
 	 */
 	private function add_menu_items( $menu_id, array $items, $parent_id ) {
@@ -439,7 +448,7 @@ class FLS_Build {
 					'menu-item-type'      => 'custom',
 					'menu-item-status'    => 'publish',
 					'menu-item-parent-id' => $parent_id,
-					'menu-item-classes'   => $is_label ? 'fls-menu-label' : '',
+					'menu-item-classes'   => trim( ( $is_label ? 'fls-menu-label ' : '' ) . ( isset( $item['class'] ) ? sanitize_html_class( $item['class'] ) : '' ) ),
 				)
 			);
 			if ( ! is_wp_error( $item_id ) && ! empty( $item['children'] ) ) {

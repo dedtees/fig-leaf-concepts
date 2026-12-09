@@ -188,6 +188,7 @@
   color: #fff;
   font-weight: 700;
   font-size: 1.05rem;
+  text-decoration: underline; /* approved shows the browser default underline; themes often remove it */
   text-underline-offset: 4px;
 }
 
@@ -339,5 +340,5 @@
 /* Links keep the approved colours whatever the theme's link colour is. */
 .hero a.hero__cta, .hero a.hero__cta:visited { color: #070d0f; text-decoration: none; }
 .hero a.hero__cta:hover { color: #070d0f; }
-.hero a.hero__call, .hero a.hero__call:visited, .hero a.hero__call:hover { color: #fff; }
+.hero a.hero__call, .hero a.hero__call:visited, .hero a.hero__call:hover { color: #fff; text-decoration: underline; }
 .hero a.hx__link, .hero a.hx__link:visited { color: var(--gold); }

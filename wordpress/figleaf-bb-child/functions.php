@@ -1,23 +1,42 @@
 <?php
 /**
- * Fig Leaf child theme: loads the brand fonts and styles after the parent
- * theme. It adds styles only; it never removes another theme's or plugin's
- * files, and turns no WordPress feature off.
+ * Fig Leaf child theme: loads the brand fonts, the approved site styles and
+ * the small front-end script after the parent theme. It adds files only; it
+ * never removes another theme's or plugin's files, and turns no WordPress
+ * feature off.
+ *
+ * Where things live:
+ * - css/site.css  header, utility bar, menus, footer, floating actions
+ * - css/home.css  homepage sections (classes set on Beaver Builder rows,
+ *                 columns and modules under Advanced > Class)
+ * - js/site.js    animated icons, parallax, photo fade, video, reveal,
+ *                 translate panel, floating actions (no jQuery)
  *
  * @package FigLeafChild
  */
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'FIGLEAF_CHILD_VERSION', '1.1.1' );
+define( 'FIGLEAF_CHILD_VERSION', '2.0.0' );
 
 /**
- * Enqueue the brand fonts and styles.
+ * Enqueue the brand fonts, the approved styles and the front-end script.
  */
 function figleaf_child_enqueue() {
 	$dir = get_stylesheet_directory_uri();
 	wp_enqueue_style( 'figleaf-fonts', $dir . '/css/fonts.css', array(), FIGLEAF_CHILD_VERSION );
-	wp_enqueue_style( 'figleaf-brand', $dir . '/css/brand.css', array( 'figleaf-fonts' ), FIGLEAF_CHILD_VERSION );
+	wp_enqueue_style( 'figleaf-site', $dir . '/css/site.css', array( 'figleaf-fonts' ), FIGLEAF_CHILD_VERSION );
+	wp_enqueue_style( 'figleaf-home', $dir . '/css/home.css', array( 'figleaf-site' ), FIGLEAF_CHILD_VERSION );
+	wp_enqueue_script(
+		'figleaf-site',
+		$dir . '/js/site.js',
+		array(),
+		FIGLEAF_CHILD_VERSION,
+		array(
+			'in_footer' => true,
+			'strategy'  => 'defer',
+		)
+	);
 }
 add_action( 'wp_enqueue_scripts', 'figleaf_child_enqueue', 1000 );
 

@@ -197,9 +197,9 @@ class FLS_Office {
 		foreach ( array( 'phone', 'fax', 'address', 'override_note' ) as $key ) {
 			$out[ $key ] = isset( $in[ $key ] ) ? sanitize_text_field( $in[ $key ] ) : '';
 		}
-		$out['email']    = isset( $in['email'] ) ? sanitize_email( $in['email'] ) : '';
-		$out['map_url']  = isset( $in['map_url'] ) ? esc_url_raw( $in['map_url'] ) : '';
-		$out['links']    = array();
+		$out['email']   = isset( $in['email'] ) ? sanitize_email( $in['email'] ) : '';
+		$out['map_url'] = isset( $in['map_url'] ) ? esc_url_raw( $in['map_url'] ) : '';
+		$out['links']   = array();
 		foreach ( array_keys( self::link_keys() ) as $key ) {
 			$out['links'][ $key ] = isset( $in['links'][ $key ] ) ? esc_url_raw( $in['links'][ $key ] ) : '';
 		}
@@ -649,7 +649,7 @@ class FLS_Office {
 	 */
 	public static function shortcode_translate() {
 		static $count = 0;
-		$id = 'fls-translate-panel' . ( $count++ ? '-' . $count : '' );
+		$id           = 'fls-translate-panel' . ( $count++ ? '-' . $count : '' );
 		return '<span class="translate"><button class="utility__item translate__toggle" type="button" aria-expanded="false" aria-controls="' . esc_attr( $id ) . '">Language</button>'
 			. '<span class="translate__panel" id="' . esc_attr( $id ) . '" hidden><span class="translate__element"></span><span class="translate__loading">Loading languages…</span></span></span>';
 	}

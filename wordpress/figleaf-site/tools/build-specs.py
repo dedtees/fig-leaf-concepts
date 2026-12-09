@@ -173,6 +173,9 @@ menus = {
         {"title": "Carriers", "path": "/carriers/"},
         {"title": "About", "path": "/about/", "children": items([("Meet the Team", "/about/#team"), ("Testimonials", "/about/testimonials/")])},
         {"title": "Contact", "path": "/contact/"},
+        # Shown only in the phone and tablet menu, as the approved design's
+        # "Get a Quote" button at the foot of the open menu.
+        {"title": "Get a Quote", "path": "/crq-form/", "class": "fls-menu-cta"},
     ]},
     "footer-personal": {"name": "Fig Leaf footer: personal", "items": items(personal)},
     "footer-business": {"name": "Fig Leaf footer: business", "items": items(business)},
@@ -199,7 +202,8 @@ header = {"title": "Fig Leaf header", "rows": [
     row("Main bar", [[
         col(photo("logo", url("/"), cls="fls-logo"), size=31, cls="fls-mainbar__brand"),
         col(menu("main"), size=57, cls="fls-mainbar__nav"),
-        col(button("Get a Quote", QUOTE, cls="fls-header-cta"), size=12, cls="fls-mainbar__cta"),
+        col(button("Get a Quote", QUOTE, cls="fls-header-cta"),
+            text('<p>[figleaf_phone]</p>', cls="fls-header-call"), size=12, cls="fls-mainbar__cta"),
     ]], "fls-mainbar"),
 ]}
 

@@ -95,6 +95,11 @@
    {
     "title": "Contact",
     "path": "/contact/"
+   },
+   {
+    "title": "Get a Quote",
+    "path": "/crq-form/",
+    "class": "fls-menu-cta"
    }
   ]
  },
