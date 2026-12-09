@@ -1,0 +1,107 @@
+/* Stand-in for the CSS staging serves (captured from staging2 on 9 Dec):
+   bb-theme base-4 + skin (element rules), BB layout core, BB modules used. */
+*,::before,::after{box-sizing:border-box}
+html{font-family:sans-serif;line-height:1.15;-webkit-text-size-adjust:100%}
+article,figcaption,figure,footer,header,main,nav,section{display:block}
+body{margin:0;font-family:Helvetica,Verdana,Arial,sans-serif;font-size:14px;font-weight:400;line-height:1.45;color:#757575;text-align:left;background-color:#f2f2f2;padding:0;overflow-wrap:break-word}
+h1,h2,h3,h4,h5,h6{margin-top:0;margin-bottom:.5rem;color:#333;font-family:Helvetica,Verdana,Arial,sans-serif;font-weight:400;line-height:1.4;text-transform:none;font-style:normal}
+h1{font-size:36px;letter-spacing:0}h2{font-size:30px;letter-spacing:0}h3{font-size:24px;letter-spacing:0}h4{font-size:18px}h5{font-size:14px}h6{font-size:12px}
+h1 a,h2 a,h3 a,h4 a,h5 a,h6 a{color:#333}
+p{margin-top:0;margin-bottom:1rem}
+address{margin-bottom:1rem;font-style:normal;line-height:inherit}
+ol,ul,dl{margin-top:0;margin-bottom:1rem}
+ol ol,ul ul,ol ul,ul ol{margin-bottom:0}
+blockquote{margin:0 0 1rem;border-color:#e6e6e6}
+b,strong{font-weight:bolder}
+small{font-size:80%}
+a{color:#2b7bb9;text-decoration:none;background-color:transparent}
+a:hover{color:#2b7bb9;text-decoration:underline}
+a:focus{color:#2b7bb9}
+a:not([href]):not([class]){color:inherit;text-decoration:none}
+figure{margin:0 0 1rem}
+img{vertical-align:middle;border-style:none;max-width:100%;height:auto}
+svg{overflow:hidden;vertical-align:middle}
+button{border-radius:0;margin:0;font-family:inherit;font-size:inherit;line-height:inherit;overflow:visible;text-transform:none;-webkit-appearance:button}
+button:not(:disabled){cursor:pointer}
+button{background-color:#2b7bb9;color:#fff;font-size:16px;line-height:1.2;padding:6px 12px;font-weight:normal;text-shadow:none;border:1px solid #1f5a87;box-shadow:none;border-radius:4px}
+[hidden]{display:none!important}
+.container{width:100%;padding-right:20px;padding-left:20px;margin-right:auto;margin-left:auto}
+.row{display:flex;flex-wrap:wrap;margin-right:-15px;margin-left:-15px}
+@media(min-width:768px){.col-md-12{flex:0 0 100%;max-width:100%}}
+@media(min-width:992px){.fl-content{margin:40px 0}}
+.fl-builder .container.fl-content-full{margin:0;padding:0;width:auto;max-width:none}
+.fl-builder .container.fl-content-full>.row{margin:0}
+.fl-builder .container.fl-content-full .fl-content{margin:0;padding:0}
+.fl-page{position:relative;box-shadow:none;margin:0 auto}
+@media(max-width:767px){body{font-size:14px;line-height:1.45}}
+.fl-page a.fl-button,.fl-page a.fl-button:visited{font-size:16px;line-height:1.2}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+/* BB layout core */
+.fl-builder-content *,.fl-builder-content ::before,.fl-builder-content ::after{box-sizing:border-box}
+.fl-row::before,.fl-row::after,.fl-row-content::before,.fl-row-content::after,.fl-col-group::before,.fl-col-group::after,.fl-col::before,.fl-col::after,.fl-module:not([data-accepts])::before,.fl-module:not([data-accepts])::after,.fl-module-content::before,.fl-module-content::after{display:table;content:" "}
+.fl-row::after,.fl-row-content::after,.fl-col-group::after,.fl-col::after,.fl-module:not([data-accepts])::after,.fl-module-content::after{clear:both}
+.fl-row,.fl-row-content{margin-left:auto;margin-right:auto;min-width:0}
+.fl-row-content-wrap{position:relative}
+.fl-row-default-height .fl-row-content-wrap,.fl-row-custom-height .fl-row-content-wrap{display:flex;min-height:100vh}
+.fl-row-default-height .fl-row-content-wrap,.fl-row-custom-height .fl-row-content-wrap{min-height:0}
+.fl-row-default-height .fl-row-content,.fl-row-full-height .fl-row-content,.fl-row-custom-height .fl-row-content{flex:1 1 auto}
+.fl-row-default-height .fl-row-full-width.fl-row-content,.fl-row-full-height .fl-row-full-width.fl-row-content,.fl-row-custom-height .fl-row-full-width.fl-row-content{max-width:100%;width:100%}
+.fl-row-default-height.fl-row-align-center .fl-row-content-wrap{justify-content:center;align-items:center}
+.fl-col-group-equal-height{display:flex;flex-wrap:wrap;width:100%}
+.fl-col-group-equal-height .fl-col,.fl-col-group-equal-height .fl-col-content{display:flex;flex:1 1 auto}
+.fl-col-group-equal-height .fl-col-content{flex-direction:column;flex-shrink:1;min-width:1px;max-width:100%;width:100%}
+.fl-col{float:left;min-height:1px}
+.fl-builder-content .fl-button:is(a,button),.fl-builder-content a.fl-button:visited{border-radius:4px;display:inline-block;font-size:16px;font-weight:normal;line-height:18px;padding:12px 24px;text-decoration:none;text-shadow:none;cursor:pointer}
+.fl-builder-content .fl-button:hover{text-decoration:none}
+.fl-builder-content .fl-button:active{position:relative;top:1px}
+.fl-builder-content .fl-button-width-full .fl-button{width:100%;display:block;text-align:center}
+.fl-builder-content .fl-button-left{text-align:left}
+.fl-builder-content .fl-button-center{text-align:center}
+.fl-builder-content .fl-button-right{text-align:right}
+.fl-module img{max-width:100%}
+.fl-photo{line-height:0;position:relative}
+.fl-photo-align-left{text-align:left}
+.fl-photo-align-center{text-align:center}
+.fl-photo-align-right{text-align:right}
+.fl-photo-content{display:inline-block;line-height:0;position:relative;max-width:100%}
+.fl-photo-img-svg{width:100%}
+.fl-photo-content img{display:inline;height:auto;max-width:100%}
+.fl-photo-caption{font-size:13px;line-height:18px;overflow:hidden;text-overflow:ellipsis}
+.fl-photo-caption-below{padding-bottom:20px;padding-top:10px}
+.fl-number,.fl-number .fl-number-circle-container{margin:0 auto}
+.fl-number-before-text,.fl-number-after-text{display:block}
+.fl-number-after-text{margin-top:10px}
+.fl-number-string{line-height:1;white-space:nowrap;overflow:hidden}
+.fl-number .fl-number-text{position:relative;z-index:10;text-align:center}
+.fl-module-heading .fl-heading{padding:0!important;margin:0!important}
+.fl-builder-content .fl-rich-text strong{font-weight:bold}
+.fl-module.fl-rich-text p:last-child{margin-bottom:0}
+.fl-menu ul,.fl-menu li{list-style:none;margin:0;padding:0}
+.fl-menu .menu::before,.fl-menu .menu::after{content:"";display:table;clear:both}
+.fl-menu-horizontal{display:inline-flex;flex-wrap:wrap;align-items:center}
+.fl-menu li{position:relative}
+.fl-menu a{display:block;padding:10px;text-decoration:none}
+.fl-menu .sub-menu{min-width:220px}
+.fl-menu .fl-has-submenu-container:has(span.fl-menu-toggle){position:relative}
+.fl-menu span.fl-menu-toggle{position:absolute;top:0;right:0;bottom:0;height:100%;cursor:pointer}
+.fl-menu .fl-menu-expanded .fl-menu-toggle{display:none}
+@media (max-width:768px){
+.fl-row-content-wrap{background-attachment:scroll!important}
+.fl-col-group.fl-col-group-equal-height{display:block}
+.fl-col{clear:both;float:none;margin-left:auto;margin-right:auto;width:auto!important}
+.fl-col-small:not(.fl-col-small-full-width){max-width:400px}
+.fl-row[data-node] .fl-row-content-wrap{margin:0;padding-left:0;padding-right:0}
+.fl-col[data-node] .fl-col-content{margin:0;padding-left:0;padding-right:0}
+.fl-photo-content,.fl-photo-img{max-width:100%}
+}
+@media (min-width:1201px){html .fl-visible-large:not(.fl-visible-desktop),html .fl-visible-medium:not(.fl-visible-desktop),html .fl-visible-mobile:not(.fl-visible-desktop){display:none}}
+@media (min-width:993px) and (max-width:1200px){html .fl-visible-desktop:not(.fl-visible-large),html .fl-visible-medium:not(.fl-visible-large),html .fl-visible-mobile:not(.fl-visible-large){display:none}}
+@media (min-width:769px) and (max-width:992px){html .fl-visible-desktop:not(.fl-visible-medium),html .fl-visible-large:not(.fl-visible-medium),html .fl-visible-mobile:not(.fl-visible-medium){display:none}}
+@media (max-width:768px){html .fl-visible-desktop:not(.fl-visible-mobile),html .fl-visible-large:not(.fl-visible-mobile),html .fl-visible-medium:not(.fl-visible-mobile){display:none}}
+.fl-col-content{display:flex;flex-direction:column}
+.fl-row-fixed-width{max-width:1240px}
+.fl-row-content-wrap{margin:0;padding:60px}
+.fl-module-content,.fl-module:where(.fl-module:not(:has(> .fl-module-content))){margin:20px}
+:where(.fl-builder-content,.fl-page) :is(a[href],button,input,select,textarea,[tabindex]:not([tabindex="-1"])):focus{outline-style:solid;outline-width:2px;outline-offset:2px}
+.fl-screen-reader-text{position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}
+.fl-screen-reader-text:focus{left:0;width:auto;height:auto;z-index:1000;background:#fff;padding:10px}
