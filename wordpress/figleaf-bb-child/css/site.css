@@ -187,8 +187,15 @@ header.fl-builder-content[data-type="header"] {
 .fls-utility .office-badge,
 .fls-utility .office-bell { flex: none; }
 
+/* the BB theme sets every button to 16px below 992px; the office bar's
+   buttons keep the bar's own text size, as approved */
+.fl-page .office-badge__toggle,
+.fl-page .office-bell__toggle { font-size: inherit; line-height: inherit; }
+
 /* language panel (Google Translate loads only when it is opened) */
 .translate { position: relative; display: inline-flex; }
+/* without JavaScript the button can't open anything, so hide it */
+html:not(.fls-js) .translate { display: none; }
 .translate__panel {
 	position: absolute;
 	right: 0;
@@ -381,15 +388,28 @@ header.fl-builder-content[data-type="header"] {
 	}
 	.fls-mainbar .fl-module-menu .fl-menu .menu .fl-has-submenu:hover > .sub-menu,
 	.fls-mainbar .fl-module-menu .fl-menu .menu .fl-has-submenu.focus > .sub-menu,
-	.fls-mainbar .fl-module-menu .fl-menu .menu .fl-has-submenu:focus-within > .sub-menu {
+	.fls-mainbar .fl-module-menu .fl-menu .menu .fl-has-submenu:focus-within > .sub-menu,
+	.fls-mainbar .fl-module-menu .fl-menu .menu .fl-has-submenu.fls-open > .sub-menu {
 		opacity: 1;
 		visibility: visible;
 		transform: none;
 		transition: opacity 180ms ease, transform 180ms ease, visibility 0s;
 	}
+	/* Escape closes a list even while focus is still inside it */
+	.fls-mainbar .fl-module-menu .fl-menu .menu .fl-has-submenu.fls-shut:not(:hover) > .sub-menu {
+		opacity: 0;
+		visibility: hidden;
+		transform: translateY(6px);
+	}
 	.fls-mainbar .fl-module-menu .fl-menu .fl-menu-mobile-toggle { display: none; }
 	.fls-mainbar .fl-module-menu .fl-menu ul.menu { display: inline-flex !important; }
 }
+.fls-mainbar .fl-module-menu .fl-menu .fl-has-submenu.fls-open > .fl-has-submenu-container > .fl-menu-toggle::after { transform: rotate(180deg); }
+/* keyboard focus on the menu controls (the approved focus ring, gold on black) */
+.fls-mainbar .fl-menu .fl-menu-toggle:focus-visible,
+.fls-mainbar .fl-menu .fls-menu-label > .fl-has-submenu-container > a:focus-visible,
+.fls-mainbar .fl-menu .sub-menu a:focus-visible,
+.fls-mainbar .fl-menu-mobile-toggle:focus-visible { outline: 2px solid var(--c1-gold); outline-offset: 3px; border-radius: 4px; }
 
 /* Get a Quote */
 .fls-mainbar .fls-header-cta .fl-button-wrap { text-align: left; }

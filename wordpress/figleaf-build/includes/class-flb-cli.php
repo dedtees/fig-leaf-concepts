@@ -2,7 +2,7 @@
 /**
  * WP-CLI: wp figleaf build|check|status|remove|export.
  *
- * @package FigLeafSite
+ * @package FigLeafBuild
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -10,7 +10,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Run the Fig Leaf build from the command line.
  */
-class FLS_CLI {
+class FLB_CLI {
 
 	/**
 	 * Run build steps.
@@ -27,7 +27,7 @@ class FLS_CLI {
 	 * @param array $assoc_args Flags.
 	 */
 	public function build( $args, $assoc_args ) {
-		$this->report( ( new FLS_Build( ! empty( $assoc_args['force'] ) ) )->run( $args ) );
+		$this->report( ( new FLB_Build( ! empty( $assoc_args['force'] ) ) )->run( $args ) );
 	}
 
 	/**
@@ -36,17 +36,17 @@ class FLS_CLI {
 	 * @param array $args Steps.
 	 */
 	public function check( $args ) {
-		foreach ( FLS_Build::requirements() as $problem ) {
+		foreach ( FLB_Build::requirements() as $problem ) {
 			WP_CLI::warning( $problem );
 		}
-		$this->report( ( new FLS_Build( false, true ) )->run( $args ) );
+		$this->report( ( new FLB_Build( false, true ) )->run( $args ) );
 	}
 
 	/**
 	 * Show what the build has made and whether editors have changed it.
 	 */
 	public function status() {
-		foreach ( FLS_Build::status() as $row ) {
+		foreach ( FLB_Build::status() as $row ) {
 			WP_CLI::line( sprintf( '%-8s %s %s', $row['label'], $row['id'] ? '#' . $row['id'] : 'not built', $row['edited'] ? '(edited since build)' : '' ) );
 		}
 	}
@@ -62,7 +62,7 @@ class FLS_CLI {
 	 */
 	public function remove( $args, $assoc_args ) {
 		WP_CLI::confirm( 'Delete every page, layout, menu and image the Fig Leaf build created?', $assoc_args );
-		WP_CLI::success( FLS_Build::remove_all() );
+		WP_CLI::success( FLB_Build::remove_all() );
 	}
 
 	/**
@@ -74,7 +74,7 @@ class FLS_CLI {
 	 * @param array $args Post ID.
 	 */
 	public function export( $args ) {
-		WP_CLI::line( (string) wp_json_encode( FLS_Admin::export_data( (int) $args[0] ), JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES ) );
+		WP_CLI::line( (string) wp_json_encode( FLB_Admin::export_data( (int) $args[0] ), JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES ) );
 	}
 
 	/**
@@ -88,14 +88,14 @@ class FLS_CLI {
 	 */
 	public function others( $args, $assoc_args ) {
 		if ( ! empty( $assoc_args['restore'] ) ) {
-			WP_CLI::success( FLS_Build::restore_parked() );
+			WP_CLI::success( FLB_Build::restore_parked() );
 			return;
 		}
-		foreach ( FLS_Build::themer_conflicts() as $layout ) {
+		foreach ( FLB_Build::themer_conflicts() as $layout ) {
 			WP_CLI::line( sprintf( '%d  %s  %s  %s', $layout['id'], $layout['type'], $layout['site_wide'] ? 'Entire Site' : implode( ',', $layout['locations'] ), $layout['title'] ) );
 		}
 		WP_CLI::confirm( 'Set these to Draft?', $assoc_args );
-		WP_CLI::success( FLS_Build::park_conflicts() );
+		WP_CLI::success( FLB_Build::park_conflicts() );
 	}
 
 	/**
@@ -111,5 +111,19 @@ class FLS_CLI {
 			WP_CLI::warning( $warning );
 		}
 		WP_CLI::success( 'Done.' );
+	}
+
+	/**
+	 * Put back the previous version of a layout the build replaced.
+	 *
+	 * ## OPTIONS
+	 *
+	 * <post_id>
+	 * : The page or Themer layout ID.
+	 *
+	 * @param array $args Positional arguments.
+	 */
+	public function restore( $args ) {
+		WP_CLI::success( FLB_Build::restore_backup( (int) $args[0] ) );
 	}
 }

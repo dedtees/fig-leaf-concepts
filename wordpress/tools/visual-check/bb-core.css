@@ -105,3 +105,7 @@ button{background-color:#2b7bb9;color:#fff;font-size:16px;line-height:1.2;paddin
 :where(.fl-builder-content,.fl-page) :is(a[href],button,input,select,textarea,[tabindex]:not([tabindex="-1"])):focus{outline-style:solid;outline-width:2px;outline-offset:2px}
 .fl-screen-reader-text{position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}
 .fl-screen-reader-text:focus{left:0;width:auto;height:auto;z-index:1000;background:#fff;padding:10px}
+/* found on real staging (BB 2.12, bb-theme 1.7), 2026-12-09 */
+.fl-number .fl-number-text .fl-number-string,.fl-number .fl-number-text .fl-number-string span{font-size:32px}
+button,input[type=button],input[type=submit]{font-size:16px;line-height:1.2}
+@media (max-width:991px){.fl-page button,.fl-page input[type=button],.fl-page input[type=submit]{font-size:16px;line-height:1.2}}

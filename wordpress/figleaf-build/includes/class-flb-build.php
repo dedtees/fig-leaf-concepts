@@ -11,7 +11,7 @@
  *   unless "Replace even if edited" is ticked for that run.
  * - Every run is logged on the build screen.
  *
- * @package FigLeafSite
+ * @package FigLeafBuild
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -19,11 +19,14 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Build steps.
  */
-class FLS_Build {
+class FLB_Build {
 
 	const KEY   = '_fls_build_key';
 	const PRINT = '_fls_build_print';
 	const STATE = 'fls_build_state';
+
+	/** Post meta: earlier versions of a layout, newest first (max 3). */
+	const BACKUP = '_flb_backups';
 
 	/**
 	 * Steps in the order they run.
@@ -78,6 +81,13 @@ class FLS_Build {
 	private $images_ran = false;
 
 	/**
+	 * Problems that stop the run before anything is written.
+	 *
+	 * @var string[]
+	 */
+	private $blocking = array();
+
+	/**
 	 * Set up a run.
 	 *
 	 * @param bool $force   Replace edited items.
@@ -97,6 +107,9 @@ class FLS_Build {
 		$problems = array();
 		if ( ! class_exists( 'FLBuilderModel' ) ) {
 			$problems[] = 'Beaver Builder is not active.';
+		}
+		if ( ! class_exists( 'FLS_Office' ) ) {
+			$problems[] = 'The Fig Leaf Site plugin is not active. The pages the build makes use its modules and shortcodes.';
 		}
 		if ( ! post_type_exists( 'fl-theme-layout' ) ) {
 			$problems[] = 'Beaver Themer is not active (needed for the header and footer).';
@@ -121,6 +134,22 @@ class FLS_Build {
 	public function run( array $steps = array() ) {
 		$all   = array_keys( self::steps() );
 		$steps = $steps ? array_values( array_intersect( $all, $steps ) ) : $all;
+
+		// Strict validation: rehearse the whole run first and write nothing
+		// if any layout is broken (unknown module, unresolved placeholder).
+		if ( ! $this->dry_run ) {
+			$rehearsal = new self( $this->force, true );
+			$rehearsal->images_ran = in_array( 'images', $steps, true );
+			$rehearsal->run( $steps );
+			if ( $rehearsal->blocking ) {
+				$result = array(
+					'log'      => array( 'Stopped before writing anything: the check found problems that would break a page. Nothing was changed.' ),
+					'warnings' => array_values( array_unique( $rehearsal->blocking ) ),
+				);
+				update_option( 'fls_build_last_run', $result + array( 'time' => time() ), false );
+				return $result;
+			}
+		}
 
 		// Later steps need the images and menus; load what exists.
 		$images = $this->find_images();
@@ -162,7 +191,7 @@ class FLS_Build {
 
 		$result = array(
 			'log'      => $this->log,
-			'warnings' => array_values( array_unique( $this->warnings ) ),
+			'warnings' => array_values( array_unique( array_merge( $this->blocking, $this->warnings ) ) ),
 		);
 		if ( ! $this->dry_run ) {
 			update_option( 'fls_build_last_run', $result + array( 'time' => time() ), false );
@@ -177,7 +206,7 @@ class FLS_Build {
 	 * @return array
 	 */
 	public static function spec( $name ) {
-		$path = FLS_DIR . 'build/specs/' . sanitize_file_name( $name ) . '.json';
+		$path = FLB_DIR . 'build/specs/' . sanitize_file_name( $name ) . '.json';
 		$json = is_readable( $path ) ? json_decode( (string) file_get_contents( $path ), true ) : null; // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- local file.
 		return is_array( $json ) ? $json : array();
 	}
@@ -188,6 +217,15 @@ class FLS_Build {
 	 * Images the build has already imported.
 	 *
 	 * @return array<string, array{id:int, url:string}>
+	 */
+	public static function images_by_key() {
+		return ( new self( false, true ) )->find_images();
+	}
+
+	/**
+	 * Images the build imported, by key.
+	 *
+	 * @return array
 	 */
 	private function find_images() {
 		$found = array();
@@ -242,7 +280,7 @@ class FLS_Build {
 				continue;
 			}
 			if ( ! empty( $image['file'] ) ) {
-				$source = FLS_DIR . 'build/images/' . basename( $image['file'] );
+				$source = FLB_DIR . 'build/images/' . basename( $image['file'] );
 				$tmp    = wp_tempnam( basename( $source ) );
 				if ( ! is_readable( $source ) || ! copy( $source, $tmp ) ) {
 					$this->warnings[] = 'Image "' . $key . '": the bundled file is missing.';
@@ -444,7 +482,7 @@ class FLS_Build {
 				0,
 				array(
 					'menu-item-title'     => $item['title'],
-					'menu-item-url'       => $is_label ? '' : home_url( $item['path'] ),
+					'menu-item-url'       => $is_label ? '' : ( 0 === strpos( $item['path'], '#' ) ? $item['path'] : home_url( $item['path'] ) ),
 					'menu-item-type'      => 'custom',
 					'menu-item-status'    => 'publish',
 					'menu-item-parent-id' => $parent_id,
@@ -493,11 +531,24 @@ class FLS_Build {
 	 * @return int Post ID, or 0 when left alone or on error.
 	 */
 	private function upsert_layout( $key, array $post, array $rows, array $images, array $menus, array $meta = array(), array $terms = array() ) {
-		$layout = new FLS_Layout( $images, $menus );
+		$layout = new FLB_Layout( $images, $menus );
 		$data   = $layout->build( $rows );
 		foreach ( $layout->errors as $e ) {
-			$this->warnings[] = $post['post_title'] . ': ' . $e;
+			$this->blocking[] = $post['post_title'] . ': ' . $e;
 		}
+		// A placeholder left in the data would show as text on the page.
+		// Images are checked separately: the images step may still fetch them.
+		if ( preg_match_all( '/\{\{(?!image)[a-z_]+:[^}]*\}\}/', maybe_serialize( $data ), $m ) ) {
+			foreach ( array_unique( $m[0] ) as $token ) {
+				$this->blocking[] = $post['post_title'] . ': placeholder ' . $token . ' could not be filled in.';
+			}
+		}
+		$missing_images = array_filter(
+			$layout->warnings,
+			function ( $w ) {
+				return false !== strpos( $w, 'was not imported' );
+			}
+		);
 		foreach ( $layout->warnings as $w ) {
 			// A missing image is already reported once by the images step.
 			if ( ! $this->images_ran || false === strpos( $w, 'was not imported' ) ) {
@@ -511,9 +562,22 @@ class FLS_Build {
 			return 0;
 		}
 
-		if ( $existing && ! $this->force && (string) get_post_meta( $existing, self::PRINT, true ) !== FLS_Layout::fingerprint( $existing ) ) {
+		if ( $existing && ! $this->force && (string) get_post_meta( $existing, self::PRINT, true ) !== FLB_Layout::fingerprint( $existing ) ) {
 			$this->log[] = '"' . $post['post_title'] . '" was edited since the build made it: left alone.';
 			return 0;
+		}
+		// Draft protection: someone has unpublished changes open in Beaver
+		// Builder. Never overwrite those, even with "Replace even if edited".
+		if ( $existing && FLB_Layout::has_unpublished_draft( $existing ) ) {
+			$this->warnings[] = '"' . $post['post_title'] . '" has unpublished changes in Beaver Builder: left alone. Publish or discard them, then run again.';
+			return 0;
+		}
+		if ( $missing_images ) {
+			$this->warnings[] = '"' . $post['post_title'] . '" not written: ' . count( $missing_images ) . ' of its images are missing. Run the Images step, then this one again.';
+			return 0;
+		}
+		if ( $existing ) {
+			self::backup( $existing );
 		}
 
 		$post['post_content'] = $layout->plain_copy();
@@ -535,8 +599,8 @@ class FLS_Build {
 		foreach ( $terms as $taxonomy => $slugs ) {
 			wp_set_object_terms( $id, $slugs, $taxonomy );
 		}
-		FLS_Layout::save( $id, $data );
-		update_post_meta( $id, self::PRINT, FLS_Layout::fingerprint( $id ) );
+		FLB_Layout::save( $id, $data );
+		update_post_meta( $id, self::PRINT, FLB_Layout::fingerprint( $id ) );
 
 		$this->log[] = '"' . $post['post_title'] . '" ' . ( $existing ? 'refreshed' : 'created' ) . ' (' . count( $data ) . ' nodes).';
 		return (int) $id;
@@ -757,6 +821,84 @@ class FLS_Build {
 		}
 	}
 
+	/* ---- Backups ---------------------------------------------------------------- */
+
+	/**
+	 * Keep the current layout of a build-made post before it is replaced.
+	 *
+	 * @param int $post_id Post ID.
+	 */
+	private static function backup( $post_id ) {
+		$data = get_post_meta( $post_id, '_fl_builder_data', true );
+		if ( ! $data ) {
+			return;
+		}
+		$backups = (array) get_post_meta( $post_id, self::BACKUP, true );
+		array_unshift(
+			$backups,
+			array(
+				'time'    => time(),
+				'user'    => get_current_user_id(),
+				'data'    => $data,
+				'content' => (string) get_post_field( 'post_content', $post_id ),
+			)
+		);
+		update_post_meta( $post_id, self::BACKUP, array_slice( array_filter( $backups ), 0, 3 ) );
+	}
+
+	/**
+	 * When the newest backup of a post was taken, or 0.
+	 *
+	 * @param int $post_id Post ID.
+	 * @return int
+	 */
+	public static function backup_time( $post_id ) {
+		$backups = (array) get_post_meta( $post_id, self::BACKUP, true );
+		return isset( $backups[0]['time'] ) ? (int) $backups[0]['time'] : 0;
+	}
+
+	/**
+	 * Put back the layout as it was before the build last replaced it.
+	 * The layout being replaced is kept as a backup in turn, so a restore
+	 * can itself be undone.
+	 *
+	 * @param int $post_id Post ID.
+	 * @return string Message.
+	 */
+	public static function restore_backup( $post_id ) {
+		$post_id = (int) $post_id;
+		if ( ! get_post_meta( $post_id, self::KEY, true ) ) {
+			return 'Nothing restored: that item was not made by the build.';
+		}
+		$backups = (array) get_post_meta( $post_id, self::BACKUP, true );
+		if ( empty( $backups[0]['data'] ) ) {
+			return 'Nothing restored: there is no earlier version.';
+		}
+		$restore = array_shift( $backups );
+		$current = get_post_meta( $post_id, '_fl_builder_data', true );
+		if ( $current ) {
+			array_unshift(
+				$backups,
+				array(
+					'time'    => time(),
+					'user'    => get_current_user_id(),
+					'data'    => $current,
+					'content' => (string) get_post_field( 'post_content', $post_id ),
+				)
+			);
+		}
+		wp_update_post(
+			array(
+				'ID'           => $post_id,
+				'post_content' => $restore['content'],
+			)
+		);
+		FLB_Layout::save( $post_id, $restore['data'] );
+		update_post_meta( $post_id, self::BACKUP, array_slice( $backups, 0, 3 ) );
+		update_post_meta( $post_id, self::PRINT, FLB_Layout::fingerprint( $post_id ) );
+		return '"' . get_the_title( $post_id ) . '" restored to its version from ' . wp_date( 'j M Y, g:i a', (int) $restore['time'] ) . '.';
+	}
+
 	/* ---- Status and removal ------------------------------------------------------ */
 
 	/**
@@ -775,8 +917,9 @@ class FLS_Build {
 			$out[ $key ] = array(
 				'label'  => ucfirst( $key ),
 				'id'     => $id,
-				'edited' => $id && (string) get_post_meta( $id, self::PRINT, true ) !== FLS_Layout::fingerprint( $id ),
+				'edited' => $id && (string) get_post_meta( $id, self::PRINT, true ) !== FLB_Layout::fingerprint( $id ),
 				'url'    => $id ? (string) get_permalink( $id ) : '',
+				'backup' => $id ? self::backup_time( $id ) : 0,
 				'where'  => $id && 'fl-theme-layout' === $type ? implode( ', ', array_map( 'strval', (array) get_post_meta( $id, '_fl_theme_builder_locations', true ) ) ) : '',
 			);
 		}

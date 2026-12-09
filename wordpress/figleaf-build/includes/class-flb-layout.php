@@ -14,7 +14,7 @@
  *   {{menu:key}}       the slug of a menu the build created
  *   {{asset:path}}     a file in the active (child) theme, e.g. images/icons/car.svg
  *
- * @package FigLeafSite
+ * @package FigLeafBuild
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -22,7 +22,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Layout builder.
  */
-class FLS_Layout {
+class FLB_Layout {
 
 	/**
 	 * Warnings found while building.
@@ -143,6 +143,19 @@ class FLS_Layout {
 		if ( method_exists( 'FLBuilderModel', 'delete_asset_cache_for_all_posts' ) ) {
 			FLBuilderModel::delete_asset_cache_for_all_posts();
 		}
+	}
+
+	/**
+	 * Whether Beaver Builder holds unpublished changes for a post: its
+	 * draft layout differs from the published one.
+	 *
+	 * @param int $post_id Post ID.
+	 * @return bool
+	 */
+	public static function has_unpublished_draft( $post_id ) {
+		$draft = get_post_meta( $post_id, '_fl_builder_draft', true );
+		$live  = get_post_meta( $post_id, '_fl_builder_data', true );
+		return $draft && md5( maybe_serialize( $draft ) ) !== md5( maybe_serialize( $live ) );
 	}
 
 	/**

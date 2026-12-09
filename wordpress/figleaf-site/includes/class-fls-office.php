@@ -22,6 +22,25 @@ class FLS_Office {
 	const PAGE   = 'figleaf-office';
 
 	/**
+	 * Capability for the office settings screen. Administrators and editors
+	 * have it, and so does the "Office staff" role, which can do nothing else.
+	 */
+	const CAP = 'manage_figleaf_office';
+
+	/** Bump when the role or capabilities change. */
+	const ROLES_VERSION = '1';
+
+	/**
+	 * How a closed day repeats.
+	 */
+	const REPEATS = array(
+		'once'   => 'This date only',
+		'yearly' => 'Every year on this date',
+		'nth'    => 'Every year, same weekday',
+		'last'   => 'Every year, last weekday',
+	);
+
+	/**
 	 * Days in display order.
 	 *
 	 * @var array<string, string>
@@ -43,8 +62,129 @@ class FLS_Office {
 		add_action( 'admin_menu', array( __CLASS__, 'menu' ) );
 		add_action( 'admin_init', array( __CLASS__, 'register' ) );
 		add_action( 'wp_head', array( __CLASS__, 'print_config' ), 5 );
-		foreach ( array( 'phone', 'fax', 'address', 'email', 'year', 'link', 'translate' ) as $code ) {
+		foreach ( array( 'phone', 'fax', 'address', 'email', 'year', 'link', 'translate', 'quote_url' ) as $code ) {
 			add_shortcode( 'figleaf_' . $code, array( __CLASS__, 'shortcode_' . $code ) );
+		}
+		add_action( 'init', array( __CLASS__, 'roles' ) );
+		add_filter( 'option_page_capability_' . self::PAGE, array( __CLASS__, 'cap' ) );
+
+		// "#get-a-quote" and "#call" in any link mean the quote page and the office phone.
+		add_filter( 'fl_builder_render_module_content', array( __CLASS__, 'resolve_links' ), 99 );
+		add_filter( 'the_content', array( __CLASS__, 'resolve_links' ), 99 );
+		add_filter( 'widget_text', array( __CLASS__, 'resolve_links' ), 99 );
+		add_filter( 'nav_menu_link_attributes', array( __CLASS__, 'resolve_menu_link' ), 20 );
+
+		// A change to the office settings shows on cached pages straight away.
+		add_action( 'update_option_' . self::OPTION, array( __CLASS__, 'purge_caches' ) );
+		add_action( 'add_option_' . self::OPTION, array( __CLASS__, 'purge_caches' ) );
+	}
+
+	/**
+	 * The capability needed for the office settings.
+	 *
+	 * @return string
+	 */
+	public static function cap() {
+		return self::CAP;
+	}
+
+	/**
+	 * Create the "Office staff" role and give the office capability to
+	 * administrators and editors. Runs once per ROLES_VERSION.
+	 */
+	public static function roles() {
+		if ( get_option( 'fls_roles_version' ) === self::ROLES_VERSION ) {
+			return;
+		}
+		foreach ( array( 'administrator', 'editor' ) as $name ) {
+			$role = get_role( $name );
+			if ( $role ) {
+				$role->add_cap( self::CAP );
+			}
+		}
+		if ( ! get_role( 'figleaf_office' ) ) {
+			add_role(
+				'figleaf_office',
+				'Office staff',
+				array(
+					'read'    => true,
+					self::CAP => true,
+				)
+			);
+		}
+		update_option( 'fls_roles_version', self::ROLES_VERSION, false );
+	}
+
+	/**
+	 * The quote page's full address, from Settings > Fig Leaf Office.
+	 *
+	 * @return string
+	 */
+	public static function quote_url() {
+		$o    = self::get();
+		$path = isset( $o['quote_url'] ) && '' !== $o['quote_url'] ? $o['quote_url'] : '/crq-form/';
+		return 0 === strpos( $path, '/' ) ? home_url( $path ) : $path;
+	}
+
+	/**
+	 * Point "#get-a-quote" links at the quote page and "#call" links at the office
+	 * phone, so both are set in one place.
+	 *
+	 * @param string $html Rendered HTML.
+	 * @return string
+	 */
+	public static function resolve_links( $html ) {
+		if ( ! is_string( $html ) || ( false === strpos( $html, '#get-a-quote' ) && false === strpos( $html, '#call' ) ) ) {
+			return $html;
+		}
+		$o = self::get();
+		return str_replace(
+			array( 'href="#get-a-quote"', "href='#get-a-quote'", 'href="#call"', "href='#call'" ),
+			array(
+				'href="' . esc_url( self::quote_url() ) . '"',
+				'href="' . esc_url( self::quote_url() ) . '"',
+				'href="' . esc_url( self::tel( $o['phone'] ), array( 'tel' ) ) . '"',
+				'href="' . esc_url( self::tel( $o['phone'] ), array( 'tel' ) ) . '"',
+			),
+			$html
+		);
+	}
+
+	/**
+	 * The same for menu items whose address is "#get-a-quote" or "#call".
+	 *
+	 * @param array $atts Link attributes.
+	 * @return array
+	 */
+	public static function resolve_menu_link( $atts ) {
+		if ( isset( $atts['href'] ) && in_array( $atts['href'], array( '#get-a-quote', '#call' ), true ) ) {
+			$o            = self::get();
+			$atts['href'] = '#get-a-quote' === $atts['href'] ? self::quote_url() : self::tel( $o['phone'] );
+		}
+		return $atts;
+	}
+
+	/**
+	 * Clear page caches after the office settings change: SiteGround, WP
+	 * Rocket, LiteSpeed, W3 Total Cache and WP Super Cache when present, and
+	 * Beaver Builder's own CSS and JS cache.
+	 */
+	public static function purge_caches() {
+		if ( function_exists( 'sg_cachepress_purge_cache' ) ) {
+			sg_cachepress_purge_cache();
+		}
+		if ( function_exists( 'rocket_clean_domain' ) ) {
+			rocket_clean_domain();
+		}
+		if ( function_exists( 'w3tc_flush_all' ) ) {
+			w3tc_flush_all();
+		}
+		if ( function_exists( 'wp_cache_clear_cache' ) ) {
+			wp_cache_clear_cache();
+		}
+		do_action( 'litespeed_purge_all' );
+		if ( class_exists( 'FLBuilderModel' ) && method_exists( 'FLBuilderModel', 'delete_asset_cache_for_all_posts' ) ) {
+			FLBuilderModel::delete_asset_cache_for_all_posts();
 		}
 	}
 
@@ -89,6 +229,7 @@ class FLS_Office {
 			'map_url'            => '',
 			'links'              => array(),
 			'email'              => 'quotes@figleafagency.com',
+			'quote_url'          => '/crq-form/',
 			'timezone'           => 'America/New_York',
 			'hours'              => $hours,
 			'after_hours_phones' => 0,
@@ -96,36 +237,37 @@ class FLS_Office {
 				array(
 					'date'   => '2026-12-25',
 					'label'  => 'Christmas',
+					'repeat' => 'yearly',
 					'phones' => 0,
 				),
 				array(
 					'date'   => '2027-01-01',
 					'label'  => 'New Year’s Day',
+					'repeat' => 'yearly',
 					'phones' => 0,
 				),
 				array(
 					'date'   => '2027-05-31',
 					'label'  => 'Memorial Day',
+					'repeat' => 'last',
 					'phones' => 0,
 				),
 				array(
-					'date'   => '2027-07-05',
+					'date'   => '2027-07-04',
 					'label'  => 'Independence Day',
+					'repeat' => 'yearly',
 					'phones' => 0,
 				),
 				array(
 					'date'   => '2027-09-06',
 					'label'  => 'Labor Day',
+					'repeat' => 'nth',
 					'phones' => 0,
 				),
 				array(
 					'date'   => '2027-11-25',
 					'label'  => 'Thanksgiving',
-					'phones' => 0,
-				),
-				array(
-					'date'   => '2027-12-24',
-					'label'  => 'Christmas',
+					'repeat' => 'nth',
 					'phones' => 0,
 				),
 			),
@@ -144,8 +286,18 @@ class FLS_Office {
 	 * @return array
 	 */
 	public static function get() {
-		$saved = get_option( self::OPTION, array() );
-		return array_merge( self::defaults(), is_array( $saved ) ? $saved : array() );
+		$saved    = get_option( self::OPTION, array() );
+		$saved    = is_array( $saved ) ? $saved : array();
+		$defaults = self::defaults();
+		// Settings saved before 2.1 hold the 2026-27 holiday dates one by one.
+		// If they were never changed, use the repeating holidays instead.
+		if ( isset( $saved['closed_dates'] ) && is_array( $saved['closed_dates'] ) ) {
+			$old = array( '2026-12-25', '2027-01-01', '2027-05-31', '2027-07-05', '2027-09-06', '2027-11-25', '2027-12-24' );
+			if ( wp_list_pluck( $saved['closed_dates'], 'date' ) === $old ) {
+				$saved['closed_dates'] = $defaults['closed_dates'];
+			}
+		}
+		return array_merge( $defaults, $saved );
 	}
 
 	/**
@@ -166,7 +318,7 @@ class FLS_Office {
 	 * Settings > Fig Leaf Office.
 	 */
 	public static function menu() {
-		add_options_page( 'Fig Leaf Office', 'Fig Leaf Office', 'manage_options', self::PAGE, array( __CLASS__, 'render' ) );
+		add_options_page( 'Fig Leaf Office', 'Fig Leaf Office', self::CAP, self::PAGE, array( __CLASS__, 'render' ) );
 	}
 
 	/**
@@ -197,7 +349,12 @@ class FLS_Office {
 		foreach ( array( 'phone', 'fax', 'address', 'override_note' ) as $key ) {
 			$out[ $key ] = isset( $in[ $key ] ) ? sanitize_text_field( $in[ $key ] ) : '';
 		}
-		$out['email']   = isset( $in['email'] ) ? sanitize_email( $in['email'] ) : '';
+		$out['email']     = isset( $in['email'] ) ? sanitize_email( $in['email'] ) : '';
+		$quote            = isset( $in['quote_url'] ) ? trim( (string) $in['quote_url'] ) : '';
+		$out['quote_url'] = 0 === strpos( $quote, '/' ) ? '/' . ltrim( sanitize_text_field( $quote ), '/' ) : esc_url_raw( $quote );
+		if ( '' === $out['quote_url'] ) {
+			$out['quote_url'] = '/crq-form/';
+		}
 		$out['map_url'] = isset( $in['map_url'] ) ? esc_url_raw( $in['map_url'] ) : '';
 		$out['links']   = array();
 		foreach ( array_keys( self::link_keys() ) as $key ) {
@@ -227,6 +384,7 @@ class FLS_Office {
 				$out['closed_dates'][] = array(
 					'date'   => $date,
 					'label'  => isset( $row['label'] ) ? sanitize_text_field( $row['label'] ) : '',
+					'repeat' => isset( $row['repeat'] ) && isset( self::REPEATS[ $row['repeat'] ] ) ? $row['repeat'] : 'once',
 					'phones' => empty( $row['phones'] ) ? 0 : 1,
 				);
 			}
@@ -283,7 +441,7 @@ class FLS_Office {
 	 * The settings screen.
 	 */
 	public static function render() {
-		if ( ! current_user_can( 'manage_options' ) ) {
+		if ( ! current_user_can( self::CAP ) ) {
 			return;
 		}
 		$o = self::get();
@@ -291,7 +449,7 @@ class FLS_Office {
 		?>
 		<div class="wrap fls-office-admin">
 			<h1>Fig Leaf Office</h1>
-			<p>Typed once here, used everywhere: the header, footer, Contact page and the open/closed badge. To preview the badge without waiting, add <code>?office=open</code>, <code>?office=snow</code>, <code>?office=holiday</code> or <code>?office=night</code> to any page's address.</p>
+			<p>Typed once here, used everywhere: the header, footer, every Get a Quote button, the Contact page and the open/closed badge. In Beaver Builder, a link of <code>#get-a-quote</code> goes to the quote page below and <code>#call</code> calls the office phone. To preview the badge without waiting, while signed in, add <code>?office=open</code>, <code>?office=snow</code>, <code>?office=holiday</code> or <code>?office=night</code> to any page's address. Saving clears the page cache.</p>
 			<form method="post" action="options.php">
 				<?php settings_fields( self::PAGE ); ?>
 
@@ -303,6 +461,7 @@ class FLS_Office {
 					self::text_row( 'Address', $n . '[address]', $o['address'] );
 					self::text_row( 'Map link (Google Maps)', $n . '[map_url]', $o['map_url'], 'url', 'Leave empty until the agency confirms its Google Maps link; the address then shows without a link.' );
 					self::text_row( 'Email', $n . '[email]', $o['email'], 'email' );
+					self::text_row( 'Quote page', $n . '[quote_url]', $o['quote_url'], 'text', 'Where every Get a Quote button and #get-a-quote link goes: a path on this site such as /crq-form/, or a full address.' );
 					?>
 				</table>
 
@@ -340,6 +499,7 @@ class FLS_Office {
 
 				<h2>Closed days</h2>
 				<p>Holidays and other days the weekly hours don't cover. Tick "Phones on" if calls are still answered that day.</p>
+				<p>"Repeats" sets a holiday once and keeps it every year. "Every year on this date" moves a Saturday holiday to the Friday before and a Sunday holiday to the Monday after. "Same weekday" keeps it on, for example, the 4th Thursday of November; "Last weekday" keeps it on, for example, the last Monday of May.</p>
 				<?php
 				self::repeater(
 					$n . '[closed_dates]',
@@ -347,6 +507,7 @@ class FLS_Office {
 					array(
 						'date'   => array( 'Date', 'date' ),
 						'label'  => array( 'Name', 'text' ),
+						'repeat' => array( 'Repeats', self::REPEATS ),
 						'phones' => array( 'Phones on', 'checkbox' ),
 					)
 				);
@@ -491,9 +652,11 @@ class FLS_Office {
 			}
 			echo '<td>';
 			if ( is_array( $field[1] ) ) {
-				echo '<select name="' . esc_attr( $field_name ) . '">';
-				foreach ( $field[1] as $option ) {
-					echo '<option value="' . esc_attr( $option ) . '"' . selected( $value, $option, false ) . '>' . esc_html( $option ) . '</option>';
+				echo '<select aria-label="' . esc_attr( $field[0] ) . '" name="' . esc_attr( $field_name ) . '">';
+				$assoc = array_keys( $field[1] ) !== range( 0, count( $field[1] ) - 1 );
+				foreach ( $field[1] as $key_or_index => $option ) {
+					$option_value = $assoc ? (string) $key_or_index : $option;
+					echo '<option value="' . esc_attr( $option_value ) . '"' . selected( $value, $option_value, false ) . '>' . esc_html( $option ) . '</option>';
 				}
 				echo '</select>';
 			} elseif ( 'checkbox' === $field[1] ) {
@@ -507,6 +670,97 @@ class FLS_Office {
 	}
 
 	/**
+	 * Turn the closed-day rows into dates for last year, this year and next year.
+	 *
+	 * @param array  $rows     Closed-day rows.
+	 * @param string $timezone Office time zone.
+	 * @param int    $year     Optional year to centre on, for tests.
+	 * @return array
+	 */
+	public static function closed_days( array $rows, $timezone, $year = 0 ) {
+		if ( ! $year ) {
+			$year = (int) ( new DateTime( 'now', new DateTimeZone( $timezone ) ) )->format( 'Y' );
+		}
+		$out = array();
+		foreach ( $rows as $row ) {
+			$repeat = isset( $row['repeat'] ) ? $row['repeat'] : 'once';
+			$dates  = array();
+			if ( 'once' === $repeat || ! isset( self::REPEATS[ $repeat ] ) ) {
+				$dates[] = $row['date'];
+			} else {
+				foreach ( array( $year - 1, $year, $year + 1 ) as $y ) {
+					$dates[] = self::repeat_date( $row['date'], $repeat, $y );
+				}
+			}
+			foreach ( array_unique( $dates ) as $date ) {
+				$out[ $date . '|' . $row['label'] ] = array(
+					'date'   => $date,
+					'label'  => $row['label'],
+					'phones' => (bool) $row['phones'],
+				);
+			}
+		}
+		ksort( $out );
+		return array_values( $out );
+	}
+
+	/**
+	 * The date a repeating closed day falls on in a given year.
+	 *
+	 * @param string $date   The date as entered (YYYY-MM-DD).
+	 * @param string $repeat yearly, nth or last.
+	 * @param int    $year   The year wanted.
+	 * @return string
+	 */
+	private static function repeat_date( $date, $repeat, $year ) {
+		list( , $month, $day ) = array_map( 'intval', explode( '-', $date ) );
+		$utc                   = new DateTimeZone( 'UTC' );
+		if ( 'yearly' === $repeat ) {
+			$d = new DateTime( sprintf( '%04d-%02d-%02d', $year, $month, $day ), $utc );
+			if ( (int) $d->format( 'n' ) !== $month ) {
+				$d = new DateTime( sprintf( '%04d-%02d-01', $year, $month ), $utc );
+				$d->modify( 'last day of this month' );
+			}
+			$weekday = (int) $d->format( 'N' );
+			if ( 6 === $weekday ) {
+				$d->modify( '-1 day' );
+			} elseif ( 7 === $weekday ) {
+				$d->modify( '+1 day' );
+			}
+			return $d->format( 'Y-m-d' );
+		}
+		$names   = array(
+			1 => 'monday',
+			'tuesday',
+			'wednesday',
+			'thursday',
+			'friday',
+			'saturday',
+			'sunday',
+		);
+		$weekday = $names[ (int) ( new DateTime( $date, $utc ) )->format( 'N' ) ];
+		$first   = new DateTime( sprintf( '%04d-%02d-01', $year, $month ), $utc );
+		if ( 'last' === $repeat ) {
+			$first->modify( 'last ' . $weekday . ' of this month' );
+			return $first->format( 'Y-m-d' );
+		}
+		$nth   = (int) ceil( $day / 7 );
+		$words = array(
+			1 => 'first',
+			'second',
+			'third',
+			'fourth',
+			'fifth',
+		);
+		$first->modify( $words[ $nth ] . ' ' . $weekday . ' of this month' );
+		if ( (int) $first->format( 'n' ) !== $month ) {
+			$first = new DateTime( sprintf( '%04d-%02d-01', $year, $month ), $utc );
+			$first->modify( 'last ' . $weekday . ' of this month' );
+		}
+		return $first->format( 'Y-m-d' );
+	}
+
+	/**
 	 * The settings in the shape the office status script reads.
 	 *
 	 * @return array
@@ -517,15 +771,8 @@ class FLS_Office {
 		foreach ( $o['hours'] as $day => $times ) {
 			$hours[ $day ] = $times['open'] && $times['close'] ? array( $times['open'], $times['close'] ) : null;
 		}
-		$closed = array();
-		foreach ( $o['closed_dates'] as $row ) {
-			$closed[] = array(
-				'date'   => $row['date'],
-				'label'  => $row['label'],
-				'phones' => (bool) $row['phones'],
-			);
-		}
-		$news = array();
+		$closed = self::closed_days( $o['closed_dates'], $o['timezone'] );
+		$news   = array();
 		foreach ( $o['announcements'] as $row ) {
 			$news[] = array(
 				'id'       => $row['id'] . '-' . substr( md5( $row['title'] ), 0, 6 ),
@@ -554,6 +801,9 @@ class FLS_Office {
 			'holidayNoticeDays' => (int) $o['notice_days'],
 			'announcements'     => $news,
 			'homeUrl'           => home_url( '/' ),
+			'quoteUrl'          => self::quote_url(),
+			// Only signed-in staff may preview the badge with ?office=.
+			'canPreview'        => is_user_logged_in() && current_user_can( 'edit_posts' ),
 		);
 	}
 
@@ -565,6 +815,62 @@ class FLS_Office {
 			return;
 		}
 		echo '<script>window.FIG_LEAF_OFFICE = ' . wp_json_encode( self::js_config() ) . ';</script>' . "\n";
+	}
+
+	/**
+	 * [figleaf_quote_url] — the quote page's address.
+	 *
+	 * @return string
+	 */
+	public static function shortcode_quote_url() {
+		return esc_url( self::quote_url() );
+	}
+
+	/**
+	 * Office hours as one short line, for places that can't run the script.
+	 *
+	 * @return string e.g. "Mon–Fri 9 AM–5 PM".
+	 */
+	public static function hours_text() {
+		$o     = self::get();
+		$runs  = array();
+		$names = array(
+			'mon' => 'Mon',
+			'tue' => 'Tue',
+			'wed' => 'Wed',
+			'thu' => 'Thu',
+			'fri' => 'Fri',
+			'sat' => 'Sat',
+			'sun' => 'Sun',
+		);
+		foreach ( array_keys( self::DAYS ) as $day ) {
+			$h   = $o['hours'][ $day ];
+			$key = $h['open'] ? $h['open'] . '-' . $h['close'] : '';
+			$n   = count( $runs );
+			if ( $n && $runs[ $n - 1 ]['key'] === $key ) {
+				$runs[ $n - 1 ]['to'] = $day;
+			} else {
+				$runs[] = array(
+					'key'  => $key,
+					'from' => $day,
+					'to'   => $day,
+					'h'    => $h,
+				);
+			}
+		}
+		$fmt = function ( $t ) {
+			$ts = strtotime( '2000-01-01 ' . $t );
+			return 0 === (int) gmdate( 'i', $ts ) ? gmdate( 'g A', $ts ) : gmdate( 'g:i A', $ts );
+		};
+		$out = array();
+		foreach ( $runs as $run ) {
+			if ( '' === $run['key'] ) {
+				continue;
+			}
+			$days  = $run['from'] === $run['to'] ? $names[ $run['from'] ] : $names[ $run['from'] ] . '–' . $names[ $run['to'] ];
+			$out[] = $days . ' ' . $fmt( $run['h']['open'] ) . '–' . $fmt( $run['h']['close'] );
+		}
+		return implode( ', ', $out );
 	}
 
 	/**

@@ -31,7 +31,7 @@
            "card_title": "Auto insurance",
            "card_text": "Liability, collision and comprehensive, compared across our carriers.",
            "link_text": "Start a car insurance quote",
-           "link": "{{url:/crq-form/}}"
+           "link": "#get-a-quote"
           },
           {
            "word": "home.",
@@ -42,7 +42,7 @@
            "card_title": "Homeowners insurance",
            "card_text": "Your house, your belongings and your liability, explained line by line.",
            "link_text": "Start a home insurance quote",
-           "link": "{{url:/crq-form/}}"
+           "link": "#get-a-quote"
           },
           {
            "word": "business.",
@@ -68,9 +68,9 @@
           }
          ],
          "cta_text": "Start My New Quote",
-         "cta_link": "{{url:/crq-form/}}",
-         "call_text": "Call (908) 862-3447",
-         "call_link": "tel:+19088623447",
+         "cta_link": "#get-a-quote",
+         "call_text": "",
+         "call_link": "#call",
          "animate": "yes",
          "seconds": "3.6",
          "resume_after": "2.5"
@@ -321,7 +321,7 @@
         "type": "button",
         "settings": {
          "text": "Start My New Quote",
-         "link": "{{url:/crq-form/}}",
+         "link": "#get-a-quote",
          "link_target": "_self",
          "class": "hs-btn hs-btn--primary hs-split__action"
         }

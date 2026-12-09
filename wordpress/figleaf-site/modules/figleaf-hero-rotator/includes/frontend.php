@@ -57,11 +57,19 @@ $flt_group_label = $settings->scene_label ? $settings->scene_label : implode( ',
 			<p class="hero__subhead"><?php echo esc_html( $settings->subhead ); ?></p>
 		<?php endif; ?>
 		<div class="hero__actions">
-			<?php if ( $settings->cta_text && $settings->cta_link ) : ?>
-				<a class="hero__cta" href="<?php echo esc_url( $settings->cta_link ); ?>"><?php echo esc_html( $settings->cta_text ); ?></a>
+			<?php
+			// Empty links fall back to Settings > Fig Leaf Office, so the phone
+			// number and quote page are kept in one place.
+			$flt_office    = class_exists( 'FLS_Office' ) ? FLS_Office::get() : array( 'phone' => '' );
+			$flt_cta_link  = $settings->cta_link ? $settings->cta_link : '#get-a-quote';
+			$flt_call_text = $settings->call_text ? $settings->call_text : ( $flt_office['phone'] ? 'Call ' . $flt_office['phone'] : '' );
+			$flt_call_link = $settings->call_link ? $settings->call_link : '#call';
+			?>
+			<?php if ( $settings->cta_text ) : ?>
+				<a class="hero__cta" href="<?php echo esc_url( $flt_cta_link ); ?>"><?php echo esc_html( $settings->cta_text ); ?></a>
 			<?php endif; ?>
-			<?php if ( $settings->call_text && $settings->call_link ) : ?>
-				<a class="hero__call" href="<?php echo esc_url( $settings->call_link, array( 'http', 'https', 'tel', 'mailto' ) ); ?>"><?php echo esc_html( $settings->call_text ); ?></a>
+			<?php if ( $flt_call_text ) : ?>
+				<a class="hero__call" href="<?php echo esc_url( $flt_call_link, array( 'http', 'https', 'tel', 'mailto' ) ); ?>"><?php echo esc_html( $flt_call_text ); ?></a>
 			<?php endif; ?>
 		</div>
 	</div>

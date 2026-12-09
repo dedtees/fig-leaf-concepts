@@ -2,7 +2,7 @@
 /**
  * Tools > Fig Leaf Build: check, run steps, see status, inspect and remove.
  *
- * @package FigLeafSite
+ * @package FigLeafBuild
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -10,7 +10,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Build screen.
  */
-class FLS_Admin {
+class FLB_Admin {
 
 	const SLUG = 'figleaf-build';
 
@@ -19,10 +19,12 @@ class FLS_Admin {
 	 */
 	public static function init() {
 		add_action( 'admin_menu', array( __CLASS__, 'menu' ) );
-		add_action( 'admin_post_fls_build', array( __CLASS__, 'handle_build' ) );
-		add_action( 'admin_post_fls_remove', array( __CLASS__, 'handle_remove' ) );
-		add_action( 'admin_post_fls_export', array( __CLASS__, 'handle_export' ) );
-		add_action( 'admin_post_fls_park', array( __CLASS__, 'handle_park' ) );
+		add_action( 'admin_post_flb_build', array( __CLASS__, 'handle_build' ) );
+		add_action( 'admin_post_flb_remove', array( __CLASS__, 'handle_remove' ) );
+		add_action( 'admin_post_flb_export', array( __CLASS__, 'handle_export' ) );
+		add_action( 'admin_post_flb_park', array( __CLASS__, 'handle_park' ) );
+		add_action( 'admin_post_flb_restore', array( __CLASS__, 'handle_restore' ) );
+		add_action( 'admin_post_flb_images', array( __CLASS__, 'handle_images' ) );
 	}
 
 	/**
@@ -39,14 +41,14 @@ class FLS_Admin {
 		if ( ! current_user_can( 'manage_options' ) ) {
 			return;
 		}
-		$problems = FLS_Build::requirements();
-		$state    = get_option( FLS_Build::STATE, array() );
+		$problems = FLB_Build::requirements();
+		$state    = get_option( FLB_Build::STATE, array() );
 		$last     = get_option( 'fls_build_last_run' );
-		$check    = ( new FLS_Build( false, true ) )->run();
+		$check    = ( new FLB_Build( false, true ) )->run();
 		?>
 		<div class="wrap">
 			<h1>Fig Leaf Build</h1>
-			<p>Builds the site's shared parts and pages from the specs in this plugin, the same way every time. It only changes things it created itself. Anything an editor has changed since is left alone unless you tick <em>Replace even if edited</em>.</p>
+			<p>Builds the site's shared parts and pages from the specs in this plugin, the same way every time. It only changes things it created itself. Anything an editor has changed since is left alone unless you tick <em>Replace even if edited</em>, and a page with unpublished Beaver Builder changes is never touched. Each run is checked first and stops, writing nothing, if a page would break. The version a run replaces is kept, with a Restore link under 3.</p>
 
 			<?php if ( isset( $_GET['fls_msg'] ) ) : // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- display only. ?>
 				<div class="notice notice-success"><p><?php echo esc_html( sanitize_text_field( wp_unslash( $_GET['fls_msg'] ) ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- display only. ?></p></div>
@@ -69,12 +71,12 @@ class FLS_Admin {
 
 			<h2>2. Build</h2>
 			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
-				<input type="hidden" name="action" value="fls_build" />
-				<?php wp_nonce_field( 'fls_build' ); ?>
+				<input type="hidden" name="action" value="flb_build" />
+				<?php wp_nonce_field( 'flb_build' ); ?>
 				<table class="widefat striped" style="max-width:900px">
 					<thead><tr><th style="width:2em"></th><th>Step</th><th>Last run</th></tr></thead>
 					<tbody>
-					<?php foreach ( FLS_Build::steps() as $step => $label ) : ?>
+					<?php foreach ( FLB_Build::steps() as $step => $label ) : ?>
 						<tr>
 							<td><input type="checkbox" name="steps[]" value="<?php echo esc_attr( $step ); ?>" checked aria-label="<?php echo esc_attr( $label ); ?>" /></td>
 							<td><?php echo esc_html( $label ); ?></td>
@@ -99,7 +101,7 @@ class FLS_Admin {
 			<h2>3. What the build made</h2>
 			<table class="widefat striped" style="max-width:900px">
 				<tbody>
-				<?php foreach ( FLS_Build::status() as $row ) : ?>
+				<?php foreach ( FLB_Build::status() as $row ) : ?>
 					<tr>
 						<td><?php echo esc_html( $row['label'] ); ?></td>
 						<td>
@@ -107,6 +109,14 @@ class FLS_Admin {
 								<a href="<?php echo esc_url( add_query_arg( 'fl_builder', '', $row['url'] ) ); ?>">Open in Beaver Builder</a>
 								<?php echo $row['edited'] ? ' · edited since the build made it' : ''; ?>
 								<?php echo $row['where'] ? ' · shows on: ' . esc_html( 'general:site' === $row['where'] ? 'Entire Site' : $row['where'] ) : ''; ?>
+								<?php if ( $row['backup'] ) : ?>
+									<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" style="display:inline">
+										<input type="hidden" name="action" value="flb_restore" />
+										<input type="hidden" name="post_id" value="<?php echo (int) $row['id']; ?>" />
+										<?php wp_nonce_field( 'flb_restore' ); ?>
+										· <button type="submit" class="button-link">Restore the version from <?php echo esc_html( wp_date( 'j M Y, g:i a', $row['backup'] ) ); ?></button>
+									</form>
+								<?php endif; ?>
 							<?php else : ?>
 								Not built yet
 							<?php endif; ?>
@@ -119,17 +129,25 @@ class FLS_Admin {
 			<h2>4. Inspect a layout</h2>
 			<p>Downloads any page's or Themer layout's stored Beaver Builder data as JSON, to compare a hand-built layout with what the build writes.</p>
 			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
-				<input type="hidden" name="action" value="fls_export" />
-				<?php wp_nonce_field( 'fls_export' ); ?>
+				<input type="hidden" name="action" value="flb_export" />
+				<?php wp_nonce_field( 'flb_export' ); ?>
 				<label>Post ID <input type="number" name="post_id" min="1" required /></label>
 				<?php submit_button( 'Download JSON', 'secondary', 'submit', false ); ?>
+			</form>
+
+			<h2>Export the build images</h2>
+			<p>Downloads a zip of every image the build imported from another site (the carrier logos and two service photos), named as the build expects. Put the files in the plugin's <code>build/images</code> folder so the build never depends on the old site.</p>
+			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+				<input type="hidden" name="action" value="flb_images" />
+				<?php wp_nonce_field( 'flb_images' ); ?>
+				<?php submit_button( 'Download the build images', 'secondary', 'submit', false ); ?>
 			</form>
 
 			<h2>5. Remove everything the build made</h2>
 			<p>Deletes the build's pages, header, footer, saved rows, menus and images. Nothing else.</p>
 			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
-				<input type="hidden" name="action" value="fls_remove" />
-				<?php wp_nonce_field( 'fls_remove' ); ?>
+				<input type="hidden" name="action" value="flb_remove" />
+				<?php wp_nonce_field( 'flb_remove' ); ?>
 				<label><input type="checkbox" name="confirm" value="1" required /> I understand this deletes them, including any edits made to them</label>
 				<?php submit_button( 'Remove', 'delete', 'submit', false ); ?>
 			</form>
@@ -141,8 +159,8 @@ class FLS_Admin {
 	 * Other Themer headers and footers, with the switch to set them aside.
 	 */
 	private static function render_conflicts() {
-		$conflicts = FLS_Build::themer_conflicts();
-		$parked    = (array) get_option( FLS_Build::PARKED, array() );
+		$conflicts = FLB_Build::themer_conflicts();
+		$parked    = (array) get_option( FLB_Build::PARKED, array() );
 		if ( ! $conflicts && ! $parked ) {
 			return;
 		}
@@ -164,8 +182,8 @@ class FLS_Admin {
 			</table>
 		<?php endif; ?>
 		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" style="margin-top:8px">
-			<input type="hidden" name="action" value="fls_park" />
-			<?php wp_nonce_field( 'fls_park' ); ?>
+			<input type="hidden" name="action" value="flb_park" />
+			<?php wp_nonce_field( 'flb_park' ); ?>
 			<?php if ( $conflicts ) : ?>
 				<button class="button button-primary" name="do" value="park">Set other headers and footers to Draft</button>
 			<?php endif; ?>
@@ -184,9 +202,9 @@ class FLS_Admin {
 		if ( ! current_user_can( 'manage_options' ) ) {
 			wp_die( 'Not allowed.' );
 		}
-		check_admin_referer( 'fls_park' );
+		check_admin_referer( 'flb_park' );
 		$do = isset( $_POST['do'] ) ? sanitize_key( wp_unslash( $_POST['do'] ) ) : '';
-		self::back( 'restore' === $do ? FLS_Build::restore_parked() : FLS_Build::park_conflicts() );
+		self::back( 'restore' === $do ? FLB_Build::restore_parked() : FLB_Build::park_conflicts() );
 	}
 
 	/**
@@ -231,11 +249,65 @@ class FLS_Admin {
 		if ( ! current_user_can( 'manage_options' ) ) {
 			wp_die( 'Not allowed.' );
 		}
-		check_admin_referer( 'fls_build' );
+		check_admin_referer( 'flb_build' );
 		$steps  = isset( $_POST['steps'] ) ? array_map( 'sanitize_key', (array) wp_unslash( $_POST['steps'] ) ) : array();
 		$force  = ! empty( $_POST['force'] );
-		$result = ( new FLS_Build( $force ) )->run( $steps );
+		$result = ( new FLB_Build( $force ) )->run( $steps );
 		self::back( sprintf( 'Build finished: %d steps, %d warnings. Details below.', count( $steps ), count( $result['warnings'] ) ) );
+	}
+
+	/**
+	 * A zip of the imported images that the specs still fetch by address.
+	 */
+	public static function handle_images() {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( 'Not allowed.' );
+		}
+		check_admin_referer( 'flb_images' );
+		if ( ! class_exists( 'ZipArchive' ) ) {
+			self::back( 'This server cannot make zip files (the PHP zip extension is missing).' );
+		}
+		$have = FLB_Build::images_by_key();
+		$zip  = new ZipArchive();
+		$path = wp_tempnam( 'figleaf-build-images.zip' );
+		if ( true !== $zip->open( $path, ZipArchive::OVERWRITE ) ) {
+			self::back( 'Could not create the zip file.' );
+		}
+		$added = 0;
+		foreach ( FLB_Build::spec( 'images' ) as $key => $image ) {
+			if ( empty( $image['url'] ) || empty( $have[ $key ] ) ) {
+				continue;
+			}
+			$file = get_attached_file( $have[ $key ]['id'], true );
+			if ( $file && is_readable( $file ) ) {
+				$zip->addFile( $file, basename( wp_parse_url( $image['url'], PHP_URL_PATH ) ) );
+				++$added;
+			}
+		}
+		$zip->close();
+		if ( ! $added ) {
+			wp_delete_file( $path );
+			self::back( 'No images to export: none of the specs fetch images by address, or the Images step has not run.' );
+		}
+		nocache_headers();
+		header( 'Content-Type: application/zip' );
+		header( 'Content-Disposition: attachment; filename="figleaf-build-images.zip"' );
+		header( 'Content-Length: ' . filesize( $path ) );
+		readfile( $path ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_readfile -- streaming a temp file.
+		wp_delete_file( $path );
+		exit;
+	}
+
+	/**
+	 * Put back the previous version of one build-made layout.
+	 */
+	public static function handle_restore() {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( 'Not allowed.' );
+		}
+		check_admin_referer( 'flb_restore' );
+		$post_id = isset( $_POST['post_id'] ) ? absint( $_POST['post_id'] ) : 0;
+		self::back( FLB_Build::restore_backup( $post_id ) );
 	}
 
 	/**
@@ -245,11 +317,11 @@ class FLS_Admin {
 		if ( ! current_user_can( 'manage_options' ) ) {
 			wp_die( 'Not allowed.' );
 		}
-		check_admin_referer( 'fls_remove' );
+		check_admin_referer( 'flb_remove' );
 		if ( empty( $_POST['confirm'] ) ) {
 			self::back( 'Nothing removed: the confirmation box was not ticked.' );
 		}
-		self::back( FLS_Build::remove_all() );
+		self::back( FLB_Build::remove_all() );
 	}
 
 	/**
@@ -279,7 +351,7 @@ class FLS_Admin {
 		if ( ! current_user_can( 'manage_options' ) ) {
 			wp_die( 'Not allowed.' );
 		}
-		check_admin_referer( 'fls_export' );
+		check_admin_referer( 'flb_export' );
 		$post_id = isset( $_POST['post_id'] ) ? absint( $_POST['post_id'] ) : 0;
 		if ( ! $post_id || ! get_post( $post_id ) ) {
 			self::back( 'No post with that ID.' );

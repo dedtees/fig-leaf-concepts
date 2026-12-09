@@ -22,7 +22,8 @@
   if (!cfg || !document.querySelector('.fls-office__bar')) return;
 
   var params = new URLSearchParams(location.search);
-  var preview = params.get('office');   // open | snow | holiday | night (also phones, closed)
+  // Preview (open | snow | holiday | night, also phones, closed): signed-in staff only.
+  var preview = cfg.canPreview ? params.get('office') : null;
   if (preview === 'phones') preview = 'snow';
   if (preview === 'closed') preview = 'holiday';
   var DAYS = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
@@ -320,7 +321,7 @@
       bells.forEach(function (el) {
         el.querySelector('.office-bell__dot').hidden = !fresh.length;
         el.classList.toggle('has-news', !!fresh.length);
-        el.querySelector('button').setAttribute('aria-label', 'Announcements' +
+        el.querySelector('button').setAttribute('aria-label', 'News' +
           (fresh.length ? ', ' + fresh.length + ' new' : current.length ? '' : ', none right now'));
       });
       return fresh;

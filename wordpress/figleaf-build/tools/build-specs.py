@@ -26,7 +26,9 @@ def url(path):
     return "{{url:%s}}" % path
 
 
-QUOTE = url("/crq-form/")
+# "#get-a-quote" and "#call" resolve on the live site to the quote page and phone
+# in Settings > Fig Leaf Office (Fig Leaf Site), so they are set in one place.
+QUOTE = "#get-a-quote"
 
 # ---------------------------------------------------------------- helpers
 
@@ -150,6 +152,14 @@ carriers = [
 for slug, file, name in carriers:
     images["carrier-" + slug] = {"url": LIVE + "wp-content/uploads/provider_logo_%s.png" % file, "alt": name}
 
+# Self-hosted images: once a file is in build/images, the build uses it and
+# never downloads from the old site. (Fig Leaf Build > "Download the build
+# images" exports them from a site that already has them.)
+BUNDLE = pathlib.Path(__file__).resolve().parent.parent / "build" / "images"
+for key, img in images.items():
+    if "url" in img and (BUNDLE / img["url"].rsplit("/", 1)[1]).is_file():
+        img["file"] = img.pop("url").rsplit("/", 1)[1]
+
 # ---------------------------------------------------------------- menus
 
 personal = [
@@ -175,7 +185,7 @@ menus = {
         {"title": "Contact", "path": "/contact/"},
         # Shown only in the phone and tablet menu, as the approved design's
         # "Get a Quote" button at the foot of the open menu.
-        {"title": "Get a Quote", "path": "/crq-form/", "class": "fls-menu-cta"},
+        {"title": "Get a Quote", "path": "#get-a-quote", "class": "fls-menu-cta"},
     ]},
     "footer-personal": {"name": "Fig Leaf footer: personal", "items": items(personal)},
     "footer-business": {"name": "Fig Leaf footer: business", "items": items(business)},
@@ -246,7 +256,7 @@ hero = {"type": "figleaf-hero-rotator", "settings": {
     "items": [{"word": w, "key": k, "label": lab, "photo": "{{image:%s}}" % img, "photo_src": "{{image_url:%s}}" % img,
                "card_title": t, "card_text": d, "link_text": lt, "link": ln} for (w, k, lab, img, t, d, lt, ln) in hero_items],
     "cta_text": "Start My New Quote", "cta_link": QUOTE,
-    "call_text": "Call (908) 862-3447", "call_link": "tel:+19088623447",
+    "call_text": "", "call_link": "#call",
     "animate": "yes", "seconds": "3.6", "resume_after": "2.5"}}
 
 

@@ -17,7 +17,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'FIGLEAF_CHILD_VERSION', '2.0.0' );
+define( 'FIGLEAF_CHILD_VERSION', '2.0.1' );
 
 /**
  * Enqueue the brand fonts, the approved styles and the front-end script.
@@ -50,6 +50,15 @@ function figleaf_child_preload_fonts() {
 	}
 }
 add_action( 'wp_head', 'figleaf_child_preload_fonts', 1 );
+
+/**
+ * Mark the page as able to run scripts before it is drawn, so controls that
+ * need JavaScript (the language button) only show when they will work.
+ */
+function figleaf_child_js_flag() {
+	wp_print_inline_script_tag( "document.documentElement.classList.add('fls-js');" );
+}
+add_action( 'wp_head', 'figleaf_child_js_flag', 0 );
 
 /**
  * Brand colours in the editor's colour pickers.

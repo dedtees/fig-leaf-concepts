@@ -8,6 +8,7 @@
  */
 define( 'ABSPATH', '/tmp/' );
 define( 'FLS_DIR', '/home/user/fig-leaf-concepts/wordpress/figleaf-site/' );
+define( 'FLB_DIR', '/home/user/fig-leaf-concepts/wordpress/figleaf-build/' );
 define( 'CHILD', '/home/user/fig-leaf-concepts/wordpress/figleaf-bb-child/' );
 foreach ( array( 'add_action', 'add_shortcode', 'register_setting', 'add_filter' ) as $f ) {
 	eval( "function $f(){}" );
@@ -25,6 +26,9 @@ function home_url( $p = '/' ) { return 'https://staging.test' . $p; }
 function get_stylesheet_directory_uri() { return 'http://127.0.0.1:8765' . rtrim( CHILD, '/' ); }
 function wp_json_encode( $d ) { return json_encode( $d ); }
 function is_admin() { return false; }
+function is_user_logged_in() { return false; }
+function current_user_can( $c ) { return false; }
+function wp_list_pluck( $l, $f ) { return array_column( $l, $f ); }
 function sanitize_key( $s ) { return strtolower( preg_replace( '/[^a-z0-9_\-]/i', '', $s ) ); }
 function shortcode_atts( $d, $a, $t = "" ) { return array_merge( $d, array_intersect_key( (array) $a, $d ) ); }
 function do_shortcode( $t ) { return do_sc( $t ); }
@@ -49,15 +53,15 @@ function do_sc( $t ) {
 	);
 }
 
-$IMAGES = json_decode( file_get_contents( FLS_DIR . 'build/specs/images.json' ), true );
-$MENUS  = json_decode( file_get_contents( FLS_DIR . 'build/specs/menus.json' ), true );
+$IMAGES = json_decode( file_get_contents( FLB_DIR . 'build/specs/images.json' ), true );
+$MENUS  = json_decode( file_get_contents( FLB_DIR . 'build/specs/menus.json' ), true );
 $ATT    = array(); // id => key
 $i      = 700;
 foreach ( $IMAGES as $k => $v ) { $ATT[ ++$i ] = $k; $IMAGES[ $k ]['id'] = $i; }
 function img_url( $k ) {
 	global $IMAGES;
 	$v = $IMAGES[ $k ];
-	return isset( $v['file'] ) ? 'http://127.0.0.1:8765' . FLS_DIR . 'build/images/' . $v['file'] : $v['url'];
+	return isset( $v['file'] ) ? 'http://127.0.0.1:8765' . FLB_DIR . 'build/images/' . $v['file'] : $v['url'];
 }
 function get_post_meta( $id, $k, $s = false ) { global $ATT, $IMAGES; return $IMAGES[ $ATT[ $id ] ]['alt'] ?? ''; }
 function wp_get_attachment_image( $id, $size, $icon, $attr ) {
@@ -144,7 +148,7 @@ function module( $m ) {
 			} else {
 				global $ATT, $IMAGES;
 				$k = $ATT[ (int) $s->photo ]; $ext = pathinfo( $IMAGES[ $k ]['file'] ?? $IMAGES[ $k ]['url'], PATHINFO_EXTENSION );
-				$dim = isset( $IMAGES[ $k ]['file'] ) ? getimagesize( FLS_DIR . 'build/images/' . $IMAGES[ $k ]['file'] ) : false;
+				$dim = isset( $IMAGES[ $k ]['file'] ) ? getimagesize( FLB_DIR . 'build/images/' . $IMAGES[ $k ]['file'] ) : false;
 				$img = '<img loading="lazy" decoding="async" class="fl-photo-img wp-image-' . (int) $s->photo . ' size-full" src="' . esc_url( img_url( $k ) ) . '" alt="' . esc_attr( $IMAGES[ $k ]['alt'] ?? '' ) . '"' . ( $dim ? ' height="' . $dim[1] . '" width="' . $dim[0] . '"' : '' ) . ' itemprop="image">';
 			}
 			if ( ! empty( $s->link_url ) && 'url' === ( $s->link_type ?? '' ) ) {
@@ -197,7 +201,7 @@ function module( $m ) {
 
 function rows( $file ) {
 	global $NODECSS;
-	$spec = json_decode( file_get_contents( FLS_DIR . 'build/specs/' . $file . '.json' ), true );
+	$spec = json_decode( file_get_contents( FLB_DIR . 'build/specs/' . $file . '.json' ), true );
 	$h    = '';
 	foreach ( $spec['rows'] as $r ) {
 		$s  = $r['settings'];

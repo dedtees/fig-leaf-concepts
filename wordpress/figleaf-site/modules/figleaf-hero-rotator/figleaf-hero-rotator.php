@@ -12,7 +12,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Beaver Builder module class.
  */
-class FLT_Hero_Rotator_Module extends FLBuilderModule {
+class FLS_Hero_Rotator_Module extends FLBuilderModule {
 
 	/**
 	 * Register the module with Beaver Builder.
@@ -45,7 +45,7 @@ class FLT_Hero_Rotator_Module extends FLBuilderModule {
 }
 
 FLBuilder::register_module(
-	'FLT_Hero_Rotator_Module',
+	'FLS_Hero_Rotator_Module',
 	array(
 		'content' => array(
 			'title'    => __( 'Content', 'figleaf-site' ),
@@ -96,16 +96,20 @@ FLBuilder::register_module(
 							'default' => 'Start My New Quote',
 						),
 						'cta_link'  => array(
-							'type'  => 'link',
-							'label' => __( 'Main button link', 'figleaf-site' ),
+							'type'    => 'link',
+							'label'   => __( 'Main button link', 'figleaf-site' ),
+							'help'    => __( 'Leave empty, or use #get-a-quote, for the quote page set in Settings > Fig Leaf Office.', 'figleaf-site' ),
+							'default' => '#get-a-quote',
 						),
 						'call_text' => array(
 							'type'  => 'text',
 							'label' => __( 'Second link text', 'figleaf-site' ),
+							'help'  => __( 'Leave empty for "Call" and the office phone from Settings > Fig Leaf Office.', 'figleaf-site' ),
 						),
 						'call_link' => array(
 							'type'  => 'link',
 							'label' => __( 'Second link', 'figleaf-site' ),
+							'help'  => __( 'Leave empty, or use #call, to call the office phone.', 'figleaf-site' ),
 						),
 					),
 				),

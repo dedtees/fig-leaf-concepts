@@ -95,7 +95,7 @@
         "type": "button",
         "settings": {
          "text": "Get a Quote",
-         "link": "{{url:/crq-form/}}",
+         "link": "#get-a-quote",
          "link_target": "_self",
          "class": "fls-header-cta"
         }

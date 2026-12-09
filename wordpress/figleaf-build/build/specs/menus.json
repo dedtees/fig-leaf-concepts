@@ -98,7 +98,7 @@
    },
    {
     "title": "Get a Quote",
-    "path": "/crq-form/",
+    "path": "#get-a-quote",
     "class": "fls-menu-cta"
    }
   ]

@@ -11,7 +11,8 @@
      .vr-video (column)      Photo module linked to YouTube: play button,
                              then the privacy-enhanced player on click
      .hs-carrier (Photo)     falls back to the carrier's name
-     .fls-menu-label         a menu heading that opens its list
+     .fls-menu-label         a menu heading that opens its list; all
+                             menus get keyboard support
      .translate__toggle      Google Translate, loaded only when opened
      floating "Get a Quote" and "Back to top" buttons (every page)
 
@@ -23,6 +24,13 @@
 	var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 	var canObserve = 'IntersectionObserver' in window;
 	var each = function (sel, fn, scope) { Array.prototype.forEach.call((scope || document).querySelectorAll(sel), fn); };
+
+	/* ---- "#get-a-quote" and "#call" links -------------------------------
+	   Fig Leaf Site points these at the quote page and office phone on the
+	   server; this covers any it couldn't reach (cached or third-party HTML). */
+	var office = window.FIG_LEAF_OFFICE || {};
+	each('a[href="#get-a-quote"]', function (a) { if (office.quoteUrl) a.setAttribute('href', office.quoteUrl); });
+	each('a[href="#call"]', function (a) { if (office.phoneLink) a.setAttribute('href', office.phoneLink); });
 
 	/* ---- decoration: grid lines and leaves -------------------------------- */
 	each('.fl-row.fl-grid-host', function (row) {
@@ -198,16 +206,90 @@
 		});
 	});
 
-	/* ---- menu headings that open a list (Personal / Business Insurance) ---- */
-	each('.fls-menu-label', function (li) {
-		var label = li.querySelector('a');
-		if (!label) return;
-		label.setAttribute('role', 'button');
-		label.addEventListener('click', function (e) {
-			e.preventDefault();
-			var toggle = li.querySelector('.fl-menu-toggle');
-			if (toggle && window.getComputedStyle(toggle).display !== 'none') toggle.click();
+	/* ---- menus: keyboard and screen-reader support -------------------------
+	   Every item with a list gets a control that says whether the list is
+	   open: the heading itself for Personal and Business Insurance (they
+	   have no page), otherwise the chevron beside the link. Enter or Space
+	   opens and closes it; Escape closes it and puts focus back. On wide
+	   screens the list also opens on hover and while focus is inside it. */
+	var wide = window.matchMedia('(min-width: 1001px)');
+	var menuId = 0;
+	each('.fls-mainbar .fl-menu .fl-has-submenu, .hs-footer .fl-menu .fl-has-submenu', function (li) {
+		var list = li.querySelector(':scope > .sub-menu');
+		var link = li.querySelector(':scope > .fl-has-submenu-container > a') || li.querySelector(':scope > a');
+		var chevron = li.querySelector(':scope > .fl-has-submenu-container > .fl-menu-toggle');
+		if (!list || !link) return;
+		if (!list.id) list.id = 'fls-sub-' + (++menuId);
+		var isLabel = li.classList.contains('fls-menu-label');
+		var control = isLabel ? link : chevron;
+		if (!control) return;
+		var name = (link.textContent || '').trim();
+		control.setAttribute('role', 'button');
+		control.setAttribute('tabindex', '0');
+		control.setAttribute('aria-controls', list.id);
+		if (!isLabel) control.setAttribute('aria-label', name + ': show the list');
+		if (isLabel && chevron) { chevron.setAttribute('aria-hidden', 'true'); chevron.setAttribute('tabindex', '-1'); }
+
+		var isOpen = function () {
+			return wide.matches ? li.classList.contains('fls-open') : li.classList.contains('fl-active');
+		};
+		var sync = function () { control.setAttribute('aria-expanded', isOpen() ? 'true' : 'false'); };
+		var setOpen = function (open) {
+			if (wide.matches) {
+				li.classList.toggle('fls-open', open);
+				li.classList.toggle('fls-shut', !open);
+			} else if (open !== li.classList.contains('fl-active') && chevron) {
+				chevron.click(); // Beaver Builder's own accordion
+			}
+			window.setTimeout(sync, 0);
+		};
+		sync();
+
+		control.addEventListener('click', function (e) {
+			if (control === link) e.preventDefault();
+			if (control === chevron && !wide.matches) { window.setTimeout(sync, 0); return; } // BB handles it
+			e.stopPropagation();
+			setOpen(!isOpen());
 		});
+		control.addEventListener('keydown', function (e) {
+			if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
+				e.preventDefault();
+				if (control === chevron && !wide.matches) { chevron.click(); window.setTimeout(sync, 0); return; }
+				setOpen(!isOpen());
+				if (isOpen()) { var first = list.querySelector('a[href]'); if (first && e.key !== ' ') first.focus(); }
+			}
+		});
+		li.addEventListener('keydown', function (e) {
+			if (e.key === 'Escape' && (isOpen() || li.matches(':focus-within'))) {
+				e.stopPropagation();
+				setOpen(false);
+				control.focus();
+			}
+		});
+		li.addEventListener('focusout', function () {
+			window.setTimeout(function () {
+				if (!li.contains(document.activeElement)) { li.classList.remove('fls-open', 'fls-shut'); sync(); }
+			}, 0);
+		});
+		li.addEventListener('mouseleave', function () { li.classList.remove('fls-shut'); });
+		wide.addEventListener ? wide.addEventListener('change', sync) : wide.addListener(sync);
+	});
+
+	/* Each menu gets its own name for screen readers (Beaver Builder calls them
+	   all "Navigation Menu"): the header one is "Main", a footer one takes the
+	   heading above it. */
+	each('.fls-mainbar .fl-menu nav, .hs-footer .fl-menu nav', function (nav) {
+		if (nav.closest('.fls-mainbar')) { nav.setAttribute('aria-label', 'Main'); return; }
+		var col = nav.closest('.fl-col');
+		var head = col && col.querySelector('.fl-heading, h2, h3');
+		if (head) nav.setAttribute('aria-label', head.textContent.trim());
+	});
+
+	/* The phone menu closes with Escape and gives focus back to its button. */
+	document.addEventListener('keydown', function (e) {
+		if (e.key !== 'Escape' || wide.matches) return;
+		var btn = document.querySelector('.fls-mainbar .fl-menu-mobile-toggle.fl-active');
+		if (btn) { btn.click(); btn.focus(); }
 	});
 
 	/* ---- language (Google Translate loads only when opened) ----------------- */
@@ -249,7 +331,7 @@
 	(function () {
 		if (document.querySelector('.fla')) return;
 		var cta = document.querySelector('.fls-header-cta a[href]');
-		var href = cta ? cta.getAttribute('href') : '/crq-form/';
+		var href = cta ? cta.getAttribute('href') : (office.quoteUrl || '/crq-form/');
 		var box = document.createElement('div');
 		box.className = 'fla fla--b';
 		box.setAttribute('role', 'complementary');

@@ -1,6 +1,6 @@
 <?php
 define('ABSPATH','/tmp/harness/wp/');
-$D='/home/user/fig-leaf-concepts/wordpress/figleaf-site/';
+$D='/home/user/fig-leaf-concepts/wordpress/figleaf-build/';
 function home_url($p=''){return 'https://staging.example.test'.$p;}
 function get_stylesheet_directory_uri(){return "https://staging.example.test/wp-content/themes/figleaf-bb-child";}
 function esc_html($s){return htmlspecialchars($s);} function esc_url($s){return $s;} function wp_kses_post($s){return $s;}
@@ -18,13 +18,13 @@ class FLBuilderModel {
     return isset($d[$t])?(object)$d[$t]:null; }
   static function generate_node_id(){ static $n=0; return sprintf('n%012d',++$n); }
 }
-require $D.'includes/class-fls-layout.php';
+require $D.'includes/class-flb-layout.php';
 $images=[]; $i=100; foreach(json_decode(file_get_contents($D.'build/specs/images.json'),true) as $k=>$v){ $images[$k]=['id'=>$i,'url'=>"https://staging.example.test/u/$i.jpg"]; $i++; }
 $menus=[]; foreach(json_decode(file_get_contents($D.'build/specs/menus.json'),true) as $k=>$v){ $menus[$k]=$k.'-slug'; }
 $total=0;
 foreach(['header','footer','home'] as $s){
   $spec=json_decode(file_get_contents($D."build/specs/$s.json"),true);
-  $L=new FLS_Layout($images,$menus); $d=$L->build($spec['rows']);
+  $L=new FLB_Layout($images,$menus); $d=$L->build($spec['rows']);
   $types=[]; $bad=0;
   foreach($d as $id=>$n){ $types[$n->type]=($types[$n->type]??0)+1; if($n->parent!==null && !isset($d[$n->parent])) $bad++; if($id!==$n->node)$bad++;
     if($n->type==='module'){ array_walk_recursive_obj($n->settings, function($v) use (&$bad,$s){ if(is_string($v)&&strpos($v,'{{')!==false){ echo "UNRESOLVED in $s: $v\n"; $bad++; } }); } }

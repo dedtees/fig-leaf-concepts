@@ -233,6 +233,11 @@ a.hs-more:hover { border-bottom-color: currentColor; }
 	font-variant-numeric: tabular-nums;
 	white-space: nowrap;
 }
+/* Beaver Builder 2.12 prints a 32px number size for every Number Counter
+   (.fl-node-… .fl-number .fl-number-text .fl-number-string); the design's
+   size wins here, so the module's own size field has no effect on this row. */
+.fl-builder-content .hs-stat .fl-number .fl-number-text .fl-number-string { font-size: clamp(2.2rem, 1.8rem + 1.2vw, 2.75rem); }
+.fl-builder-content .hs-stat .fl-number .fl-number-text .fl-number-string span { font-size: inherit; }
 .hs-stat .fl-number-after-text {
 	display: block;
 	margin: 0;
