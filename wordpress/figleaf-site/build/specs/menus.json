@@ -1,0 +1,212 @@
+{
+ "main": {
+  "name": "Fig Leaf main menu",
+  "items": [
+   {
+    "title": "Personal Insurance",
+    "label": true,
+    "children": [
+     {
+      "title": "Auto Insurance",
+      "path": "/auto-insurance/"
+     },
+     {
+      "title": "Homeowners Insurance",
+      "path": "/homeowners-insurance/"
+     },
+     {
+      "title": "Boat Insurance",
+      "path": "/boat-insurance/"
+     },
+     {
+      "title": "Personal Umbrella Insurance",
+      "path": "/personal-umbrella-insurance/"
+     },
+     {
+      "title": "Renters Insurance",
+      "path": "/renters-insurance/"
+     },
+     {
+      "title": "Condo Owners Insurance",
+      "path": "/condo-insurance/"
+     },
+     {
+      "title": "Health Insurance",
+      "path": "/health-insurance/"
+     },
+     {
+      "title": "Life Insurance",
+      "path": "/life-insurance/"
+     },
+     {
+      "title": "Pet Insurance",
+      "path": "/pet-insurance/"
+     }
+    ]
+   },
+   {
+    "title": "Business Insurance",
+    "label": true,
+    "children": [
+     {
+      "title": "Commercial Auto Insurance",
+      "path": "/commercial-auto-insurance/"
+     },
+     {
+      "title": "Workers Comp Insurance",
+      "path": "/workers-comp-insurance/"
+     },
+     {
+      "title": "General Liability Insurance",
+      "path": "/general-liability-insurance/"
+     },
+     {
+      "title": "Business Owners Policy",
+      "path": "/business-owners-policy/"
+     },
+     {
+      "title": "Commercial Umbrella",
+      "path": "/commercial-umbrella-insurance/"
+     },
+     {
+      "title": "Employee Benefits",
+      "path": "/employee-benefits/"
+     },
+     {
+      "title": "Contractors Policies",
+      "path": "/contractors-policies/"
+     }
+    ]
+   },
+   {
+    "title": "Carriers",
+    "path": "/carriers/"
+   },
+   {
+    "title": "About",
+    "path": "/about/",
+    "children": [
+     {
+      "title": "Meet the Team",
+      "path": "/about/#team"
+     },
+     {
+      "title": "Testimonials",
+      "path": "/about/testimonials/"
+     }
+    ]
+   },
+   {
+    "title": "Contact",
+    "path": "/contact/"
+   }
+  ]
+ },
+ "footer-personal": {
+  "name": "Fig Leaf footer: personal",
+  "items": [
+   {
+    "title": "Auto Insurance",
+    "path": "/auto-insurance/"
+   },
+   {
+    "title": "Homeowners Insurance",
+    "path": "/homeowners-insurance/"
+   },
+   {
+    "title": "Boat Insurance",
+    "path": "/boat-insurance/"
+   },
+   {
+    "title": "Personal Umbrella Insurance",
+    "path": "/personal-umbrella-insurance/"
+   },
+   {
+    "title": "Renters Insurance",
+    "path": "/renters-insurance/"
+   },
+   {
+    "title": "Condo Owners Insurance",
+    "path": "/condo-insurance/"
+   },
+   {
+    "title": "Health Insurance",
+    "path": "/health-insurance/"
+   },
+   {
+    "title": "Life Insurance",
+    "path": "/life-insurance/"
+   },
+   {
+    "title": "Pet Insurance",
+    "path": "/pet-insurance/"
+   }
+  ]
+ },
+ "footer-business": {
+  "name": "Fig Leaf footer: business",
+  "items": [
+   {
+    "title": "Commercial Auto Insurance",
+    "path": "/commercial-auto-insurance/"
+   },
+   {
+    "title": "Workers Comp Insurance",
+    "path": "/workers-comp-insurance/"
+   },
+   {
+    "title": "General Liability Insurance",
+    "path": "/general-liability-insurance/"
+   },
+   {
+    "title": "Business Owners Policy",
+    "path": "/business-owners-policy/"
+   },
+   {
+    "title": "Commercial Umbrella",
+    "path": "/commercial-umbrella-insurance/"
+   },
+   {
+    "title": "Employee Benefits",
+    "path": "/employee-benefits/"
+   },
+   {
+    "title": "Contractors Policies",
+    "path": "/contractors-policies/"
+   }
+  ]
+ },
+ "footer-company": {
+  "name": "Fig Leaf footer: company",
+  "items": [
+   {
+    "title": "About Us",
+    "path": "/about/"
+   },
+   {
+    "title": "Meet Our Team",
+    "path": "/about/#team"
+   },
+   {
+    "title": "Testimonials",
+    "path": "/about/testimonials/"
+   },
+   {
+    "title": "Carriers",
+    "path": "/carriers/"
+   },
+   {
+    "title": "Contact",
+    "path": "/contact/"
+   },
+   {
+    "title": "Privacy Policy",
+    "path": "/privacy-policy/"
+   },
+   {
+    "title": "Terms & Conditions",
+    "path": "/terms-conditions/"
+   }
+  ]
+ }
+}

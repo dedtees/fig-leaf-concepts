@@ -1,0 +1,103 @@
+{
+ "title": "Fig Leaf header",
+ "rows": [
+  {
+   "label": "Utility bar",
+   "settings": {
+    "width": "full",
+    "content_width": "fixed",
+    "padding_top": "8",
+    "padding_bottom": "8",
+    "class": "fls-utility"
+   },
+   "groups": [
+    [
+     {
+      "modules": [
+       {
+        "type": "figleaf-office-status",
+        "settings": {
+         "show_bell": "yes"
+        }
+       }
+      ],
+      "size": 45
+     },
+     {
+      "modules": [
+       {
+        "type": "rich-text",
+        "settings": {
+         "text": "<p>[figleaf_address]</p><p>[figleaf_phone]</p>",
+         "class": "fls-inline"
+        }
+       }
+      ],
+      "size": 55
+     }
+    ]
+   ]
+  },
+  {
+   "label": "Main bar",
+   "settings": {
+    "width": "full",
+    "content_width": "fixed",
+    "padding_top": "18",
+    "padding_bottom": "18",
+    "class": "fls-mainbar"
+   },
+   "groups": [
+    [
+     {
+      "modules": [
+       {
+        "type": "photo",
+        "label": "logo",
+        "settings": {
+         "photo": "{{image:logo}}",
+         "photo_src": "{{image_url:logo}}",
+         "photo_source": "library",
+         "link_type": "url",
+         "link_url": "{{url:/}}"
+        }
+       }
+      ],
+      "size": 26
+     },
+     {
+      "modules": [
+       {
+        "type": "menu",
+        "label": "main",
+        "settings": {
+         "menu": "{{menu:main}}",
+         "menu_layout": "horizontal",
+         "mobile_toggle": "hamburger",
+         "mobile_breakpoint": "medium",
+         "menu_align": "right",
+         "submenu_hover_toggle": "arrows"
+        }
+       }
+      ],
+      "size": 60
+     },
+     {
+      "modules": [
+       {
+        "type": "button",
+        "settings": {
+         "text": "Get a Quote",
+         "link": "{{url:/crq-form/}}",
+         "link_target": "_self",
+         "class": "fls-header-cta"
+        }
+       }
+      ],
+      "size": 14
+     }
+    ]
+   ]
+  }
+ ]
+}

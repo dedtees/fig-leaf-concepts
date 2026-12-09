@@ -1,0 +1,94 @@
+<?php
+/**
+ * WP-CLI: wp figleaf build|check|status|remove|export.
+ *
+ * @package FigLeafSite
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Run the Fig Leaf build from the command line.
+ */
+class FLS_CLI {
+
+	/**
+	 * Run build steps.
+	 *
+	 * ## OPTIONS
+	 *
+	 * [<step>...]
+	 * : images, site, menus, header, footer, rows, home. Default: all, in that order.
+	 *
+	 * [--force]
+	 * : Replace items even if an editor has changed them since the build made them.
+	 *
+	 * @param array $args       Steps.
+	 * @param array $assoc_args Flags.
+	 */
+	public function build( $args, $assoc_args ) {
+		$this->report( ( new FLS_Build( ! empty( $assoc_args['force'] ) ) )->run( $args ) );
+	}
+
+	/**
+	 * Build every layout without saving anything, and list problems.
+	 *
+	 * @param array $args Steps.
+	 */
+	public function check( $args ) {
+		foreach ( FLS_Build::requirements() as $problem ) {
+			WP_CLI::warning( $problem );
+		}
+		$this->report( ( new FLS_Build( false, true ) )->run( $args ) );
+	}
+
+	/**
+	 * Show what the build has made and whether editors have changed it.
+	 */
+	public function status() {
+		foreach ( FLS_Build::status() as $row ) {
+			WP_CLI::line( sprintf( '%-8s %s %s', $row['label'], $row['id'] ? '#' . $row['id'] : 'not built', $row['edited'] ? '(edited since build)' : '' ) );
+		}
+	}
+
+	/**
+	 * Delete everything the build created.
+	 *
+	 * [--yes]
+	 * : Skip the confirmation.
+	 *
+	 * @param array $args       Unused.
+	 * @param array $assoc_args Flags.
+	 */
+	public function remove( $args, $assoc_args ) {
+		WP_CLI::confirm( 'Delete every page, layout, menu and image the Fig Leaf build created?', $assoc_args );
+		WP_CLI::success( FLS_Build::remove_all() );
+	}
+
+	/**
+	 * Print a post's stored Beaver Builder layout and Themer settings as JSON.
+	 *
+	 * <post-id>
+	 * : Post ID.
+	 *
+	 * @param array $args Post ID.
+	 */
+	public function export( $args ) {
+		WP_CLI::line( (string) wp_json_encode( FLS_Admin::export_data( (int) $args[0] ), JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES ) );
+	}
+
+	/**
+	 * Print a run's log.
+	 *
+	 * @param array $result Run result.
+	 */
+	private function report( array $result ) {
+		foreach ( $result['log'] as $line ) {
+			WP_CLI::line( $line );
+		}
+		foreach ( $result['warnings'] as $warning ) {
+			WP_CLI::warning( $warning );
+		}
+		WP_CLI::success( 'Done.' );
+	}
+}

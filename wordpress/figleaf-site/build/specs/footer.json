@@ -1,0 +1,177 @@
+{
+ "title": "Fig Leaf footer",
+ "rows": [
+  {
+   "label": "Footer",
+   "settings": {
+    "width": "full",
+    "content_width": "fixed",
+    "padding_top": "80",
+    "padding_bottom": "48",
+    "class": "fls-footer"
+   },
+   "groups": [
+    [
+     {
+      "modules": [
+       {
+        "type": "photo",
+        "label": "logo",
+        "settings": {
+         "photo": "{{image:logo}}",
+         "photo_src": "{{image_url:logo}}",
+         "photo_source": "library",
+         "link_type": "url",
+         "link_url": "{{url:/}}",
+         "class": "fls-logo"
+        }
+       },
+       {
+        "type": "rich-text",
+        "settings": {
+         "text": "<p>The Fig Leaf Agency cordially invites you to experience a new level of customer service and hustle that we believe you will find unparalleled in our field.</p>"
+        }
+       },
+       {
+        "type": "rich-text",
+        "settings": {
+         "text": "<p>[figleaf_address]</p><p class=\"fls-phone\">[figleaf_phone]</p><p>[figleaf_fax]</p><p>[figleaf_email]</p>"
+        }
+       }
+      ],
+      "size": 28
+     },
+     {
+      "modules": [
+       {
+        "type": "heading",
+        "settings": {
+         "heading": "Personal Insurance",
+         "tag": "h2"
+        }
+       },
+       {
+        "type": "menu",
+        "label": "footer-personal",
+        "settings": {
+         "menu": "{{menu:footer-personal}}",
+         "menu_layout": "vertical",
+         "mobile_toggle": "expanded"
+        }
+       }
+      ],
+      "size": 18
+     },
+     {
+      "modules": [
+       {
+        "type": "heading",
+        "settings": {
+         "heading": "Business Insurance",
+         "tag": "h2"
+        }
+       },
+       {
+        "type": "menu",
+        "label": "footer-business",
+        "settings": {
+         "menu": "{{menu:footer-business}}",
+         "menu_layout": "vertical",
+         "mobile_toggle": "expanded"
+        }
+       }
+      ],
+      "size": 18
+     },
+     {
+      "modules": [
+       {
+        "type": "heading",
+        "settings": {
+         "heading": "Company",
+         "tag": "h2"
+        }
+       },
+       {
+        "type": "menu",
+        "label": "footer-company",
+        "settings": {
+         "menu": "{{menu:footer-company}}",
+         "menu_layout": "vertical",
+         "mobile_toggle": "expanded"
+        }
+       }
+      ],
+      "size": 18
+     },
+     {
+      "modules": [
+       {
+        "type": "heading",
+        "settings": {
+         "heading": "Memberships",
+         "tag": "h2"
+        }
+       },
+       {
+        "type": "photo",
+        "label": "badge-bni",
+        "settings": {
+         "photo": "{{image:badge-bni}}",
+         "photo_src": "{{image_url:badge-bni}}",
+         "photo_source": "library"
+        }
+       },
+       {
+        "type": "photo",
+        "label": "badge-gateway",
+        "settings": {
+         "photo": "{{image:badge-gateway}}",
+         "photo_src": "{{image_url:badge-gateway}}",
+         "photo_source": "library"
+        }
+       },
+       {
+        "type": "photo",
+        "label": "badge-digicert",
+        "settings": {
+         "photo": "{{image:badge-digicert}}",
+         "photo_src": "{{image_url:badge-digicert}}",
+         "photo_source": "library"
+        }
+       }
+      ],
+      "size": 18,
+      "settings": {
+       "class": "fls-badges"
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "label": "Footer bottom",
+   "settings": {
+    "width": "full",
+    "content_width": "fixed",
+    "padding_top": "20",
+    "padding_bottom": "20",
+    "class": "fls-footer-bottom"
+   },
+   "groups": [
+    [
+     {
+      "modules": [
+       {
+        "type": "rich-text",
+        "settings": {
+         "text": "<p>&copy; [figleaf_year] The Fig Leaf Insurance Agency. All rights reserved.</p>"
+        }
+       }
+      ]
+     }
+    ]
+   ]
+  }
+ ]
+}
