@@ -14,7 +14,8 @@ Site features that must survive a theme change, plus the reproducible build.
   - seven saved rows
   - the homepage, set as the front page
   It only changes what it created (marked with `_fls_build_key`). It leaves anything an editor has changed alone unless "Replace even if edited" is ticked. "Remove" deletes only what the build made.
-- WP-CLI: `wp figleaf check`, `wp figleaf build [step...] [--force]`, `wp figleaf status`, `wp figleaf remove --yes`, `wp figleaf export <id>`.
+- **Other headers and footers**: the Check section lists any published Themer header or footer the build didn't make, and offers "Set other headers and footers to Draft". It remembers them, so "Restore" (or Remove) publishes them again. Nothing is deleted.
+- WP-CLI: `wp figleaf check`, `wp figleaf build [step...] [--force]`, `wp figleaf status`, `wp figleaf remove --yes`, `wp figleaf export <id>`, `wp figleaf others [--yes] [--restore]`.
 
 ## Changing the build
 

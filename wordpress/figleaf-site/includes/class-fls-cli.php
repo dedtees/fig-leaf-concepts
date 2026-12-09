@@ -78,6 +78,27 @@ class FLS_CLI {
 	}
 
 	/**
+	 * Set other site-wide Themer headers and footers to Draft, or publish them again.
+	 *
+	 * [--restore]
+	 * : Publish again the layouts set to Draft.
+	 *
+	 * @param array $args       Unused.
+	 * @param array $assoc_args Flags.
+	 */
+	public function others( $args, $assoc_args ) {
+		if ( ! empty( $assoc_args['restore'] ) ) {
+			WP_CLI::success( FLS_Build::restore_parked() );
+			return;
+		}
+		foreach ( FLS_Build::themer_conflicts() as $layout ) {
+			WP_CLI::line( sprintf( '%d  %s  %s  %s', $layout['id'], $layout['type'], $layout['site_wide'] ? 'Entire Site' : implode( ',', $layout['locations'] ), $layout['title'] ) );
+		}
+		WP_CLI::confirm( 'Set these to Draft?', $assoc_args );
+		WP_CLI::success( FLS_Build::park_conflicts() );
+	}
+
+	/**
 	 * Print a run's log.
 	 *
 	 * @param array $result Run result.

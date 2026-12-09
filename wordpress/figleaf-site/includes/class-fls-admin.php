@@ -22,6 +22,7 @@ class FLS_Admin {
 		add_action( 'admin_post_fls_build', array( __CLASS__, 'handle_build' ) );
 		add_action( 'admin_post_fls_remove', array( __CLASS__, 'handle_remove' ) );
 		add_action( 'admin_post_fls_export', array( __CLASS__, 'handle_export' ) );
+		add_action( 'admin_post_fls_park', array( __CLASS__, 'handle_park' ) );
 	}
 
 	/**
@@ -58,6 +59,7 @@ class FLS_Admin {
 				Theme: <?php echo esc_html( wp_get_theme()->get( 'Name' ) ); ?>
 			</p>
 			<?php self::list_items( $problems, true ); ?>
+			<?php self::render_conflicts(); ?>
 			<?php if ( $check['warnings'] ) : ?>
 				<p>Dry run of every step found these:</p>
 				<?php self::list_items( $check['warnings'], false ); ?>
@@ -104,6 +106,7 @@ class FLS_Admin {
 							<?php if ( $row['id'] ) : ?>
 								<a href="<?php echo esc_url( add_query_arg( 'fl_builder', '', $row['url'] ) ); ?>">Open in Beaver Builder</a>
 								<?php echo $row['edited'] ? ' · edited since the build made it' : ''; ?>
+								<?php echo $row['where'] ? ' · shows on: ' . esc_html( 'general:site' === $row['where'] ? 'Entire Site' : $row['where'] ) : ''; ?>
 							<?php else : ?>
 								Not built yet
 							<?php endif; ?>
@@ -132,6 +135,58 @@ class FLS_Admin {
 			</form>
 		</div>
 		<?php
+	}
+
+	/**
+	 * Other Themer headers and footers, with the switch to set them aside.
+	 */
+	private static function render_conflicts() {
+		$conflicts = FLS_Build::themer_conflicts();
+		$parked    = (array) get_option( FLS_Build::PARKED, array() );
+		if ( ! $conflicts && ! $parked ) {
+			return;
+		}
+		?>
+		<h3>Other headers and footers</h3>
+		<?php if ( $conflicts ) : ?>
+			<p>These Beaver Themer layouts weren't made by the build and are published. Only one header and one footer can show on a page, so set these aside for the Fig Leaf ones to show.</p>
+			<table class="widefat striped" style="max-width:900px">
+				<thead><tr><th>Layout</th><th>Type</th><th>Shows on</th></tr></thead>
+				<tbody>
+				<?php foreach ( $conflicts as $layout ) : ?>
+					<tr>
+						<td><a href="<?php echo esc_url( (string) get_edit_post_link( $layout['id'] ) ); ?>"><?php echo esc_html( $layout['title'] ); ?></a> (ID <?php echo (int) $layout['id']; ?>)</td>
+						<td><?php echo esc_html( ucfirst( $layout['type'] ) ); ?></td>
+						<td><?php echo esc_html( $layout['site_wide'] ? 'Entire Site' : ( $layout['locations'] ? implode( ', ', $layout['locations'] ) : 'Nowhere set' ) ); ?></td>
+					</tr>
+				<?php endforeach; ?>
+				</tbody>
+			</table>
+		<?php endif; ?>
+		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" style="margin-top:8px">
+			<input type="hidden" name="action" value="fls_park" />
+			<?php wp_nonce_field( 'fls_park' ); ?>
+			<?php if ( $conflicts ) : ?>
+				<button class="button button-primary" name="do" value="park">Set other headers and footers to Draft</button>
+			<?php endif; ?>
+			<?php if ( $parked ) : ?>
+				<button class="button" name="do" value="restore">Restore the <?php echo count( $parked ); ?> layouts set to Draft</button>
+			<?php endif; ?>
+		</form>
+		<p class="description">Nothing is deleted. Draft layouts stay under Appearance &gt; Themer Layouts, and Restore (or Remove in section 5) publishes them again.</p>
+		<?php
+	}
+
+	/**
+	 * Set other headers and footers to Draft, or restore them.
+	 */
+	public static function handle_park() {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( 'Not allowed.' );
+		}
+		check_admin_referer( 'fls_park' );
+		$do = isset( $_POST['do'] ) ? sanitize_key( wp_unslash( $_POST['do'] ) ) : '';
+		self::back( 'restore' === $do ? FLS_Build::restore_parked() : FLS_Build::park_conflicts() );
 	}
 
 	/**

@@ -104,6 +104,11 @@ class FLS_Build {
 		if ( 'figleaf-bb-child' !== get_stylesheet() ) {
 			$problems[] = 'The Fig Leaf child theme is not the active theme (Appearance > Themes). The build still runs, but pages won\'t look right.';
 		}
+		foreach ( self::themer_conflicts() as $layout ) {
+			if ( $layout['site_wide'] ) {
+				$problems[] = 'Another ' . $layout['type'] . ' layout, "' . $layout['title'] . '" (ID ' . $layout['id'] . '), is published for the entire site. Beaver Themer may show it instead of the Fig Leaf ' . $layout['type'] . '. Use "Set other headers and footers to Draft" below.';
+			}
+		}
 		return $problems;
 	}
 
@@ -542,6 +547,14 @@ class FLS_Build {
 			$menus,
 			$meta
 		);
+		if ( ! $this->dry_run ) {
+			foreach ( self::themer_conflicts() as $layout ) {
+				if ( $layout['type'] === $which ) {
+					$this->warnings[] = 'Another ' . $which . ', "' . $layout['title'] . '", is still published' . ( $layout['site_wide'] ? ' for the entire site' : '' ) . '. If the Fig Leaf ' . $which . ' doesn\'t show, set it to Draft (section 1).';
+				}
+			}
+			self::clear_caches();
+		}
 	}
 
 	/**
@@ -606,6 +619,111 @@ class FLS_Build {
 		}
 	}
 
+	/* ---- Other site-wide headers and footers ----------------------------------- */
+
+	const PARKED = 'fls_parked_layouts';
+
+	/**
+	 * Published Themer headers and footers the build did not make. If one of
+	 * them is set to show on the whole site, it competes with the Fig Leaf
+	 * header or footer and Beaver Themer may show it instead.
+	 *
+	 * @return array<int, array{id:int, title:string, type:string, locations:string[], site_wide:bool}>
+	 */
+	public static function themer_conflicts() {
+		if ( ! post_type_exists( 'fl-theme-layout' ) ) {
+			return array();
+		}
+		$out = array();
+		$ids = get_posts(
+			array(
+				'post_type'      => 'fl-theme-layout',
+				'post_status'    => 'publish',
+				'posts_per_page' => -1,
+				'fields'         => 'ids',
+			)
+		);
+		foreach ( $ids as $id ) {
+			$type = (string) get_post_meta( $id, '_fl_theme_layout_type', true );
+			if ( ! in_array( $type, array( 'header', 'footer' ), true ) || get_post_meta( $id, self::KEY, true ) ) {
+				continue;
+			}
+			$locations = (array) get_post_meta( $id, '_fl_theme_builder_locations', true );
+			$out[]     = array(
+				'id'        => (int) $id,
+				'title'     => (string) get_the_title( $id ),
+				'type'      => $type,
+				'locations' => array_values( array_filter( array_map( 'strval', $locations ) ) ),
+				'site_wide' => in_array( 'general:site', $locations, true ),
+			);
+		}
+		return $out;
+	}
+
+	/**
+	 * Set the other headers and footers to Draft, remembering them so that
+	 * restore_parked() (and Remove) can publish them again.
+	 *
+	 * @return string Message.
+	 */
+	public static function park_conflicts() {
+		$parked = (array) get_option( self::PARKED, array() );
+		$names  = array();
+		foreach ( self::themer_conflicts() as $layout ) {
+			$result = wp_update_post(
+				array(
+					'ID'          => $layout['id'],
+					'post_status' => 'draft',
+				),
+				true
+			);
+			if ( ! is_wp_error( $result ) ) {
+				$parked[] = $layout['id'];
+				$names[]  = '"' . $layout['title'] . '"';
+			}
+		}
+		update_option( self::PARKED, array_values( array_unique( array_map( 'intval', $parked ) ) ), false );
+		self::clear_caches();
+		return $names ? 'Set to Draft: ' . implode( ', ', $names ) . '. "Restore" publishes them again.' : 'There were no other published headers or footers.';
+	}
+
+	/**
+	 * Publish again the layouts park_conflicts() set to Draft.
+	 *
+	 * @return string Message.
+	 */
+	public static function restore_parked() {
+		$count = 0;
+		foreach ( (array) get_option( self::PARKED, array() ) as $id ) {
+			if ( 'draft' === get_post_status( $id ) && ! is_wp_error(
+				wp_update_post(
+					array(
+						'ID'          => (int) $id,
+						'post_status' => 'publish',
+					),
+					true
+				)
+			) ) {
+				++$count;
+			}
+		}
+		delete_option( self::PARKED );
+		self::clear_caches();
+		return sprintf( 'Published %d header and footer layouts again.', $count );
+	}
+
+	/**
+	 * Clear Beaver Builder's and SiteGround's caches so changes show at once.
+	 */
+	public static function clear_caches() {
+		if ( method_exists( 'FLBuilderModel', 'delete_asset_cache_for_all_posts' ) ) {
+			FLBuilderModel::delete_asset_cache_for_all_posts();
+		}
+		if ( function_exists( 'sg_cachepress_purge_cache' ) ) {
+			sg_cachepress_purge_cache();
+		}
+	}
+
 	/* ---- Status and removal ------------------------------------------------------ */
 
 	/**
@@ -626,6 +744,7 @@ class FLS_Build {
 				'id'     => $id,
 				'edited' => $id && (string) get_post_meta( $id, self::PRINT, true ) !== FLS_Layout::fingerprint( $id ),
 				'url'    => $id ? (string) get_permalink( $id ) : '',
+				'where'  => $id && 'fl-theme-layout' === $type ? implode( ', ', array_map( 'strval', (array) get_post_meta( $id, '_fl_theme_builder_locations', true ) ) ) : '',
 			);
 		}
 		return $out;
@@ -682,8 +801,9 @@ class FLS_Build {
 				++$counts['menus'];
 			}
 		}
+		$restored = get_option( self::PARKED ) ? ' ' . self::restore_parked() : '';
 		delete_option( self::STATE );
 		delete_option( 'fls_build_last_run' );
-		return sprintf( 'Removed %d layouts and pages, %d images and %d menus.', $counts['posts'], $counts['images'], $counts['menus'] );
+		return sprintf( 'Removed %d layouts and pages, %d images and %d menus.', $counts['posts'], $counts['images'], $counts['menus'] ) . $restored;
 	}
 }
