@@ -15,6 +15,10 @@ Write each release in the changelog below.
 
 ## Changelog
 
+### Child theme 2.0.3 (staging, 9 December 2026)
+
+- Inside the Beaver Builder editor, the coverage cards squeezed their text to one letter per line (the front end was fine). While editing, Beaver Builder writes each column's width (50%) into the column itself, which overrode the theme's grid sizing. The theme's column width now wins in the editor too. Reproduced and checked in a throwaway WordPress sandbox with Beaver Builder; the front end is unchanged.
+
 ### Child theme 2.0.2 (staging, 9 December 2026)
 
 - Editing the homepage in Beaver Builder no longer changes its look. Beaver Builder 2.12 prints Heading, Text Editor, Photo and Button modules in a newer, shorter markup once they are saved in the editor (the module is the heading itself, with no wrapper). The theme's styles only matched the older markup, so after a save the section titles fell back to plain body text, and the cards and review boxes lost their spacing and layout. The styles now work with both markups, in the homepage sections, header and footer.

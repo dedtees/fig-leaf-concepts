@@ -60,7 +60,9 @@
 }
 .hs-section :is(.fl-row-content, .fl-col-group, .fl-col, .fl-col-content, .fl-module, .fl-module-content)::before,
 .hs-section :is(.fl-row-content, .fl-col-group, .fl-col, .fl-col-content, .fl-module, .fl-module-content)::after { content: none; }
-.fl-builder-content .hs-section .fl-col { float: none; width: auto; margin-left: 0; margin-right: 0; }
+/* the section grids size the columns. !important because the Beaver Builder
+   editor writes each column's width into its style attribute while editing */
+.fl-builder-content .hs-section .fl-col { float: none; width: auto !important; margin-left: 0; margin-right: 0; }
 .fl-builder-content .hs-section .fl-col.fl-col-small { max-width: none; }
 .hs-section .fl-col-content { display: block; }
 /* Beaver Builder prints modules two ways. Modules saved before the editor's

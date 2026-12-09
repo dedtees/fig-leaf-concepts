@@ -17,7 +17,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'FIGLEAF_CHILD_VERSION', '2.0.2' );
+define( 'FIGLEAF_CHILD_VERSION', '2.0.3' );
 
 /**
  * Enqueue the brand fonts, the approved styles and the front-end script.
