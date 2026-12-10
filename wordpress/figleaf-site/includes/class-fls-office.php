@@ -127,6 +127,18 @@ class FLS_Office {
 	}
 
 	/**
+	 * The claims page's full address, from Settings > Fig Leaf Office. The
+	 * office badge and bell link here when the office is closed.
+	 *
+	 * @return string
+	 */
+	public static function claims_url() {
+		$o    = self::get();
+		$path = isset( $o['claims_url'] ) && '' !== $o['claims_url'] ? $o['claims_url'] : '/carriers/';
+		return 0 === strpos( $path, '/' ) ? home_url( $path ) : $path;
+	}
+
+	/**
 	 * Point "#get-a-quote" links at the quote page and "#call" links at the office
 	 * phone, so both are set in one place.
 	 *
@@ -230,6 +242,7 @@ class FLS_Office {
 			'links'              => array(),
 			'email'              => 'quotes@figleafagency.com',
 			'quote_url'          => '/crq-form/',
+			'claims_url'         => '/carriers/',
 			'timezone'           => 'America/New_York',
 			'hours'              => $hours,
 			'after_hours_phones' => 0,
@@ -350,11 +363,8 @@ class FLS_Office {
 			$out[ $key ] = isset( $in[ $key ] ) ? sanitize_text_field( $in[ $key ] ) : '';
 		}
 		$out['email']     = isset( $in['email'] ) ? sanitize_email( $in['email'] ) : '';
-		$quote            = isset( $in['quote_url'] ) ? trim( (string) $in['quote_url'] ) : '';
-		$out['quote_url'] = 0 === strpos( $quote, '/' ) ? '/' . ltrim( sanitize_text_field( $quote ), '/' ) : esc_url_raw( $quote );
-		if ( '' === $out['quote_url'] ) {
-			$out['quote_url'] = '/crq-form/';
-		}
+		$out['quote_url']  = self::page_address( isset( $in['quote_url'] ) ? $in['quote_url'] : '', '/crq-form/' );
+		$out['claims_url'] = self::page_address( isset( $in['claims_url'] ) ? $in['claims_url'] : '', '/carriers/' );
 		$out['map_url'] = isset( $in['map_url'] ) ? esc_url_raw( $in['map_url'] ) : '';
 		$out['links']   = array();
 		foreach ( array_keys( self::link_keys() ) as $key ) {
@@ -418,6 +428,27 @@ class FLS_Office {
 	}
 
 	/**
+	 * A page setting: a path on this site ("/carriers/", or "carriers/" without
+	 * the first slash) or a full address. Empty or invalid gives the default.
+	 *
+	 * @param mixed  $value    Input.
+	 * @param string $fallback Default path.
+	 * @return string
+	 */
+	private static function page_address( $value, $fallback ) {
+		$value = trim( (string) $value );
+		if ( '' === $value ) {
+			return $fallback;
+		}
+		if ( ! preg_match( '#^[a-z][a-z0-9+.-]*://#i', $value ) ) {
+			$path = '/' . ltrim( sanitize_text_field( $value ), '/' );
+			return '/' === $path ? $fallback : $path;
+		}
+		$url = esc_url_raw( $value, array( 'http', 'https' ) );
+		return '' !== $url ? $url : $fallback;
+	}
+
+	/**
 	 * Accept HH:MM only.
 	 *
 	 * @param string $value Input.
@@ -462,6 +493,7 @@ class FLS_Office {
 					self::text_row( 'Map link (Google Maps)', $n . '[map_url]', $o['map_url'], 'url', 'Leave empty until the agency confirms its Google Maps link; the address then shows without a link.' );
 					self::text_row( 'Email', $n . '[email]', $o['email'], 'email' );
 					self::text_row( 'Quote page', $n . '[quote_url]', $o['quote_url'], 'text', 'Where every Get a Quote button and #get-a-quote link goes: a path on this site such as /crq-form/, or a full address.' );
+					self::text_row( 'Claims page', $n . '[claims_url]', $o['claims_url'], 'text', 'Where the "Need to file a claim?" link goes when the office is closed: a path on this site such as /carriers/, or a full address.' );
 					?>
 				</table>
 
@@ -802,6 +834,7 @@ class FLS_Office {
 			'announcements'     => $news,
 			'homeUrl'           => home_url( '/' ),
 			'quoteUrl'          => self::quote_url(),
+			'claimsUrl'         => self::claims_url(),
 			// Only signed-in staff may preview the badge with ?office=.
 			'canPreview'        => is_user_logged_in() && current_user_can( 'edit_posts' ),
 		);

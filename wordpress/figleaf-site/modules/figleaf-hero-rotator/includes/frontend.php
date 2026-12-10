@@ -13,7 +13,22 @@
 
 defined( 'ABSPATH' ) || exit;
 
-$flt_items   = is_array( $settings->items ) ? array_values( array_filter( $settings->items, 'is_object' ) ) : array();
+// Every item gets every field, so a half-filled item can't cause PHP
+// warnings. An item without a headline word is left out until it has one:
+// "We cover your" with nothing after it would read as a mistake.
+$flt_items = array();
+foreach ( is_array( $settings->items ) ? $settings->items : array() as $flt_raw ) {
+	if ( ! is_object( $flt_raw ) ) {
+		continue;
+	}
+	foreach ( array( 'word', 'label', 'key', 'photo', 'card_title', 'card_text', 'link_text', 'link' ) as $flt_field ) {
+		$flt_raw->$flt_field = isset( $flt_raw->$flt_field ) && is_scalar( $flt_raw->$flt_field ) ? (string) $flt_raw->$flt_field : '';
+	}
+	if ( '' !== rtrim( trim( $flt_raw->word ), '.' ) ) {
+		$flt_items[] = $flt_raw;
+	}
+}
+unset( $flt_raw, $flt_field );
 $flt_seconds = is_numeric( $settings->seconds ) ? (float) $settings->seconds : 3.6;
 $flt_resume  = is_numeric( $settings->resume_after ) ? (float) $settings->resume_after : 2.5;
 $flt_title   = 'hero-title-' . $module->node;
@@ -23,7 +38,7 @@ $flt_alts    = array();
 
 foreach ( $flt_items as $flt_i => $flt_item ) {
 	$flt_item->key       = FLS_Hero_Rotator_Module::scene_key( $flt_item, $flt_i );
-	$flt_word            = rtrim( trim( (string) $flt_item->word ), '.' );
+	$flt_word            = rtrim( trim( $flt_item->word ), '.' );
 	$flt_spoken[]        = trim( $flt_prefix . ' ' . $flt_word );
 	$flt_item->alt       = ! empty( $flt_item->photo ) ? (string) get_post_meta( (int) $flt_item->photo, '_wp_attachment_image_alt', true ) : '';
 	$flt_alts[]          = $flt_item->alt;
@@ -35,8 +50,10 @@ $flt_sentence = $flt_spoken;
 if ( count( $flt_sentence ) > 1 ) {
 	$flt_last     = array_pop( $flt_sentence );
 	$flt_sentence = implode( ', ', $flt_sentence ) . ' and ' . $flt_last . '.';
+} elseif ( $flt_sentence ) {
+	$flt_sentence = $flt_sentence[0] . '.';
 } else {
-	$flt_sentence = implode( '', $flt_sentence ) . '.';
+	$flt_sentence = '';
 }
 $flt_group_label = $settings->scene_label ? $settings->scene_label : implode( ', ', array_filter( $flt_alts ) );
 ?>

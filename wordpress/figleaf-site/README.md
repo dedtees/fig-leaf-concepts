@@ -2,7 +2,7 @@
 
 Site features that must survive a theme change, plus the reproducible build.
 
-- **Settings > Fig Leaf Office**: phone, fax, address, email, opening hours, closed dates, temporary overrides and announcements. Everything on the site reads from here.
+- **Settings > Fig Leaf Office**: phone, fax, address, email, quote page, claims page, opening hours, closed dates, temporary overrides and announcements. Everything on the site reads from here.
   Shortcodes: `[figleaf_phone]`, `[figleaf_fax]`, `[figleaf_address]`, `[figleaf_email]`, `[figleaf_year]`.
 - **Beaver Builder modules** (under "Fig Leaf" in the module list):
   - *Office status*: open/closed line, holiday notices and the announcements bell. It reads the office settings.

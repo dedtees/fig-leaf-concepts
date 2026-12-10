@@ -15,6 +15,12 @@ Write each release in the changelog below.
 
 ## Changelog
 
+### Fig Leaf Site 2.1.2 (staging, 10 December 2026)
+
+- New **Claims page** setting in Settings > Fig Leaf Office. The "Need to file a claim?" link that the office badge and bell show when the office is closed used to be fixed to /carriers/; it now goes wherever this setting says (default /carriers/, so nothing changes until someone edits it). The Quote page and Claims page settings also accept a path typed without its first slash.
+- Hero rotator: an item with no headline word no longer causes PHP warnings. It is left out of the rotation until it has a word, and a half-filled item (one missing a label or card text) renders without warnings.
+- Checked: PHP syntax, a render test of the hero with empty and half-filled items (no warnings), the claims setting with a path, a path without its slash, a full address and an empty value, and the stand-in layout check at 1280 (unchanged).
+
 ### Child theme 2.0.3 (staging, 9 December 2026)
 
 - Inside the Beaver Builder editor, the coverage cards squeezed their text to one letter per line (the front end was fine). While editing, Beaver Builder writes each column's width (50%) into the column itself, which overrode the theme's grid sizing. The theme's column width now wins in the editor too. Reproduced and checked in a throwaway WordPress sandbox with Beaver Builder; the front end is unchanged.

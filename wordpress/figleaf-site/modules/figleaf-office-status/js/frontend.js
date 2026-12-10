@@ -190,7 +190,7 @@
         id: 'status-' + s.state + '-' + (s.note || '') + '-' + today, tone: s.state,
         icon: s.state === 'phones' ? (/snow/i.test(s.note || '') ? 'snow' : 'phone') : 'closed',
         when: 'Today', title: parts[0] + '.', html: parts.slice(1).join('. '),
-        linkText: s.state === 'phones' ? 'Need to file a claim?' : 'Claims: call your carrier', link: 'carriers/'
+        linkText: s.state === 'phones' ? 'Need to file a claim?' : 'Claims: call your carrier', link: cfg.claimsUrl || 'carriers/'
       });
     }
     // 2. holidays in the next few days
