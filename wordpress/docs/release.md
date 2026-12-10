@@ -17,7 +17,7 @@ Write each release in the changelog below.
 
 ### Fig Leaf Site 2.1.2 (staging, 10 December 2026)
 
-- New **Claims page** setting in Settings > Fig Leaf Office. The "Need to file a claim?" link that the office badge and bell show when the office is closed used to be fixed to /carriers/; it now goes wherever this setting says (default /carriers/, so nothing changes until someone edits it). The Quote page and Claims page settings also accept a path typed without its first slash.
+- New **Claims page** setting in Settings > Fig Leaf Office. The "Need to file a claim?" link in the announcements bell on snow days and other closures used to be fixed to /carriers/; it now goes wherever this setting says (default /carriers/, so nothing changes until someone edits it). The Quote page and Claims page settings also accept a path typed without its first slash.
 - Hero rotator: an item with no headline word no longer causes PHP warnings. It is left out of the rotation until it has a word, and a half-filled item (one missing a label or card text) renders without warnings.
 - Checked: PHP syntax, a render test of the hero with empty and half-filled items (no warnings), the claims setting with a path, a path without its slash, a full address and an empty value, and the stand-in layout check at 1280 (unchanged).
 

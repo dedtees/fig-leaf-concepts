@@ -493,7 +493,7 @@ class FLS_Office {
 					self::text_row( 'Map link (Google Maps)', $n . '[map_url]', $o['map_url'], 'url', 'Leave empty until the agency confirms its Google Maps link; the address then shows without a link.' );
 					self::text_row( 'Email', $n . '[email]', $o['email'], 'email' );
 					self::text_row( 'Quote page', $n . '[quote_url]', $o['quote_url'], 'text', 'Where every Get a Quote button and #get-a-quote link goes: a path on this site such as /crq-form/, or a full address.' );
-					self::text_row( 'Claims page', $n . '[claims_url]', $o['claims_url'], 'text', 'Where the "Need to file a claim?" link goes when the office is closed: a path on this site such as /carriers/, or a full address.' );
+					self::text_row( 'Claims page', $n . '[claims_url]', $o['claims_url'], 'text', 'Where the bell\'s "Need to file a claim?" link goes on snow days and other closures: a path on this site such as /carriers/, or a full address.' );
 					?>
 				</table>
 
