@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Fig Leaf Home Page (one-time setup)
  * Description: Rebuilds the homepage from the approved design, using only stock Beaver Builder rows, columns and modules. Run it once from Tools > Fig Leaf Home Page, then delete this plugin. The page stays.
- * Version:     1.0.0
+ * Version:     1.1.0
  * Requires PHP: 7.4
  * Author:      Fig Leaf
  *
@@ -122,10 +122,12 @@ if ( ! class_exists( 'FLHP_Home_Page' ) ) :
 		 *
 		 * @param bool $publish Publish (true) or keep as Draft / current status.
 		 * @param bool $replace Rebuild the existing homepage.
-		 * @param bool $front   Make it the site's homepage (Settings > Reading).
+		 * @param bool   $front   Make it the site's homepage (Settings > Reading).
+		 * @param string $look    "styled" (approved look, styled by the Fig Leaf
+		 *                        child theme) or "plain" (stock look, no theme).
 		 * @return int|false Page ID.
 		 */
-		public function run( $publish, $replace, $front = false ) {
+		public function run( $publish, $replace, $front = false, $look = 'styled' ) {
 			if ( ! class_exists( 'FLBuilderModel' ) ) {
 				$this->log[] = 'Beaver Builder is not active. Nothing was changed.';
 				return false;
@@ -142,7 +144,13 @@ if ( ! class_exists( 'FLHP_Home_Page' ) ) :
 				return false;
 			}
 
-			$data = $this->layout();
+			$data = 'plain' === $look ? $this->layout() : $this->layout_styled();
+			if ( ! $data ) {
+				return false;
+			}
+			$this->log[] = 'plain' === $look
+				? 'Built the plain look (stock Beaver Builder styling; no theme needed).'
+				: 'Built the approved look. It is styled by the Fig Leaf child theme (2.0.4 or later); with the theme off, the same modules show in a plain style.';
 
 			if ( $existing ) {
 				$id = (int) $existing->ID;
@@ -323,6 +331,200 @@ if ( ! class_exists( 'FLHP_Home_Page' ) ) :
 				$this->log[] = 'Not in the Media Library, so these Photo modules are empty (upload the image, then pick it in Beaver Builder): ' . implode( ', ', $this->missing ) . '.';
 			}
 			return $this->nodes;
+		}
+
+		/* ================================================================== */
+		/* The approved look (styled by the child theme)                      */
+		/* ================================================================== */
+
+		/** @var array|null The approved layout, from layout-styled.json. */
+		private $spec = null;
+
+		/**
+		 * The approved homepage, made of the same stock modules as the
+		 * approved build, each carrying the approved design's class names
+		 * (Advanced > Class) so the Fig Leaf child theme styles them. The
+		 * hero is an HTML module with the approved hero's markup; the child
+		 * theme's hero.css and hero.js make it move.
+		 *
+		 * @return array|false
+		 */
+		private function layout_styled() {
+			$file = __DIR__ . '/layout-styled.json';
+			$spec = file_exists( $file ) ? json_decode( (string) file_get_contents( $file ), true ) : null; // phpcs:ignore WordPress.WP.AlternativeFunctions
+			if ( ! is_array( $spec ) || empty( $spec['rows'] ) ) {
+				$this->log[] = 'layout-styled.json is missing or damaged. Nothing was changed.';
+				return false;
+			}
+			$this->spec  = $spec;
+			$this->nodes = array();
+			$this->pos   = array();
+
+			// 1. Hero.
+			$row = $this->add(
+				'row',
+				null,
+				$this->settings(
+					'row',
+					'',
+					array(
+						'width'         => 'full',
+						'content_width' => 'full',
+						'class'         => 'fls-hero-row',
+						'node_label'    => 'Home 1: hero (edit the words in the HTML module)',
+					)
+				)
+			);
+			$col = $this->col( $this->group( $row ), 100, array() );
+			$this->module(
+				$col,
+				'html',
+				'Hero: words, links and photos',
+				array( 'html' => $this->hero_html( $spec['hero'] ) )
+			);
+
+			// 2 to 7. The sections, as in the approved build.
+			foreach ( $spec['rows'] as $n => $r ) {
+				$settings = $this->resolve( isset( $r['settings'] ) ? $r['settings'] : array() );
+				$settings['node_label'] = 'Home ' . ( $n + 2 ) . ': ' . ( isset( $r['label'] ) ? $r['label'] : '' );
+				$row = $this->add( 'row', null, $this->settings( 'row', '', $settings ) );
+				foreach ( isset( $r['groups'] ) ? $r['groups'] : array() as $columns ) {
+					$group = $this->group( $row );
+					$size  = count( $columns ) ? floor( 10000 / count( $columns ) ) / 100 : 100;
+					foreach ( $columns as $c ) {
+						$cs = $this->resolve( isset( $c['settings'] ) ? $c['settings'] : array() );
+						$id = $this->col( $group, isset( $c['size'] ) ? (float) $c['size'] : $size, $cs );
+						foreach ( isset( $c['modules'] ) ? $c['modules'] : array() as $m ) {
+							$ms    = $this->resolve( isset( $m['settings'] ) ? $m['settings'] : array() );
+							$label = isset( $m['label'] ) ? $m['label'] : ( isset( $ms['heading'] ) ? $ms['heading'] : ( isset( $ms['class'] ) ? $ms['class'] : $m['type'] ) );
+							$this->module( $id, $m['type'], wp_strip_all_tags( (string) $label ), $ms );
+						}
+					}
+				}
+			}
+
+			if ( $this->missing ) {
+				$this->log[] = 'Not in the Media Library, so these Photo modules are empty (upload the image, then pick it in Beaver Builder): ' . implode( ', ', $this->missing ) . '.';
+			}
+			return $this->nodes;
+		}
+
+		/**
+		 * Resolve {{image:key}}, {{image_url:key}}, {{url:/path/}} and
+		 * {{asset:path}} (a file in the Fig Leaf child theme).
+		 *
+		 * @param mixed $v Value.
+		 * @return mixed
+		 */
+		private function resolve( $v ) {
+			if ( is_array( $v ) ) {
+				return array_map( array( $this, 'resolve' ), $v );
+			}
+			if ( ! is_string( $v ) || false === strpos( $v, '{{' ) ) {
+				return $v;
+			}
+			if ( preg_match( '/^\{\{(image|image_url):([a-z0-9_-]+)\}\}$/i', $v, $m ) ) {
+				$img = $this->spec_image( $m[2] );
+				if ( ! $img ) {
+					return '';
+				}
+				return 'image' === $m[1] ? (string) $img['id'] : $img['url'];
+			}
+			$v = preg_replace_callback(
+				'/\{\{asset:([^}]*)\}\}/',
+				function ( $m ) {
+					return get_theme_root_uri() . '/figleaf-bb-child/' . ltrim( $m[1], '/' );
+				},
+				$v
+			);
+			return preg_replace_callback(
+				'/\{\{url:([^}]*)\}\}/',
+				function ( $m ) {
+					return esc_url( home_url( $m[1] ) );
+				},
+				$v
+			);
+		}
+
+		/**
+		 * An image by its key in layout-styled.json.
+		 *
+		 * @param string $key Key.
+		 * @return array|null id, url
+		 */
+		private function spec_image( $key ) {
+			if ( empty( $this->spec['images'][ $key ]['file'] ) ) {
+				return null;
+			}
+			$i = $this->spec['images'][ $key ];
+			return $this->image( $i['file'], isset( $i['alt'] ) ? $i['alt'] : '' );
+		}
+
+		/**
+		 * The approved hero's markup, with this site's photos and links.
+		 *
+		 * @param array $h Hero settings.
+		 * @return string
+		 */
+		private function hero_html( array $h ) {
+			$links = array(
+				'car'      => self::QUOTE_URL,
+				'home'     => self::QUOTE_URL,
+				'business' => self::BUSINESS_URL,
+				'boat'     => self::QUOTE_URL,
+			);
+			$items  = isset( $h['items'] ) ? $h['items'] : array();
+			$prefix = isset( $h['prefix'] ) ? $h['prefix'] : 'your';
+			$spoken = array();
+			foreach ( $items as $it ) {
+				$spoken[] = $prefix . ' ' . rtrim( $it['word'], '.' );
+			}
+			$last     = array_pop( $spoken );
+			$sentence = ( $spoken ? implode( ', ', $spoken ) . ' and ' : '' ) . $last . '.';
+
+			$o  = '<section class="hero hero--scene hero--stack" aria-labelledby="hero-title">' . "\n";
+			$o .= '<div class="hero__content">' . "\n";
+			$o .= '<h1 class="hero__title" id="hero-title"><span class="hero__eyebrow">' . esc_html( $h['lead'] ) . '</span> ';
+			$o .= '<span class="scene-line" aria-hidden="true">';
+			foreach ( $items as $i => $it ) {
+				$o .= '<span class="scene-word' . ( 0 === $i ? ' is-active' : '' ) . '" data-scene="' . esc_attr( $it['key'] ) . '">' . esc_html( $prefix ) . ' <em>' . esc_html( $it['word'] ) . '</em></span>';
+			}
+			$o .= '</span><span class="visually-hidden">' . esc_html( $sentence ) . '</span></h1>' . "\n";
+			$o .= '<span class="hero__rule" aria-hidden="true"></span>' . "\n";
+			$o .= '<p class="hero__subhead">' . esc_html( $h['subhead'] ) . '</p>' . "\n";
+			$o .= '<div class="hero__actions"><a class="hero__cta" href="' . esc_url( home_url( self::QUOTE_URL ) ) . '">Start My New Quote</a> ';
+			$o .= '<a class="hero__call" href="tel:' . self::PHONE_TEL . '">Call ' . self::PHONE . '</a></div>' . "\n";
+			$o .= '</div>' . "\n";
+			$o .= '<div class="scene hx hx--panels" data-hx data-count="' . count( $items ) . '" data-auto="1" data-auto-ms="3600" data-resume-ms="2500" role="group" aria-label="' . esc_attr( isset( $h['scene_label'] ) ? $h['scene_label'] : '' ) . '">' . "\n";
+			foreach ( $items as $i => $it ) {
+				$num  = sprintf( '%02d', $i + 1 );
+				$img  = $this->spec_image( 'hero-' . $it['key'] );
+				$link = isset( $links[ $it['key'] ] ) ? $links[ $it['key'] ] : '';
+				$o   .= '<div class="hx__item' . ( 0 === $i ? ' is-active' : '' ) . '" data-scene="' . esc_attr( $it['key'] ) . '">';
+				if ( $img ) {
+					$o .= wp_get_attachment_image(
+						$img['id'],
+						'full',
+						false,
+						array(
+							'class'    => 'hx__img',
+							'decoding' => 'async',
+							'loading'  => 0 === $i ? 'eager' : 'lazy',
+							'sizes'    => '(max-width: 760px) 100vw, 50vw',
+						)
+					);
+				}
+				$o .= '<span class="hx__tag" aria-hidden="true"><span class="hx__num">' . $num . '</span><span class="hx__label">' . esc_html( $it['label'] ) . '</span></span>';
+				$o .= '<button class="hx__hit" type="button" aria-pressed="' . ( 0 === $i ? 'true' : 'false' ) . '" aria-controls="hx-' . esc_attr( $it['key'] ) . '"><span class="visually-hidden">' . esc_html( $it['card_title'] ) . '</span></button>';
+				$o .= '<div class="hx__body" id="hx-' . esc_attr( $it['key'] ) . '"><span class="hx__num" aria-hidden="true">' . $num . '</span>';
+				$o .= '<p class="hx__title">' . esc_html( $it['card_title'] ) . '</p><p class="hx__text">' . esc_html( $it['card_text'] ) . '</p>';
+				$o .= $link
+					? '<a class="hx__link" href="' . esc_url( home_url( $link ) ) . '">' . esc_html( $it['link_text'] ) . ' <span aria-hidden="true">&rarr;</span></a>'
+					: '<span class="hx__link fls-link-pending">' . esc_html( $it['link_text'] ) . ' <span aria-hidden="true">&rarr;</span></span>';
+				$o .= '</div><span class="hx__bar" aria-hidden="true"></span></div>' . "\n";
+			}
+			$o .= '</div>' . "\n" . '</section>';
+			return $o;
 		}
 
 		/* ---- 1. Hero ------------------------------------------------------ */
@@ -1597,7 +1799,7 @@ if ( ! class_exists( 'FLHP_Home_Page' ) ) :
 			if ( isset( $_POST['flhp_restore'] ) ) {
 				$job->restore();
 			} else {
-				$job->run( ! empty( $_POST['flhp_publish'] ), ! empty( $_POST['flhp_replace'] ), ! empty( $_POST['flhp_front'] ) );
+				$job->run( ! empty( $_POST['flhp_publish'] ), ! empty( $_POST['flhp_replace'] ), ! empty( $_POST['flhp_front'] ), isset( $_POST['flhp_look'] ) && 'plain' === $_POST['flhp_look'] ? 'plain' : 'styled' );
 			}
 			set_transient( 'flhp_log_' . get_current_user_id(), $job->log, 300 );
 			wp_safe_redirect( admin_url( 'tools.php?page=flhp&done=1' ) );
@@ -1641,6 +1843,10 @@ if ( ! class_exists( 'FLHP_Home_Page' ) ) :
 				<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 					<?php wp_nonce_field( 'flhp' ); ?>
 					<input type="hidden" name="action" value="flhp">
+					<fieldset style="margin:1em 0"><legend><strong>Look</strong></legend>
+						<p><label><input type="radio" name="flhp_look" value="styled" checked> Approved look: stock modules carrying the approved design's class names, styled by the Fig Leaf child theme (2.0.4 or later)</label></p>
+						<p><label><input type="radio" name="flhp_look" value="plain"> Plain: stock modules with Beaver Builder's own settings only (looks the same with or without the child theme)</label></p>
+					</fieldset>
 					<p><label><input type="checkbox" name="flhp_publish" value="1"> Publish it (otherwise a new page is saved as a Draft, and an existing page keeps its status)</label></p>
 					<?php if ( $page ) : ?>
 						<p><label><input type="checkbox" name="flhp_replace" value="1"> Rebuild the existing homepage (its current layout is kept and can be restored)</label></p>
@@ -1688,7 +1894,7 @@ if ( flhp_is_eval_file() ) {
 	if ( in_array( 'restore', $flhp_args, true ) ) {
 		$flhp_job->restore();
 	} else {
-		$flhp_job->run( in_array( 'publish', $flhp_args, true ), in_array( 'replace', $flhp_args, true ), in_array( 'front', $flhp_args, true ) );
+		$flhp_job->run( in_array( 'publish', $flhp_args, true ), in_array( 'replace', $flhp_args, true ), in_array( 'front', $flhp_args, true ), in_array( 'plain', $flhp_args, true ) ? 'plain' : 'styled' );
 	}
 	foreach ( $flhp_job->log as $flhp_line ) {
 		if ( class_exists( 'WP_CLI' ) ) {

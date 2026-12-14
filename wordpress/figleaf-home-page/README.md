@@ -1,5 +1,27 @@
 # Homepage: populate script (native Beaver Builder)
 
+## Version 1.1: two looks
+
+Tools > Fig Leaf Home Page now asks which look to build:
+
+- **Approved look** (default). The same stock modules as the approved build, each
+  carrying the approved design's class names (Advanced > Class). The Fig Leaf child
+  theme **2.0.4 or later** styles them, so with the theme on the page matches the
+  approved homepage, including the hero's photo panels and rotating word. The hero
+  is one HTML module holding the approved hero markup; edit its words there. With
+  the theme off, the same modules show in a plain style.
+- **Plain**. Version 1.0's layout: stock modules styled with Beaver Builder's own
+  settings only. It looks the same with or without the child theme.
+
+You can rebuild as often as you like. The Restore button always puts back the
+layout from before the first rebuild.
+
+To see the site without the child theme, without switching themes: Appearance >
+Themes > Beaver Builder Theme > **Live Preview**, then close it without
+activating.
+
+WP-CLI: add `plain` for the plain look, e.g. `wp eval-file figleaf-home-page.php publish replace plain`.
+
 `figleaf-home-page.php` rebuilds the homepage from the approved design using only
 stock Beaver Builder rows, columns and modules: Heading, Text Editor, Button, Photo,
 Icon, Number Counter and Box. It uses no Fig Leaf shortcodes, no CSS classes, and

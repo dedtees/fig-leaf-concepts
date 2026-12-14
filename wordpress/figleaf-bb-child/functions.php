@@ -9,6 +9,7 @@
  * - css/site.css  header, utility bar, menus, footer, floating actions
  * - css/home.css  homepage sections (classes set on Beaver Builder rows,
  *                 columns and modules under Advanced > Class)
+ * - css/hero.css, js/hero.js  the homepage hero (photo panels, rotating word)
  * - js/site.js    animated icons, parallax, photo fade, video, reveal,
  *                 translate panel, floating actions (no jQuery)
  *
@@ -17,7 +18,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'FIGLEAF_CHILD_VERSION', '2.0.3' );
+define( 'FIGLEAF_CHILD_VERSION', '2.0.4' );
 
 /**
  * Enqueue the brand fonts, the approved styles and the front-end script.
@@ -27,6 +28,18 @@ function figleaf_child_enqueue() {
 	wp_enqueue_style( 'figleaf-fonts', $dir . '/css/fonts.css', array(), FIGLEAF_CHILD_VERSION );
 	wp_enqueue_style( 'figleaf-site', $dir . '/css/site.css', array( 'figleaf-fonts' ), FIGLEAF_CHILD_VERSION );
 	wp_enqueue_style( 'figleaf-home', $dir . '/css/home.css', array( 'figleaf-site' ), FIGLEAF_CHILD_VERSION );
+	// The homepage hero (an HTML module holding the approved hero markup).
+	wp_enqueue_style( 'figleaf-hero', $dir . '/css/hero.css', array( 'figleaf-home' ), FIGLEAF_CHILD_VERSION );
+	wp_enqueue_script(
+		'figleaf-hero',
+		$dir . '/js/hero.js',
+		array(),
+		FIGLEAF_CHILD_VERSION,
+		array(
+			'in_footer' => true,
+			'strategy'  => 'defer',
+		)
+	);
 	wp_enqueue_script(
 		'figleaf-site',
 		$dir . '/js/site.js',

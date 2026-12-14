@@ -1,0 +1,1083 @@
+{
+ "hero": {
+  "lead": "We cover",
+  "prefix": "your",
+  "subhead": "Your car, your home, your business, your boat. We find the right coverage at the best value, then walk you through every line of it, so nothing stays hidden.",
+  "scene_label": "A car on a mountain road at sunset, a house lit up at dusk, a brick shopfront and a boat on the water at sunset",
+  "items": [
+   {
+    "word": "car.",
+    "key": "car",
+    "label": "Auto",
+    "photo": "{{image:hero-car}}",
+    "photo_src": "{{image_url:hero-car}}",
+    "card_title": "Auto insurance",
+    "card_text": "Liability, collision and comprehensive, compared across our carriers.",
+    "link_text": "Start a car insurance quote",
+    "link": "{{url:/crq-form/}}"
+   },
+   {
+    "word": "home.",
+    "key": "home",
+    "label": "Home",
+    "photo": "{{image:hero-home}}",
+    "photo_src": "{{image_url:hero-home}}",
+    "card_title": "Homeowners insurance",
+    "card_text": "Your house, your belongings and your liability, explained line by line.",
+    "link_text": "Start a home insurance quote",
+    "link": "{{url:/crq-form/}}"
+   },
+   {
+    "word": "business.",
+    "key": "business",
+    "label": "Business",
+    "photo": "{{image:hero-business}}",
+    "photo_src": "{{image_url:hero-business}}",
+    "card_title": "Business insurance",
+    "card_text": "Liability, property, commercial auto and workers comp for local businesses.",
+    "link_text": "See business coverage",
+    "link": ""
+   },
+   {
+    "word": "boat.",
+    "key": "boat",
+    "label": "Boat",
+    "photo": "{{image:hero-boat}}",
+    "photo_src": "{{image_url:hero-boat}}",
+    "card_title": "Boat insurance",
+    "card_text": "Hull, liability and on-the-water coverage for weekends on the bay.",
+    "link_text": "Ask about boat coverage",
+    "link": "#quote"
+   }
+  ],
+  "cta_text": "Start My New Quote",
+  "cta_link": "{{url:/crq-form/}}",
+  "call_text": "",
+  "call_link": "#call",
+  "animate": "yes",
+  "seconds": "3.6",
+  "resume_after": "2.5"
+ },
+ "hero_row": {
+  "width": "full",
+  "content_width": "full",
+  "class": "fls-hero-row"
+ },
+ "rows": [
+  {
+   "label": "Every policy you need",
+   "settings": {
+    "width": "full",
+    "content_width": "fixed",
+    "class": "hs-section hs-coverage fl-grid-host c11-leaves-host",
+    "id": "coverage"
+   },
+   "groups": [
+    [
+     {
+      "modules": [
+       {
+        "type": "numbers",
+        "settings": {
+         "layout": "default",
+         "number_type": "standard",
+         "number": "20",
+         "number_suffix": "+",
+         "after_number_text": "Years serving New Jersey families and businesses",
+         "class": "hs-stat"
+        }
+       },
+       {
+        "type": "numbers",
+        "settings": {
+         "layout": "default",
+         "number_type": "standard",
+         "number": "1000",
+         "number_suffix": "s",
+         "after_number_text": "Happy clients across personal and commercial lines",
+         "class": "hs-stat"
+        }
+       },
+       {
+        "type": "numbers",
+        "settings": {
+         "layout": "default",
+         "number_type": "standard",
+         "number": "5",
+         "number_suffix": "",
+         "after_number_text": "Five star rated across 140+ Google reviews",
+         "class": "hs-stat hs-stat--stars"
+        }
+       }
+      ],
+      "settings": {
+       "class": "hs-stats hs-reveal"
+      }
+     }
+    ],
+    [
+     {
+      "modules": [
+       {
+        "type": "heading",
+        "settings": {
+         "heading": "Every policy you need",
+         "tag": "h2",
+         "class": "hs-split__title"
+        }
+       },
+       {
+        "type": "rich-text",
+        "settings": {
+         "text": "<p>Coverage for the things that matter most, from your home and vehicle to your assets and financial future. See all <a href=\"{{url:/auto-insurance/}}\">Personal</a> and <a href=\"{{url:/commercial-auto-insurance/}}\">Business</a> insurance policies.</p>",
+         "class": "hs-split__text"
+        }
+       }
+      ],
+      "settings": {
+       "class": "hs-split hs-reveal"
+      }
+     }
+    ],
+    [
+     {
+      "modules": [
+       {
+        "type": "photo",
+        "label": "icon-car",
+        "settings": {
+         "photo_source": "url",
+         "photo_url": "{{asset:images/icons/car.svg}}",
+         "class": "hs-line__icon fls-anim-icon",
+         "align": "left"
+        }
+       },
+       {
+        "type": "heading",
+        "settings": {
+         "heading": "Auto Insurance",
+         "tag": "h3",
+         "class": "hs-line__title"
+        }
+       },
+       {
+        "type": "rich-text",
+        "settings": {
+         "text": "<p>Protect yourself, your passengers and your vehicle from accidents, damage and the unexpected.</p><p><a class=\"hs-more\" href=\"{{url:/auto-insurance/}}\">Learn more<span class=\"visually-hidden\"> about auto insurance</span></a></p>",
+         "class": "hs-line__body"
+        }
+       }
+      ],
+      "settings": {
+       "class": "hs-line hs-reveal"
+      }
+     },
+     {
+      "modules": [
+       {
+        "type": "photo",
+        "label": "icon-home",
+        "settings": {
+         "photo_source": "url",
+         "photo_url": "{{asset:images/icons/home.svg}}",
+         "class": "hs-line__icon fls-anim-icon",
+         "align": "left"
+        }
+       },
+       {
+        "type": "heading",
+        "settings": {
+         "heading": "Home Insurance",
+         "tag": "h3",
+         "class": "hs-line__title"
+        }
+       },
+       {
+        "type": "rich-text",
+        "settings": {
+         "text": "<p>Protect your home, belongings and property from damage, theft, accidents and liability.</p><p><a class=\"hs-more\" href=\"{{url:/homeowners-insurance/}}\">Learn more<span class=\"visually-hidden\"> about home insurance</span></a></p>",
+         "class": "hs-line__body"
+        }
+       }
+      ],
+      "settings": {
+       "class": "hs-line hs-reveal"
+      }
+     },
+     {
+      "modules": [
+       {
+        "type": "photo",
+        "label": "icon-boat",
+        "settings": {
+         "photo_source": "url",
+         "photo_url": "{{asset:images/icons/boat.svg}}",
+         "class": "hs-line__icon fls-anim-icon",
+         "align": "left"
+        }
+       },
+       {
+        "type": "heading",
+        "settings": {
+         "heading": "Boat Insurance",
+         "tag": "h3",
+         "class": "hs-line__title"
+        }
+       },
+       {
+        "type": "rich-text",
+        "settings": {
+         "text": "<p>Protect your boat, passengers and yourself with coverage for damage, accidents, liability and more.</p><p><a class=\"hs-more\" href=\"{{url:/boat-insurance/}}\">Learn more<span class=\"visually-hidden\"> about boat insurance</span></a></p>",
+         "class": "hs-line__body"
+        }
+       }
+      ],
+      "settings": {
+       "class": "hs-line hs-reveal"
+      }
+     },
+     {
+      "modules": [
+       {
+        "type": "photo",
+        "label": "icon-umbrella",
+        "settings": {
+         "photo_source": "url",
+         "photo_url": "{{asset:images/icons/umbrella.svg}}",
+         "class": "hs-line__icon fls-anim-icon",
+         "align": "left"
+        }
+       },
+       {
+        "type": "heading",
+        "settings": {
+         "heading": "Personal Umbrella",
+         "tag": "h3",
+         "class": "hs-line__title"
+        }
+       },
+       {
+        "type": "rich-text",
+        "settings": {
+         "text": "<p>Protect your assets and future earnings with extra liability coverage when you need it most.</p><p><a class=\"hs-more\" href=\"{{url:/personal-umbrella-insurance/}}\">Learn more<span class=\"visually-hidden\"> about personal umbrella insurance</span></a></p>",
+         "class": "hs-line__body"
+        }
+       }
+      ],
+      "settings": {
+       "class": "hs-line hs-reveal"
+      }
+     }
+    ]
+   ],
+   "save_as": "Coverage with stats"
+  },
+  {
+   "label": "Bundle",
+   "settings": {
+    "width": "full",
+    "content_width": "fixed",
+    "class": "hs-section hs-bundle fl-grid-host",
+    "id": "quote"
+   },
+   "groups": [
+    [
+     {
+      "modules": [
+       {
+        "type": "heading",
+        "settings": {
+         "heading": "Bundle your home and car",
+         "tag": "h2",
+         "class": "hs-split__title"
+        }
+       },
+       {
+        "type": "rich-text",
+        "settings": {
+         "text": "<p>You can select either Homeowners, Renters, or Condo Owners alone or bundle it with Auto!</p>",
+         "class": "hs-split__text"
+        }
+       },
+       {
+        "type": "button",
+        "settings": {
+         "text": "Start My New Quote",
+         "link": "{{url:/crq-form/}}",
+         "link_target": "_self",
+         "class": "hs-btn hs-btn--primary hs-split__action"
+        }
+       }
+      ],
+      "settings": {
+       "class": "hs-split hs-reveal"
+      }
+     }
+    ]
+   ],
+   "save_as": "Quote band"
+  },
+  {
+   "label": "About",
+   "settings": {
+    "width": "full",
+    "content_width": "fixed",
+    "class": "hs-section hs-about-section hs-about-row"
+   },
+   "groups": [
+    [
+     {
+      "modules": [
+       {
+        "type": "photo",
+        "label": "about-building",
+        "settings": {
+         "photo": "{{image:about-building}}",
+         "photo_src": "{{image_url:about-building}}",
+         "photo_source": "library",
+         "class": "c11-fade__building",
+         "show_caption": "below",
+         "caption": "Where we started"
+        }
+       },
+       {
+        "type": "photo",
+        "label": "about-team",
+        "settings": {
+         "photo": "{{image:about-team}}",
+         "photo_src": "{{image_url:about-team}}",
+         "photo_source": "library",
+         "class": "c11-fade__team",
+         "show_caption": "below",
+         "caption": "Our team today"
+        }
+       }
+      ],
+      "size": 50,
+      "settings": {
+       "class": "hs-about__media c11-fade"
+      }
+     },
+     {
+      "modules": [
+       {
+        "type": "heading",
+        "settings": {
+         "heading": "A better way to buy insurance in New Jersey",
+         "tag": "h2",
+         "class": "hs-heading"
+        }
+       },
+       {
+        "type": "rich-text",
+        "settings": {
+         "text": "<p>Fig Leaf Insurance Agency was founded to give New Jersey a better alternative to high insurance costs and impersonal service. We take the time to find the best possible coverage and price while making sure every client understands what they're buying and how they're protected.</p><p>Our leadership learned an important lesson while working on the NYSE that applies to every industry: Your word is your bond.</p>",
+         "class": "hs-about__text"
+        }
+       },
+       {
+        "type": "button",
+        "settings": {
+         "text": "Learn More About Us",
+         "link": "{{url:/about/}}",
+         "link_target": "_self",
+         "class": "hs-btn hs-btn--outline"
+        }
+       }
+      ],
+      "size": 50,
+      "settings": {
+       "class": "hs-about__body"
+      }
+     }
+    ]
+   ],
+   "save_as": "About split"
+  },
+  {
+   "label": "Beyond home and auto",
+   "settings": {
+    "width": "full",
+    "content_width": "fixed",
+    "class": "hs-section hs-services fl-grid-host",
+    "id": "services"
+   },
+   "groups": [
+    [
+     {
+      "modules": [
+       {
+        "type": "heading",
+        "settings": {
+         "heading": "Beyond home and auto",
+         "tag": "h2",
+         "class": "hs-split__title"
+        }
+       },
+       {
+        "type": "rich-text",
+        "settings": {
+         "text": "<p>Beyond your everyday policies, we protect local businesses and families, help contractors stay covered on the job, and help drivers keep their records and premiums down.</p>",
+         "class": "hs-split__text"
+        }
+       }
+      ],
+      "settings": {
+       "class": "hs-split hs-reveal"
+      }
+     }
+    ],
+    [
+     {
+      "modules": [
+       {
+        "type": "photo",
+        "label": "svc-business",
+        "settings": {
+         "photo": "{{image:svc-business}}",
+         "photo_src": "{{image_url:svc-business}}",
+         "photo_source": "library",
+         "class": "hs-service__media"
+        }
+       },
+       {
+        "type": "heading",
+        "settings": {
+         "heading": "Business Insurance",
+         "tag": "h3",
+         "class": "hs-line__title"
+        }
+       },
+       {
+        "type": "rich-text",
+        "settings": {
+         "text": "<p>Protection for New Jersey shops, offices and service businesses, from general liability and commercial auto to workers comp and employee benefits.</p><p><a class=\"hs-more\" href=\"{{url:/commercial-auto-insurance/}}\">Learn more<span class=\"visually-hidden\"> about business insurance</span></a></p>",
+         "class": "hs-service__body"
+        }
+       }
+      ],
+      "settings": {
+       "class": "hs-service hs-reveal"
+      }
+     },
+     {
+      "modules": [
+       {
+        "type": "photo",
+        "label": "svc-contractor",
+        "settings": {
+         "photo": "{{image:svc-contractor}}",
+         "photo_src": "{{image_url:svc-contractor}}",
+         "photo_source": "library",
+         "class": "hs-service__media"
+        }
+       },
+       {
+        "type": "heading",
+        "settings": {
+         "heading": "Contractor Policies",
+         "tag": "h3",
+         "class": "hs-line__title"
+        }
+       },
+       {
+        "type": "rich-text",
+        "settings": {
+         "text": "<p>Coverage built for trades working across New Jersey, including general liability, tools and equipment, and workers comp all in one place.</p><p><a class=\"hs-more\" href=\"{{url:/contractors-policies/}}\">Learn more<span class=\"visually-hidden\"> about contractor policies</span></a></p>",
+         "class": "hs-service__body"
+        }
+       }
+      ],
+      "settings": {
+       "class": "hs-service hs-reveal"
+      }
+     },
+     {
+      "modules": [
+       {
+        "type": "photo",
+        "label": "svc-course",
+        "settings": {
+         "photo": "{{image:svc-course}}",
+         "photo_src": "{{image_url:svc-course}}",
+         "photo_source": "library",
+         "class": "hs-service__media"
+        }
+       },
+       {
+        "type": "heading",
+        "settings": {
+         "heading": "Defensive Driving Course",
+         "tag": "h3",
+         "class": "hs-line__title"
+        }
+       },
+       {
+        "type": "rich-text",
+        "settings": {
+         "text": "<p>Remove points from your license and earn a discount on your car insurance while taking the course on your own schedule.</p><p><span class=\"hs-more fls-link-pending\">Start the course</span></p>",
+         "class": "hs-service__body"
+        }
+       }
+      ],
+      "settings": {
+       "class": "hs-service hs-reveal"
+      }
+     },
+     {
+      "modules": [
+       {
+        "type": "photo",
+        "label": "svc-life",
+        "settings": {
+         "photo": "{{image:svc-life}}",
+         "photo_src": "{{image_url:svc-life}}",
+         "photo_source": "library",
+         "class": "hs-service__media"
+        }
+       },
+       {
+        "type": "heading",
+        "settings": {
+         "heading": "Life Insurance",
+         "tag": "h3",
+         "class": "hs-line__title"
+        }
+       },
+       {
+        "type": "rich-text",
+        "settings": {
+         "text": "<p>Term and whole life policies that keep your family secure, compared across our carriers and explained before you sign.</p><p><a class=\"hs-more\" href=\"{{url:/life-insurance/}}\">Learn more<span class=\"visually-hidden\"> about life insurance</span></a></p>",
+         "class": "hs-service__body"
+        }
+       }
+      ],
+      "settings": {
+       "class": "hs-service hs-reveal"
+      }
+     }
+    ]
+   ],
+   "save_as": "Services cards"
+  },
+  {
+   "label": "Reviews",
+   "settings": {
+    "width": "full",
+    "content_width": "fixed",
+    "class": "hs-section hs-reviews"
+   },
+   "groups": [
+    [
+     {
+      "modules": [
+       {
+        "type": "heading",
+        "settings": {
+         "heading": "140+ five-star reviews",
+         "tag": "h2",
+         "class": "hs-split__title"
+        }
+       },
+       {
+        "type": "rich-text",
+        "settings": {
+         "text": "<p class=\"hs-reviews__score\"><span class=\"hs-reviews__num\">5.0</span> <span class=\"hs-stars\" role=\"img\" aria-label=\"5 out of 5 stars\"></span> <span>across 140+ reviews</span></p><p class=\"hs-reviews__actions\"><a class=\"hs-more\" href=\"{{url:/about/testimonials/#reviews}}\">See all reviews</a> <a class=\"hs-more\" href=\"{{url:/about/testimonials/#reviews}}\">Review us on Google</a></p>",
+         "class": "hs-split__text"
+        }
+       }
+      ],
+      "settings": {
+       "class": "hs-split hs-reveal"
+      }
+     }
+    ],
+    [
+     {
+      "modules": [
+       {
+        "type": "photo",
+        "label": "testimonial-poster",
+        "settings": {
+         "photo": "{{image:testimonial-poster}}",
+         "photo_src": "{{image_url:testimonial-poster}}",
+         "photo_source": "library",
+         "link_type": "url",
+         "link_url": "https://youtu.be/tWZyvQFi9bw",
+         "class": "vr-video__poster"
+        }
+       },
+       {
+        "type": "rich-text",
+        "settings": {
+         "text": "<p><strong>Hear what our clients have to say</strong></p><p><a class=\"vr-video__more\" href=\"{{url:/about/testimonials/}}\">See More<span class=\"visually-hidden\"> testimonials</span></a></p>",
+         "class": "vr-video__cap"
+        }
+       }
+      ],
+      "size": 46.51,
+      "settings": {
+       "class": "vr-video vr-video--wide hs-reveal"
+      }
+     },
+     {
+      "modules": [
+       {
+        "type": "rich-text",
+        "settings": {
+         "text": "<p><span class=\"hs-stars\" role=\"img\" aria-label=\"5 out of 5 stars\"></span></p><blockquote class=\"hs-review__text\"><p>“Jarihana genuinely was a big help! She helped me get lower insurance than the one I previously had…”</p></blockquote><p class=\"hs-review__author\"><span class=\"hs-review__avatar\" aria-hidden=\"true\">N</span><span><strong>Natalie Montesino</strong><span class=\"hs-review__meta\">Google review</span></span></p><p><a class=\"hs-review__more\" href=\"{{url:/about/testimonials/#reviews}}\">Read the full review<span class=\"visually-hidden\"> by Natalie Montesino</span> on Google</a></p>",
+         "class": "hs-review vr-slide is-active"
+        }
+       },
+       {
+        "type": "rich-text",
+        "settings": {
+         "text": "<p><span class=\"hs-stars\" role=\"img\" aria-label=\"5 out of 5 stars\"></span></p><blockquote class=\"hs-review__text\"><p>“Jarihana muy amable, profesional, me contestó mis inquietudes . Hablamos por teléfono siempre dispuesta a ayudar…”</p></blockquote><p class=\"hs-review__author\"><span class=\"hs-review__avatar\" aria-hidden=\"true\">J</span><span><strong>Jaylynn Cabrera</strong><span class=\"hs-review__meta\">Google review</span></span></p><p><a class=\"hs-review__more\" href=\"{{url:/about/testimonials/#reviews}}\">Read the full review<span class=\"visually-hidden\"> by Jaylynn Cabrera</span> on Google</a></p>",
+         "class": "hs-review vr-slide is-active"
+        }
+       },
+       {
+        "type": "rich-text",
+        "settings": {
+         "text": "<p><a class=\"vr-carousel__more\" href=\"{{url:/about/testimonials/#reviews}}\">See more<span class=\"visually-hidden\"> Google reviews</span></a></p>",
+         "class": "vr-carousel__foot"
+        }
+       }
+      ],
+      "size": 53.49,
+      "settings": {
+       "class": "vr-carousel hs-reveal"
+      }
+     }
+    ]
+   ],
+   "save_as": "Reviews"
+  },
+  {
+   "label": "Carriers",
+   "settings": {
+    "width": "full",
+    "content_width": "fixed",
+    "class": "hs-section hs-carriers"
+   },
+   "groups": [
+    [
+     {
+      "modules": [
+       {
+        "type": "heading",
+        "settings": {
+         "heading": "We shop the carriers",
+         "tag": "h2",
+         "class": "hs-split__title"
+        }
+       },
+       {
+        "type": "rich-text",
+        "settings": {
+         "text": "<p>As an independent agency we compare policies from dozens of trusted carriers to find the right fit for you. <a href=\"{{url:/carriers/}}\">See all our carriers</a>.</p>",
+         "class": "hs-split__text"
+        }
+       }
+      ],
+      "settings": {
+       "class": "hs-split hs-reveal"
+      }
+     }
+    ],
+    [
+     {
+      "modules": [
+       {
+        "type": "photo",
+        "label": "carrier-american-collectors-insurance",
+        "settings": {
+         "photo": "{{image:carrier-american-collectors-insurance}}",
+         "photo_src": "{{image_url:carrier-american-collectors-insurance}}",
+         "photo_source": "library",
+         "class": "hs-carrier hs-reveal"
+        }
+       },
+       {
+        "type": "photo",
+        "label": "carrier-american-modern",
+        "settings": {
+         "photo": "{{image:carrier-american-modern}}",
+         "photo_src": "{{image_url:carrier-american-modern}}",
+         "photo_source": "library",
+         "class": "hs-carrier hs-reveal"
+        }
+       },
+       {
+        "type": "photo",
+        "label": "carrier-bristol-west",
+        "settings": {
+         "photo": "{{image:carrier-bristol-west}}",
+         "photo_src": "{{image_url:carrier-bristol-west}}",
+         "photo_source": "library",
+         "class": "hs-carrier hs-reveal"
+        }
+       },
+       {
+        "type": "photo",
+        "label": "carrier-cabrillo-coastal",
+        "settings": {
+         "photo": "{{image:carrier-cabrillo-coastal}}",
+         "photo_src": "{{image_url:carrier-cabrillo-coastal}}",
+         "photo_source": "library",
+         "class": "hs-carrier hs-reveal"
+        }
+       },
+       {
+        "type": "photo",
+        "label": "carrier-cincinnati-insurance",
+        "settings": {
+         "photo": "{{image:carrier-cincinnati-insurance}}",
+         "photo_src": "{{image_url:carrier-cincinnati-insurance}}",
+         "photo_source": "library",
+         "class": "hs-carrier hs-reveal"
+        }
+       },
+       {
+        "type": "photo",
+        "label": "carrier-cumberland-insurance-group",
+        "settings": {
+         "photo": "{{image:carrier-cumberland-insurance-group}}",
+         "photo_src": "{{image_url:carrier-cumberland-insurance-group}}",
+         "photo_source": "library",
+         "class": "hs-carrier hs-reveal"
+        }
+       },
+       {
+        "type": "photo",
+        "label": "carrier-cure",
+        "settings": {
+         "photo": "{{image:carrier-cure}}",
+         "photo_src": "{{image_url:carrier-cure}}",
+         "photo_source": "library",
+         "class": "hs-carrier hs-reveal"
+        }
+       },
+       {
+        "type": "photo",
+        "label": "carrier-foremost",
+        "settings": {
+         "photo": "{{image:carrier-foremost}}",
+         "photo_src": "{{image_url:carrier-foremost}}",
+         "photo_source": "library",
+         "class": "hs-carrier hs-reveal"
+        }
+       },
+       {
+        "type": "photo",
+        "label": "carrier-foremost-star",
+        "settings": {
+         "photo": "{{image:carrier-foremost-star}}",
+         "photo_src": "{{image_url:carrier-foremost-star}}",
+         "photo_source": "library",
+         "class": "hs-carrier hs-reveal"
+        }
+       },
+       {
+        "type": "photo",
+        "label": "carrier-franklin-mutual",
+        "settings": {
+         "photo": "{{image:carrier-franklin-mutual}}",
+         "photo_src": "{{image_url:carrier-franklin-mutual}}",
+         "photo_source": "library",
+         "class": "hs-carrier hs-reveal"
+        }
+       },
+       {
+        "type": "photo",
+        "label": "carrier-great-bay",
+        "settings": {
+         "photo": "{{image:carrier-great-bay}}",
+         "photo_src": "{{image_url:carrier-great-bay}}",
+         "photo_source": "library",
+         "class": "hs-carrier hs-reveal"
+        }
+       },
+       {
+        "type": "photo",
+        "label": "carrier-hagerty",
+        "settings": {
+         "photo": "{{image:carrier-hagerty}}",
+         "photo_src": "{{image_url:carrier-hagerty}}",
+         "photo_source": "library",
+         "class": "hs-carrier hs-reveal"
+        }
+       },
+       {
+        "type": "photo",
+        "label": "carrier-jimcor",
+        "settings": {
+         "photo": "{{image:carrier-jimcor}}",
+         "photo_src": "{{image_url:carrier-jimcor}}",
+         "photo_source": "library",
+         "class": "hs-carrier hs-reveal"
+        }
+       },
+       {
+        "type": "photo",
+        "label": "carrier-mercury-insurance",
+        "settings": {
+         "photo": "{{image:carrier-mercury-insurance}}",
+         "photo_src": "{{image_url:carrier-mercury-insurance}}",
+         "photo_source": "library",
+         "class": "hs-carrier hs-reveal"
+        }
+       },
+       {
+        "type": "photo",
+        "label": "carrier-msi",
+        "settings": {
+         "photo": "{{image:carrier-msi}}",
+         "photo_src": "{{image_url:carrier-msi}}",
+         "photo_source": "library",
+         "class": "hs-carrier hs-reveal"
+        }
+       },
+       {
+        "type": "photo",
+        "label": "carrier-national-general",
+        "settings": {
+         "photo": "{{image:carrier-national-general}}",
+         "photo_src": "{{image_url:carrier-national-general}}",
+         "photo_source": "library",
+         "class": "hs-carrier hs-reveal"
+        }
+       },
+       {
+        "type": "photo",
+        "label": "carrier-orchid",
+        "settings": {
+         "photo": "{{image:carrier-orchid}}",
+         "photo_src": "{{image_url:carrier-orchid}}",
+         "photo_source": "library",
+         "class": "hs-carrier hs-reveal"
+        }
+       },
+       {
+        "type": "photo",
+        "label": "carrier-plymouth-rock",
+        "settings": {
+         "photo": "{{image:carrier-plymouth-rock}}",
+         "photo_src": "{{image_url:carrier-plymouth-rock}}",
+         "photo_source": "library",
+         "class": "hs-carrier hs-reveal"
+        }
+       },
+       {
+        "type": "photo",
+        "label": "carrier-progressive",
+        "settings": {
+         "photo": "{{image:carrier-progressive}}",
+         "photo_src": "{{image_url:carrier-progressive}}",
+         "photo_source": "library",
+         "class": "hs-carrier hs-reveal"
+        }
+       },
+       {
+        "type": "photo",
+        "label": "carrier-providence-mutual",
+        "settings": {
+         "photo": "{{image:carrier-providence-mutual}}",
+         "photo_src": "{{image_url:carrier-providence-mutual}}",
+         "photo_source": "library",
+         "class": "hs-carrier hs-reveal"
+        }
+       },
+       {
+        "type": "photo",
+        "label": "carrier-steadily",
+        "settings": {
+         "photo": "{{image:carrier-steadily}}",
+         "photo_src": "{{image_url:carrier-steadily}}",
+         "photo_source": "library",
+         "class": "hs-carrier hs-reveal"
+        }
+       },
+       {
+        "type": "photo",
+        "label": "carrier-swyfft",
+        "settings": {
+         "photo": "{{image:carrier-swyfft}}",
+         "photo_src": "{{image_url:carrier-swyfft}}",
+         "photo_source": "library",
+         "class": "hs-carrier hs-reveal"
+        }
+       },
+       {
+        "type": "photo",
+        "label": "carrier-philadelphia-contributionship",
+        "settings": {
+         "photo": "{{image:carrier-philadelphia-contributionship}}",
+         "photo_src": "{{image_url:carrier-philadelphia-contributionship}}",
+         "photo_source": "library",
+         "class": "hs-carrier hs-reveal"
+        }
+       },
+       {
+        "type": "photo",
+        "label": "carrier-travelers",
+        "settings": {
+         "photo": "{{image:carrier-travelers}}",
+         "photo_src": "{{image_url:carrier-travelers}}",
+         "photo_source": "library",
+         "class": "hs-carrier hs-reveal"
+        }
+       }
+      ],
+      "settings": {
+       "class": "hs-carriers__grid"
+      }
+     }
+    ]
+   ],
+   "save_as": "Carriers grid"
+  }
+ ],
+ "images": {
+  "about-building": {
+   "file": "old-building-figleaf.jpg",
+   "alt": "Painting of the agency's original office, its sign reading Fig Leaf Agency"
+  },
+  "about-team": {
+   "file": "team-photo.jpg",
+   "alt": "The Fig Leaf Insurance Agency team in their office"
+  },
+  "carrier-american-collectors-insurance": {
+   "file": "provider_logo_american_collectors_insurance.png",
+   "alt": "American Collectors Insurance"
+  },
+  "carrier-american-modern": {
+   "file": "provider_logo_american_modern.png",
+   "alt": "American Modern"
+  },
+  "carrier-bristol-west": {
+   "file": "provider_logo_bristol_west.png",
+   "alt": "Bristol West"
+  },
+  "carrier-cabrillo-coastal": {
+   "file": "provider_logo_cabrillo_coastal.png",
+   "alt": "Cabrillo Coastal"
+  },
+  "carrier-cincinnati-insurance": {
+   "file": "provider_logo_cincinnati.png",
+   "alt": "Cincinnati Insurance"
+  },
+  "carrier-cumberland-insurance-group": {
+   "file": "provider_logo_cumberland_insurance_group.png",
+   "alt": "Cumberland Insurance Group"
+  },
+  "carrier-cure": {
+   "file": "provider_logo_cure.png",
+   "alt": "CURE"
+  },
+  "carrier-foremost": {
+   "file": "provider_logo_foremost.png",
+   "alt": "Foremost"
+  },
+  "carrier-foremost-star": {
+   "file": "provider_logo_foremost_star.png",
+   "alt": "Foremost STAR"
+  },
+  "carrier-franklin-mutual": {
+   "file": "provider_logo_franklin_mutual.png",
+   "alt": "Franklin Mutual"
+  },
+  "carrier-great-bay": {
+   "file": "provider_logo_great_bay.png",
+   "alt": "Great Bay"
+  },
+  "carrier-hagerty": {
+   "file": "provider_logo_hagerty.png",
+   "alt": "Hagerty"
+  },
+  "carrier-jimcor": {
+   "file": "provider_logo_jimcor.png",
+   "alt": "Jimcor"
+  },
+  "carrier-mercury-insurance": {
+   "file": "provider_logo_mercury_insurance.png",
+   "alt": "Mercury Insurance"
+  },
+  "carrier-msi": {
+   "file": "provider_logo_msi.png",
+   "alt": "MSI"
+  },
+  "carrier-national-general": {
+   "file": "provider_logo_national_general.png",
+   "alt": "National General"
+  },
+  "carrier-orchid": {
+   "file": "provider_logo_orchid.png",
+   "alt": "Orchid"
+  },
+  "carrier-philadelphia-contributionship": {
+   "file": "provider_logo_philadelphia_contributionship.png",
+   "alt": "The Philadelphia Contributionship"
+  },
+  "carrier-plymouth-rock": {
+   "file": "provider_logo_plymouth_rock.png",
+   "alt": "Plymouth Rock"
+  },
+  "carrier-progressive": {
+   "file": "provider_logo_progressive.png",
+   "alt": "Progressive"
+  },
+  "carrier-providence-mutual": {
+   "file": "provider_logo_providence_mutual.png",
+   "alt": "Providence Mutual"
+  },
+  "carrier-steadily": {
+   "file": "provider_logo_steadily.png",
+   "alt": "Steadily"
+  },
+  "carrier-swyfft": {
+   "file": "provider_logo_swyfft.png",
+   "alt": "Swyfft"
+  },
+  "carrier-travelers": {
+   "file": "provider_logo_travellers.png",
+   "alt": "Travelers"
+  },
+  "svc-business": {
+   "file": "business-insurance.jpg",
+   "alt": "A salon owner helping a client at the front desk"
+  },
+  "svc-contractor": {
+   "file": "contractor-policies.jpg",
+   "alt": "A contractor in a hard hat carrying lumber on a job site"
+  },
+  "svc-course": {
+   "file": "defensive-driving-course.jpg",
+   "alt": "A driver's view of the highway at sunset"
+  },
+  "svc-life": {
+   "file": "life-insurance.jpg",
+   "alt": "A large family holding hands on the beach at sunset"
+  },
+  "testimonial-poster": {
+   "file": "testimonial-poster.jpg",
+   "alt": "A client telling his story about The Fig Leaf Agency in a video testimonial"
+  },
+  "hero-car": {
+   "file": "car.jpg",
+   "alt": "A dark sedan driving a winding mountain road at sunset"
+  },
+  "hero-home": {
+   "file": "home.jpg",
+   "alt": "A family home with its lights on at dusk"
+  },
+  "hero-business": {
+   "file": "business.jpg",
+   "alt": "A red brick corner market on a sunny street"
+  },
+  "hero-boat": {
+   "file": "boat.jpg",
+   "alt": "A speedboat cruising on open water at sunset"
+  }
+ }
+}

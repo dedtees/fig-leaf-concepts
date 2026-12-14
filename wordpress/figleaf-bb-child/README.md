@@ -7,6 +7,7 @@ What it holds:
 - `css/fonts.css` and `fonts/`: Gelasio (headings), Source Sans 3 (body), Montserrat (menu and small labels) and Lato (footer), self-hosted. No requests go to Google.
 - `css/site.css`: the approved header (utility bar, logo, menu, Get a Quote, phone/menu buttons under 1000 px), the footer and the floating "Get a Quote" / "Back to top" buttons. Brand colours and icon shapes are CSS variables at the top.
 - `css/home.css`: the approved homepage sections. Each section is a normal Beaver Builder row, column or module carrying the approved class (for example `hs-coverage`, `hs-line`, `hs-stats`, `hs-about__media`, `hs-service`, `vr-video`, `hs-carriers__grid`). The comment at the top of the file lists every class and where it goes.
+- `css/hero.css` and `js/hero.js` (2.0.4): the approved homepage hero (photo panels and rotating word), copied unchanged from the Fig Leaf Site plugin's hero module. The Fig Leaf Home Page setup plugin puts the hero markup in a stock HTML module, so the hero works with the Fig Leaf Site plugin off.
 - `js/site.js`: plain JavaScript (no jQuery) for the animated coverage icons, background grid lines and leaves, parallax, the about-photo fade, the video poster and player, scroll reveal, the translate panel and the floating buttons. Editors never see or paste code.
 - `images/fig-leaf-silhouette.png`: the leaf shape used by the decorative leaves.
 - `functions.php`: loads the CSS and script after Beaver Builder's own, preloads the two main fonts, and gives the editors the brand colour palette.
